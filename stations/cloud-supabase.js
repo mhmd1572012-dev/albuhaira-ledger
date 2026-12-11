@@ -7,6 +7,8 @@
   if(!window.supabase||!window.supabase.createClient){console.error('supabase lib missing');return}
   var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   window.__SB=sb;
+  var RECOVERY=/type=recovery/.test(location.hash+location.search);
+  sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')RECOVERY=true});
 
   function err(e,code){var x=new Error((e&&e.message)||String(e||'error'));
     var m=String((e&&(e.message||e.code))||'');
@@ -70,13 +72,30 @@
     if(note)msg(note);
     $('sbSw').onclick=function(){mode=mode==='in'?'up':'in';$('sbGo').textContent=mode==='in'?'دخول':'إنشاء الحساب';$('sbSw').textContent=mode==='in'?'ليس لديك حساب؟ إنشاء حساب':'لديك حساب؟ تسجيل الدخول';$('sbP').autocomplete=mode==='in'?'current-password':'new-password';msg('')};
     $('sbFg').onclick=function(){var e=$('sbE').value.trim();if(!e){msg('اكتب بريدك الإلكتروني أولاً');return}
-      sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}).then(function(r){r.error?msg('تعذّر الإرسال: '+r.error.message):msg('أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك',true)})};
+      sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}).then(function(r){r.error?msg(/rate limit/i.test(r.error.message)?'تم إرسال رسائل كثيرة خلال وقت قصير. افتح بريدك (وتحقق من الرسائل غير المرغوب فيها) أو أعد المحاولة بعد ساعة.':'تعذّر الإرسال: '+r.error.message):msg('أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك',true)})};
     g.querySelector('form').onsubmit=function(ev){ev.preventDefault();var e=$('sbE').value.trim(),p=$('sbP').value;$('sbGo').disabled=true;msg('جارٍ التحقق…',true);
       var pr=mode==='in'?sb.auth.signInWithPassword({email:e,password:p}):sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin+location.pathname}});
       pr.then(function(r){$('sbGo').disabled=false;
         if(r.error){var m=r.error.message||'';msg(/Invalid login/i.test(m)?'البريد أو كلمة المرور غير صحيحة':/not confirmed/i.test(m)?'لم يتم تأكيد البريد بعد — افتح رسالة التأكيد في بريدك':/already registered/i.test(m)?'هذا البريد مسجّل — سجّل الدخول':'تعذّر: '+m);return}
         if(mode==='up'&&!r.data.session){msg('تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.',true);mode='up';$('sbSw').click();return}
         g.remove();resolve(r.data.session)},function(){$('sbGo').disabled=false;msg('تعذّر الاتصال بالإنترنت')})};
+  })}
+
+  function newPass(){return new Promise(function(resolve){
+    var g=document.createElement('div');g.id='sbGate';
+    g.innerHTML='<form class="bx"><h1>تعيين كلمة مرور جديدة</h1><p>اكتب كلمة المرور الجديدة لحسابك (6 أحرف على الأقل)</p>'+
+      '<label for="sbN1">كلمة المرور الجديدة</label><input id="sbN1" type="password" autocomplete="new-password" minlength="6" required>'+
+      '<label for="sbN2">تأكيد كلمة المرور</label><input id="sbN2" type="password" autocomplete="new-password" minlength="6" required>'+
+      '<button type="submit" id="sbNGo">حفظ كلمة المرور</button><div class="msg" id="sbNM"></div></form>';
+    var mount=function(){document.body.appendChild(g)};if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+    var $=function(id){return g.querySelector('#'+id)},msg=function(t,ok){var m=$('sbNM');m.textContent=t||'';m.className='msg '+(ok?'o':'e')};
+    g.querySelector('form').onsubmit=function(ev){ev.preventDefault();var a=$('sbN1').value,b=$('sbN2').value;
+      if(a!==b){msg('كلمتا المرور غير متطابقتين');return}
+      $('sbNGo').disabled=true;msg('جارٍ الحفظ…',true);
+      sb.auth.updateUser({password:a}).then(function(r){$('sbNGo').disabled=false;
+        if(r.error){msg('تعذّر الحفظ: '+r.error.message);return}
+        RECOVERY=false;try{history.replaceState(null,'',location.pathname)}catch(e){}
+        msg('تم تغيير كلمة المرور',true);setTimeout(function(){g.remove();resolve()},700)},function(){$('sbNGo').disabled=false;msg('تعذّر الاتصال بالإنترنت')})};
   })}
 
   async function checkMember(){var r=await sb.from('stations_members').select('email').limit(1);return !r.error&&r.data&&r.data.length>0}
@@ -87,6 +106,7 @@
   var ready=null;
   async function connect(){
     var s=(await sb.auth.getSession()).data.session,note='';
+    if(s&&RECOVERY)await newPass();
     for(;;){
       if(!s)s=await gate(note);
       if(await checkMember())break;
