@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر قيود البحيرة — تسجيل الدخول</title>
+<meta name="robots" content="noindex">
+<script src="cloud.js"></script>
+<style>
+:root{--g:#0f5c4a;--g2:#13785f;--bg:#f3f6f5;--line:#d9e3df;--txt:#1d2b27;--mut:#62736d;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 80% -10%,#d9efe7 0,transparent 60%),var(--bg);font:15px/1.6 "Segoe UI",Tahoma,system-ui,sans-serif;color:var(--txt);padding:20px}
+.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;box-shadow:0 10px 40px rgba(15,92,74,.10)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--g2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mut);font-size:13px;margin:0 0 18px}
+h2{font-size:16px;margin:16px 0 12px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;direction:ltr;text-align:left;background:#fbfdfc}
+input:focus{outline:2px solid #9fd3c2;border-color:var(--g2)}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--g);color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer;margin-top:4px}
+button:disabled{opacity:.6;cursor:wait}
+.links{display:flex;justify-content:space-between;margin-top:14px;font-size:13px}
+.links a{color:var(--g2);text-decoration:none;cursor:pointer}
+.msg{min-height:22px;font-size:13px;margin-top:12px}
+.msg.err{color:var(--red)}.msg.ok{color:var(--g)}
+.busy{text-align:center;padding:30px 0;color:var(--mut)}
+.spin{width:34px;height:34px;border:3px solid #d5e8e1;border-top-color:var(--g);border-radius:50%;margin:0 auto 12px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><div class="logo">ب</div><div><h1>دفتر قيود البحيرة</h1></div></div>
+  <p class="sub">النسخة السحابية — بياناتك محفوظة في قاعدة بيانات آمنة وتظهر على أي جهاز تدخل منه.</p>
+
+  <section id="v-busy" class="busy"><div class="spin"></div><div id="busy-t">جارٍ التحميل…</div></section>
+
+  <form id="v-login" hidden>
+    <h2>تسجيل الدخول</h2>
+    <label>البريد الإلكتروني<input id="l-email" type="email" autocomplete="username" required></label>
+    <label>كلمة المرور<input id="l-pass" type="password" autocomplete="current-password" required></label>
+    <button>دخول</button>
+    <div class="links"><a data-go="v-signup">إنشاء حساب جديد</a><a data-go="v-forgot">نسيت كلمة المرور؟</a></div>
+  </form>
+
+  <form id="v-signup" hidden>
+    <h2>إنشاء حساب</h2>
+    <label>البريد الإلكتروني<input id="s-email" type="email" autocomplete="username" required></label>
+    <label>كلمة المرور (8 أحرف على الأقل)<input id="s-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>تأكيد كلمة المرور<input id="s-pass2" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button>إنشاء الحساب</button>
+    <div class="links"><a data-go="v-login">لديّ حساب — تسجيل الدخول</a></div>
+  </form>
+
+  <form id="v-forgot" hidden>
+    <h2>استعادة كلمة المرور</h2>
+    <label>البريد الإلكتروني<input id="f-email" type="email" autocomplete="username" required></label>
+    <button>إرسال رابط الاستعادة</button>
+    <div class="links"><a data-go="v-login">رجوع لتسجيل الدخول</a></div>
+  </form>
+
+  <form id="v-newpass" hidden>
+    <h2>تعيين كلمة مرور جديدة</h2>
+    <label>كلمة المرور الجديدة<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button>حفظ والدخول</button>
+  </form>
+
+  <div id="msg" class="msg"></div>
+</main>
+<script>
+(function(){
+'use strict';
+var C=window.BuhairaCloud, $=function(s){return document.getElementById(s)};
+var views=['v-busy','v-login','v-signup','v-forgot','v-newpass'];
+function show(v,keepMsg){views.forEach(function(x){$(x).hidden=x!==v}); if(!keepMsg) msg('');}
+function msg(t,ok){var m=$('msg');m.textContent=t||'';m.className='msg '+(ok?'ok':'err');}
+function busy(t){$('busy-t').textContent=t;show('v-busy',true);}
+var AR={'Invalid login credentials':'البريد أو كلمة المرور غير صحيحة','Email not confirmed':'لم يتم تأكيد البريد بعد — افتح رسالة التأكيد في بريدك','User already registered':'هذا البريد مسجّل مسبقاً','Signups not allowed for this instance':'إنشاء الحسابات الجديدة مغلق — تواصل مع مدير النظام','Failed to fetch':'تعذّر الاتصال بالخادم — تحقق من الإنترنت'};
+function err(e){var m=(e&&e.message)||String(e);for(var k in AR) if(m.indexOf(k)>=0) return AR[k]; if(/rate limit/i.test(m)) return 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة'; if(/Password should/i.test(m)) return 'كلمة المرور ضعيفة — استخدم 8 أحرف على الأقل'; return m;}
+document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){show(a.dataset.go)}});
+var here=location.origin+location.pathname.replace(/[^/]*$/,'');
+
+function enter(){
+  busy('جارٍ تنزيل بياناتك من السحابة…');
+  return C.prepare().then(function(){ location.replace('app.html'); })
+    .catch(function(e){ if(/no session/.test(e.message)||e.auth){show('v-login');return;} show('v-login',true); msg('تعذّر تحميل البيانات: '+err(e)); });
+}
+function withToken(access,refresh,expires_in){
+  C.setSession({access_token:access,refresh_token:refresh,expires_in:+expires_in||3600});
+  return fetch(C.cfg.url+'/auth/v1/user',{headers:{apikey:C.cfg.key,Authorization:'Bearer '+access}}).then(function(r){if(!r.ok) throw new Error('رابط غير صالح أو منتهي');return r.json()})
+    .then(function(u){C.setSession({access_token:access,refresh_token:refresh,expires_in:+expires_in||3600,user:u});});
+}
+
+$('v-login').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;msg('');
+  C.authFetch('token?grant_type=password',{email:$('l-email').value.trim(),password:$('l-pass').value})
+   .then(function(j){C.setSession(j);return enter();}).catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
+
+$('v-signup').onsubmit=function(e){e.preventDefault();if($('s-pass').value!==$('s-pass2').value) return msg('كلمتا المرور غير متطابقتين');
+  var b=this.querySelector('button');b.disabled=true;msg('');
+  fetch(C.cfg.url+'/auth/v1/signup?redirect_to='+encodeURIComponent(here),{method:'POST',headers:{apikey:C.cfg.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('s-email').value.trim(),password:$('s-pass').value})})
+   .then(function(r){return r.json().then(function(j){if(!r.ok) throw new Error(j.msg||j.message||j.error_description||('HTTP '+r.status));return j;})})
+   .then(function(j){ if(j.access_token){C.setSession(j);return enter();} show('v-login',true); $('l-email').value=$('s-email').value; msg('تم إنشاء الحساب. افتح رسالة التأكيد التي أُرسلت إلى بريدك ثم سجّل الدخول.',true); })
+   .catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
+
+$('v-forgot').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;
+  fetch(C.cfg.url+'/auth/v1/recover?redirect_to='+encodeURIComponent(here),{method:'POST',headers:{apikey:C.cfg.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('f-email').value.trim()})})
+   .then(function(r){if(!r.ok) return r.json().then(function(j){throw new Error(j.msg||j.message||('HTTP '+r.status))});msg('إن كان البريد مسجّلاً فستصلك رسالة فيها رابط لتعيين كلمة مرور جديدة.',true);})
+   .catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
+
+$('v-newpass').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;
+  C.authFetch('user',{password:$('n-pass').value},'PUT').then(function(){return enter();}).catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
+
+/* رجوع من رابط البريد (تأكيد الحساب أو استعادة كلمة المرور) */
+var h=new URLSearchParams(location.hash.slice(1));
+if(h.get('error_description')){ history.replaceState(null,'',location.pathname); show('v-login',true); msg(h.get('error_description').replace(/\+/g,' ')); }
+else if(h.get('access_token')){
+  var type=h.get('type'); history.replaceState(null,'',location.pathname);
+  busy('جارٍ التحقق…');
+  withToken(h.get('access_token'),h.get('refresh_token'),h.get('expires_in'))
+   .then(function(){ if(type==='recovery'){show('v-newpass');} else enter(); })
+   .catch(function(e){show('v-login',true);msg(err(e));});
+}
+else if(C.getSession()) enter();
+else show('v-login');
+})();
+</script>
+</body>
+</html>
