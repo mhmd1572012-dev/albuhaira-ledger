@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المطوّر — محطاتي</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm control desk — dense, exact, trustworthy
+   IDEA: an operator's ledger board: state chips, money columns, one action per row
+   PICTURE: KPI strip of subscriptions and revenue, then the organizations table
+   COLOUR: navy #23397a, white, fuel orange #ff8a00 accent; state colours green/amber/red
+   TYPE/LAYOUT: IBM Plex Sans Arabic; top bar, tabs, cards and tables */
+:root{--n:#23397a;--d:#14245a;--o:#ff8a00;--ink:#18213a;--mut:#5b6580;--line:#e3e7f1;--bg:#f3f5fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;font-family:inherit}
+.btn{border:1px solid #cfd6e6;background:#fff;color:var(--n);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:40px}
+.btn.p{background:var(--n);border-color:var(--n);color:#fff}.btn.o{background:var(--o);border-color:var(--o);color:#fff}.btn.r{color:#b0302f;border-color:#f0c4c4}
+.btn:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid var(--o);outline-offset:1px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #cfd6e6;border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(120% 90% at 85% 0%,#3b5bc4,#1b2e66 45%,#0f1b40)}
+#gate form{background:#fff;border-radius:20px;padding:24px;width:min(400px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#gate h1{margin:6px 0 4px;font-size:21px}#gate p{margin:0 0 10px;color:var(--mut);font-size:14px}#gate label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+#gate input{direction:ltr;text-align:left}#gate .btn{width:100%;margin-top:14px;min-height:46px}#gmsg{min-height:1.4em;margin-top:8px;font-weight:600;color:#b0302f}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--n)}.brand img{width:40px;height:40px;border-radius:10px}
+</style>
+<div id="gate"><form id="gform" novalidate>
+  <div class="brand"><img src="icon-192.png" alt=""><span>محطاتي — لوحة المطوّر</span></div>
+  <h1 id="gt">دخول المطوّر</h1><p id="gs">هذه الصفحة خاصة بإدارة الاشتراكات.</p>
+  <label for="gu">اسم المستخدم</label><input id="gu" autocomplete="username">
+  <label for="gp">كلمة المرور</label><input id="gp" type="password" autocomplete="current-password">
+  <div id="gp2w" hidden><label for="gp2">تأكيد كلمة المرور</label><input id="gp2" type="password" autocomplete="new-password"></div>
+  <button class="btn p" id="gb">دخول</button><div id="gmsg" role="alert"></div>
+</form></div>
+
+<style>
+#app[hidden]{display:none}
+.top{background:var(--d);color:#fff;padding:12px max(3vw,14px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top .brand{color:#fff}.top .brand img{background:#fff}
+.tabs{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:0 max(3vw,14px)}
+.tabs button{border:0;background:none;padding:12px 14px;font-weight:700;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--n);border-color:var(--o)}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,14px) 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi span{display:block;color:var(--mut);font-size:13px}.kpi b{font-size:26px;font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bar input,.bar select{width:auto;flex:1 1 180px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.s-trial{background:#e8eeff;color:#23397a}.s-active{background:#e3f6ec;color:#1d7a4e}.s-expired{background:#fff1dc;color:#9a5b00}.s-suspended{background:#fde8e8;color:#b0302f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.grid label{font-size:13px;font-weight:600;color:var(--mut)}
+.muted{color:var(--mut);font-size:13px}.empty{color:var(--mut);text-align:center;padding:24px}
+#dlg{position:fixed;inset:0;background:rgba(10,15,40,.5);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}#dlg[hidden]{display:none}
+#dlg .box{background:#fff;border-radius:18px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:18px 20px}
+#dlg h3{margin:0 0 4px;font-size:19px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#18213a;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600;z-index:30}#toast[hidden]{display:none}
+@media(max-width:600px){.kpi b{font-size:21px}th,td{padding:7px 5px}}
+</style>
+<div id="app" hidden>
+  <div class="top"><div class="brand"><img src="icon-192.png" alt=""><span>محطاتي — لوحة المطوّر</span></div>
+    <div style="display:flex;gap:8px"><button class="btn" id="reload">تحديث</button><button class="btn" id="chpw">كلمة المرور</button><button class="btn" id="out">خروج</button></div></div>
+  <nav class="tabs" id="tabs"><button data-t="orgs" class="on">المنشآت</button><button data-t="plans">الباقات والأسعار</button><button data-t="coupons">العروض وأكواد الخصم</button><button data-t="payments">المدفوعات</button></nav>
+  <main id="main"></main>
+</div>
+<div id="dlg" hidden><div class="box" id="dbox"></div></div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const URL_='https://plrnaipluwlmtiodqetu.supabase.co/rest/v1/rpc/',KEY='sb_publishable_cATO5M_vTe8lCY_h_nMqwg_Fzli1OOR',TK='mh_admin_token';
+let tok=sessionStorage.getItem(TK),D=null,tab='orgs',q='',fs='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f0=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const fd=s=>{if(!s)return'—';const d=new Date(s);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+const iso=s=>{if(!s)return'';const d=new Date(s);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const ST={trial:'تجربة',active:'مشترك',expired:'منتهي',suspended:'موقوف'};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+async function rpc(fn,args){const r=await fetch(URL_+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){const m=(j&&(j.message||j.hint))||txt||('HTTP '+r.status);if(/^auth$/.test(m)){sessionStorage.removeItem(TK);location.reload()}throw new Error(m)}return j}
+const emsg=e=>{const m=e.message||'';return/locked/.test(m)?'محاولات كثيرة، انتظر 30 دقيقة':/weak/.test(m)?'كلمة المرور قصيرة (10 أحرف على الأقل للمطوّر، 8 للعملاء)':/exists/.test(m)?'تم إنشاء حساب المطوّر من قبل':/confirm/.test(m)?'الاسم المكتوب لا يطابق اسم المنشأة':'خطأ: '+m};
+
+/* ---------- gate ---------- */
+let setup=false;
+async function gate(){
+  if(tok){try{D=await rpc('adm_dashboard',{tok});return show()}catch(e){tok=null;sessionStorage.removeItem(TK)}}
+  try{setup=!(await rpc('mh_admin_status'))}catch(e){$('#gmsg').textContent='تعذّر الاتصال بالخادم'}
+  if(setup){$('#gt').textContent='إنشاء حساب المطوّر';$('#gs').textContent='أول تشغيل: اختر اسم مستخدم وكلمة مرور قوية (10 أحرف على الأقل). لن يمكن إنشاء حساب آخر بعده.';$('#gp2w').hidden=false;$('#gb').textContent='إنشاء الحساب';$('#gp').autocomplete='new-password'}
+}
+$('#gform').addEventListener('submit',async e=>{e.preventDefault();const u=$('#gu').value,p=$('#gp').value;$('#gmsg').textContent='';
+  if(setup&&p!==$('#gp2').value){$('#gmsg').textContent='كلمتا المرور غير متطابقتين';return}
+  $('#gb').disabled=true;try{const t=await rpc(setup?'mh_admin_setup':'mh_admin_login',{u,p});if(!t){$('#gmsg').textContent='بيانات الدخول غير صحيحة';return}
+    tok=t;sessionStorage.setItem(TK,t);D=await rpc('adm_dashboard',{tok});show()}catch(err){$('#gmsg').textContent=emsg(err)}finally{$('#gb').disabled=false}});
+
+function show(){$('#gate').hidden=true;$('#gate').style.display='none';$('#app').hidden=false;render()}
+async function refresh(){D=await rpc('adm_dashboard',{tok});render()}
+$('#reload').onclick=()=>refresh().then(()=>toast('تم التحديث'));
+$('#out').onclick=async()=>{try{await rpc('adm_logout',{tok})}catch(e){}sessionStorage.removeItem(TK);location.reload()};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()};
+$('#chpw').onclick=()=>dlg(`<h3>تغيير كلمة مرور المطوّر</h3><div class="grid"><div><label>الحالية</label><input type="password" id="o1"></div><div><label>الجديدة (10+)</label><input type="password" id="o2"></div></div><div class="acts"><button class="btn p" id="ok">حفظ</button><button class="btn" data-x>إلغاء</button></div>`,
+  b=>b.querySelector('#ok').onclick=async()=>{try{const ok=await rpc('adm_passwd',{tok,oldp:b.querySelector('#o1').value,newp:b.querySelector('#o2').value});toast(ok?'تم تغيير كلمة المرور':'كلمة المرور الحالية غير صحيحة');if(ok)close()}catch(e){toast(emsg(e))}});
+
+const dlgEl=$('#dlg');function dlg(html,bind){$('#dbox').innerHTML=html;dlgEl.hidden=false;bind&&bind($('#dbox'))}
+function close(){dlgEl.hidden=true}dlgEl.addEventListener('click',e=>{if(e.target===dlgEl||e.target.closest('[data-x]'))close()});
+const planName=id=>((D.plans||[]).find(p=>p.id===id)||{}).name||id||'—';
+
+/* ---------- views ---------- */
+function render(){const m=$('#main'),s=D.stats||{};
+  const kp=`<div class="kpis"><div class="kpi"><span>كل المنشآت</span><b>${f0(s.total)}</b></div><div class="kpi"><span>في التجربة</span><b>${f0(s.trial)}</b></div><div class="kpi"><span>مشتركون</span><b style="color:#1d7a4e">${f0(s.active)}</b></div><div class="kpi"><span>منتهية</span><b style="color:#9a5b00">${f0(s.expired)}</b></div><div class="kpi"><span>إيراد هذا الشهر</span><b>${f0(s.revenue_month)}<small style="font-size:13px"> ر.س</small></b></div><div class="kpi"><span>إجمالي الإيراد</span><b>${f0(s.revenue_total)}<small style="font-size:13px"> ر.س</small></b></div></div>`;
+  if(tab==='orgs'){const rows=(D.orgs||[]).filter(o=>(!fs||o.state===fs)&&(!q||(o.name+' '+(o.phone||'')+' '+(o.users||[]).map(u=>u.username).join(' ')).toLowerCase().includes(q.toLowerCase())));
+    m.innerHTML=kp+`<div class="card"><h2>المنشآت المشتركة</h2><div class="bar"><input id="q" placeholder="بحث بالاسم أو الجوال أو اسم المستخدم" value="${esc(q)}"><select id="fs"><option value="">كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}"${fs===k?' selected':''}>${ST[k]}</option>`).join('')}</select></div>
+     <div class="scroll"><table><thead><tr><th>المنشأة</th><th>المستخدم</th><th>الباقة</th><th>الحالة</th><th>تنتهي</th><th>المدفوع</th><th>آخر دخول</th><th></th></tr></thead><tbody>${rows.map(o=>`<tr><td><b>${esc(o.name)}</b><div class="muted" dir="ltr" style="text-align:right">${esc(o.phone||'')}</div></td><td dir="ltr" style="text-align:right">${esc((o.users||[]).map(u=>u.username).join(', '))}</td><td>${esc(planName(o.plan_id))}${o.custom_month!=null||o.custom_year!=null?' <span class="chip s-trial">سعر خاص</span>':''}</td>
+      <td><span class="chip s-${o.state}">${ST[o.state]||o.state}</span></td><td class="n">${fd(o.state==='active'?o.paid_until:o.trial_ends)}</td><td class="n">${f0(o.paid_total)}</td><td class="n">${fd(o.last_seen)}</td><td><button class="btn" data-org="${esc(o.id)}">إدارة</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">لا توجد منشآت</td></tr>'}</tbody></table></div></div>`;
+    $('#q').oninput=e=>{q=e.target.value;const c=e.target.selectionStart;render();const i=$('#q');i.focus();i.setSelectionRange(c,c)};$('#fs').onchange=e=>{fs=e.target.value;render()};
+    m.querySelectorAll('[data-org]').forEach(b=>b.onclick=()=>orgDlg(b.dataset.org))}
+  else if(tab==='plans'){m.innerHTML=kp+`<div class="card"><h2>الباقات والأسعار</h2><p class="muted">غيّر السعر واضغط «حفظ». السعر الجديد يظهر فوراً للعملاء في شاشة الاشتراك. للعميل الواحد يمكنك وضع سعر خاص من «المنشآت ← إدارة».</p>
+     <div class="scroll"><table><thead><tr><th>الرمز</th><th>الاسم</th><th>الوصف</th><th>حد المحطات</th><th>شهري (ر.س)</th><th>سنوي (ر.س)</th><th>الترتيب</th><th>مفعّلة</th><th></th></tr></thead><tbody>
+     ${(D.plans||[]).map(p=>planRow(p)).join('')}${planRow({id:'',name:'',note:'',max_stations:1,price_month:0,price_year:0,sort:9,active:true},true)}</tbody></table></div></div>`;
+    m.querySelectorAll('[data-save-plan]').forEach(b=>b.onclick=async()=>{const r=b.closest('tr'),v=k=>r.querySelector('[name='+k+']');const p={id:v('id').value.trim(),name:v('name').value.trim(),note:v('note').value,max_stations:+v('max_stations').value||1,price_month:+v('price_month').value||0,price_year:+v('price_year').value||0,sort:+v('sort').value||0,active:v('active').checked};
+      if(!/^[a-z0-9_-]{2,20}$/.test(p.id)||!p.name){toast('الرمز بالإنجليزي الصغير (2-20) والاسم مطلوبان');return}try{await rpc('adm_plan_save',{tok,p});toast('تم حفظ الباقة');refresh()}catch(e){toast(emsg(e))}})}
+  else if(tab==='coupons'){m.innerHTML=kp+`<div class="card"><h2>إضافة عرض / كود خصم</h2><div class="grid"><div><label>الكود</label><input id="cc" placeholder="RAMADAN30" style="direction:ltr"></div><div><label>النوع</label><select id="ck"><option value="percent">نسبة %</option><option value="amount">مبلغ ثابت (ر.س)</option></select></div><div><label>القيمة</label><input id="cv" type="number" min="0"></div><div><label>صالح حتى</label><input id="cu" type="date"></div><div><label>أقصى عدد استخدام</label><input id="cm" type="number" min="1" placeholder="بلا حد"></div><div><label>ملاحظة</label><input id="cn"></div></div><div class="acts"><button class="btn o" id="cadd">حفظ الكود</button></div></div>
+     <div class="card"><h2>الأكواد الحالية</h2><div class="scroll"><table><thead><tr><th>الكود</th><th>الخصم</th><th>صالح حتى</th><th>الاستخدام</th><th>الحالة</th><th>ملاحظة</th><th></th></tr></thead><tbody>${(D.coupons||[]).map(c=>`<tr><td dir="ltr" style="text-align:right"><b>${esc(c.code)}</b></td><td class="n">${c.kind==='percent'?f0(c.value)+'%':f0(c.value)+' ر.س'}</td><td class="n">${c.valid_until?fd(c.valid_until):'مفتوح'}</td><td class="n">${f0(c.used)}${c.max_uses?' / '+f0(c.max_uses):''}</td><td><span class="chip ${c.active?'s-active':'s-suspended'}">${c.active?'مفعّل':'معطّل'}</span></td><td>${esc(c.note)}</td>
+      <td style="white-space:nowrap"><button class="btn" data-tog="${esc(c.code)}">${c.active?'تعطيل':'تفعيل'}</button> <button class="btn r" data-del="${esc(c.code)}">حذف</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد أكواد بعد</td></tr>'}</tbody></table></div></div>`;
+    $('#cadd').onclick=async()=>{const p={code:$('#cc').value.trim(),kind:$('#ck').value,value:+$('#cv').value,valid_until:$('#cu').value,max_uses:$('#cm').value,note:$('#cn').value,active:true};
+      if(!p.code||!(p.value>0)){toast('اكتب الكود وقيمة الخصم');return}if(p.kind==='percent'&&p.value>100){toast('النسبة لا تتجاوز 100');return}try{await rpc('adm_coupon_save',{tok,p});toast('تم حفظ الكود');refresh()}catch(e){toast(emsg(e))}};
+    m.querySelectorAll('[data-tog]').forEach(b=>b.onclick=async()=>{const c=D.coupons.find(x=>x.code===b.dataset.tog);try{await rpc('adm_coupon_save',{tok,p:Object.assign({},c,{active:!c.active,valid_until:c.valid_until||'',max_uses:c.max_uses??''})});refresh()}catch(e){toast(emsg(e))}});
+    m.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>dlg(`<h3>حذف الكود ${esc(b.dataset.del)}؟</h3><div class="acts"><button class="btn r" id="ok">حذف</button><button class="btn" data-x>إلغاء</button></div>`,x=>x.querySelector('#ok').onclick=async()=>{try{await rpc('adm_coupon_del',{tok,c:b.dataset.del});close();refresh()}catch(e){toast(emsg(e))}}))}
+  else{m.innerHTML=kp+`<div class="card"><h2>سجل المدفوعات</h2><p class="muted">لتسجيل دفعة جديدة: «المنشآت ← إدارة ← تسجيل دفعة».</p><div class="scroll"><table><thead><tr><th>التاريخ</th><th>المنشأة</th><th>المبلغ</th><th>المدة</th><th>الطريقة</th><th>الكود</th><th>ملاحظة</th><th></th></tr></thead><tbody>${(D.payments||[]).map(p=>`<tr><td class="n">${fd(p.created_at)}</td><td>${esc(p.org_name||'—')}</td><td class="n"><b>${f0(p.amount)}</b> ر.س</td><td class="n">${p.months} شهر</td><td>${esc(p.method)}</td><td dir="ltr">${esc(p.coupon||'')}</td><td>${esc(p.note)}</td><td><button class="btn r" data-pd="${esc(p.id)}">حذف</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">لا توجد مدفوعات بعد</td></tr>'}</tbody></table></div></div>`;
+    m.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>dlg('<h3>حذف هذه الدفعة من السجل؟</h3><p class="muted">لن يتغير تاريخ انتهاء الاشتراك تلقائياً — عدّله من إدارة المنشأة إن لزم.</p><div class="acts"><button class="btn r" id="ok">حذف</button><button class="btn" data-x>إلغاء</button></div>',x=>x.querySelector('#ok').onclick=async()=>{try{await rpc('adm_payment_del',{tok,pid:b.dataset.pd});close();refresh()}catch(e){toast(emsg(e))}}))}
+}
+function planRow(p,isNew){return`<tr><td><input name="id" value="${esc(p.id)}" ${isNew?'placeholder="رمز جديد"':'readonly'} style="direction:ltr;min-width:90px"></td><td><input name="name" value="${esc(p.name)}" style="min-width:120px"></td><td><input name="note" value="${esc(p.note)}" style="min-width:140px"></td><td><input name="max_stations" type="number" min="1" value="${p.max_stations}" style="width:80px"></td><td><input name="price_month" type="number" min="0" value="${p.price_month}" style="width:100px"></td><td><input name="price_year" type="number" min="0" value="${p.price_year}" style="width:100px"></td><td><input name="sort" type="number" value="${p.sort}" style="width:64px"></td><td><input name="active" type="checkbox" ${p.active?'checked':''} style="width:auto"></td><td><button class="btn ${isNew?'o':'p'}" data-save-plan>${isNew?'إضافة':'حفظ'}</button></td></tr>`}
+
+function orgDlg(id){const o=D.orgs.find(x=>x.id===id);if(!o)return;
+  dlg(`<h3>${esc(o.name)}</h3><p class="muted">أُنشئت ${fd(o.created_at)} — <span class="chip s-${o.state}">${ST[o.state]}</span> — ${o.docs} سجل بيانات</p>
+   <div class="grid"><div><label>اسم المنشأة</label><input id="e_name" value="${esc(o.name)}"></div><div><label>الجوال</label><input id="e_phone" value="${esc(o.phone||'')}" dir="ltr"></div>
+   <div><label>الباقة</label><select id="e_plan">${(D.plans||[]).map(p=>`<option value="${esc(p.id)}"${p.id===o.plan_id?' selected':''}>${esc(p.name)}</option>`).join('')}</select></div>
+   <div><label>الحالة</label><select id="e_status"><option value="trial"${o.status==='trial'?' selected':''}>تجربة / عادي</option><option value="active"${o.status==='active'?' selected':''}>مفعّل</option><option value="suspended"${o.status==='suspended'?' selected':''}>موقوف</option></select></div>
+   <div><label>نهاية التجربة</label><input id="e_trial" type="date" value="${iso(o.trial_ends)}"></div><div><label>الاشتراك مدفوع حتى</label><input id="e_paid" type="date" value="${iso(o.paid_until)}"></div>
+   <div><label>سعر شهري خاص (فارغ = سعر الباقة)</label><input id="e_cm" type="number" min="0" value="${o.custom_month??''}"></div><div><label>سعر سنوي خاص</label><input id="e_cy" type="number" min="0" value="${o.custom_year??''}"></div></div>
+   <label style="display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:10px">ملاحظات داخلية</label><textarea id="e_note" rows="2">${esc(o.admin_note||'')}</textarea>
+   <div class="acts"><button class="btn p" id="e_save">حفظ التعديلات</button><button class="btn" id="e_t7">تمديد التجربة 7 أيام</button><button class="btn" data-x>إغلاق</button></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3 style="font-size:16px">تسجيل دفعة (تحويل بنكي / نقدي)</h3>
+   <div class="grid"><div><label>المبلغ (ر.س)</label><input id="p_amt" type="number" min="0"></div><div><label>المدة</label><select id="p_m"><option value="1">شهر</option><option value="3">3 أشهر</option><option value="6">6 أشهر</option><option value="12">سنة</option></select></div><div><label>الطريقة</label><select id="p_meth"><option>تحويل بنكي</option><option>نقدي</option><option>بوابة دفع</option><option>مجاني / عرض</option></select></div><div><label>كود الخصم المستخدم</label><input id="p_c" dir="ltr"></div><div><label>ملاحظة</label><input id="p_n"></div></div>
+   <div class="acts"><button class="btn o" id="p_add">تسجيل الدفعة وتفعيل الاشتراك</button></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3 style="font-size:16px">المستخدمون</h3>
+   ${(o.users||[]).map(u=>`<div class="bar" style="align-items:center"><b dir="ltr" style="flex:1">${esc(u.username)}</b><input type="password" placeholder="كلمة مرور جديدة (8+)" data-np="${esc(u.id)}" autocomplete="new-password"><button class="btn" data-sp="${esc(u.id)}">تعيين</button></div>`).join('')}
+   <p class="muted">يُستخدم عند نسيان العميل كلمة مروره: اكتب له كلمة مؤقتة وأرسلها له، ويغيّرها هو من «الحساب».</p>
+   <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><details><summary style="cursor:pointer;color:#b0302f;font-weight:700">حذف المنشأة نهائياً</summary><p class="muted">يحذف المنشأة وكل بياناتها ومستخدميها ولا يمكن التراجع. اكتب اسم المنشأة كما هو للتأكيد.</p><div class="bar"><input id="d_name" placeholder="${esc(o.name)}"><button class="btn r" id="d_go">حذف نهائي</button></div></details>`,
+  b=>{const v=s=>b.querySelector(s).value;
+    b.querySelector('#e_save').onclick=async()=>{try{await rpc('adm_org_save',{tok,oid:id,p:{name:v('#e_name'),phone:v('#e_phone'),plan_id:v('#e_plan'),status:v('#e_status'),trial_ends:v('#e_trial')?v('#e_trial')+'T23:59:59+03:00':o.trial_ends,paid_until:v('#e_paid')?v('#e_paid')+'T23:59:59+03:00':'',custom_month:v('#e_cm'),custom_year:v('#e_cy'),admin_note:v('#e_note')}});toast('تم الحفظ');close();refresh()}catch(e){toast(emsg(e))}};
+    b.querySelector('#e_t7').onclick=async()=>{const base=Math.max(Date.now(),new Date(o.trial_ends).getTime());try{await rpc('adm_org_save',{tok,oid:id,p:{trial_ends:new Date(base+7*864e5).toISOString()}});toast('تم تمديد التجربة 7 أيام');close();refresh()}catch(e){toast(emsg(e))}};
+    b.querySelector('#p_add').onclick=async()=>{const a=+v('#p_amt');if(!(a>=0)||v('#p_amt')===''){toast('اكتب المبلغ');return}try{await rpc('adm_payment_add',{tok,oid:id,amount:a,months:+v('#p_m'),method:v('#p_meth'),coupon:v('#p_c'),note:v('#p_n')});toast('تم تسجيل الدفعة وتفعيل الاشتراك');close();refresh()}catch(e){toast(emsg(e))}};
+    b.querySelectorAll('[data-sp]').forEach(x=>x.onclick=async()=>{const np=b.querySelector('[data-np="'+x.dataset.sp+'"]').value;try{await rpc('adm_user_setpass',{tok,uid:x.dataset.sp,newp:np});toast('تم تعيين كلمة المرور الجديدة')}catch(e){toast(emsg(e))}});
+    b.querySelector('#d_go').onclick=async()=>{try{await rpc('adm_org_delete',{tok,oid:id,confirm_name:v('#d_name')});toast('تم حذف المنشأة');close();refresh()}catch(e){toast(emsg(e))}};
+  })}
+gate();
+}
+</script>
+</body>
+</html>
