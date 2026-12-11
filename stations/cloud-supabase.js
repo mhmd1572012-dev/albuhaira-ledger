@@ -69,7 +69,7 @@
   function setupScreen(){return new Promise(function(resolve){
     screen('<h1>إنشاء حساب الدخول</h1><p>أول تشغيل: اختر اسم المستخدم وكلمة المرور التي ستدخل بها البرنامج من أي جهاز.</p>'+
       F('sbU','اسم المستخدم','text','username')+F('sbP','كلمة المرور (6 أحرف على الأقل)','password','new-password')+F('sbP2','تأكيد كلمة المرور','password','new-password')+
-      '<button type="submit" id="sbGo">إنشاء الحساب والدخول</button>',
+      '<button type="submit" id="sbGo">إنشاء الحساب والدخول</button>'+'<p style="font-size:12px;margin-top:14px;text-align:center;color:#7a84a0"><a href="#" onclick="window.__bhContact&&window.__bhContact();return false" style="color:#23397a;font-weight:700">✉️ التواصل مع المطور</a><br>جميع الحقوق محفوظة © '+new Date().getFullYear()+' لصالح مؤسسة العزي للبرمجيات</p>',
       function($,msg,g){var u=$('sbU').value.trim(),p=$('sbP').value;if(p!==$('sbP2').value){msg('كلمتا المرور غير متطابقتين');return}
         $('sbGo').disabled=true;msg('جارٍ الإنشاء…',true);
         sb.rpc('st_setup',{u:u,p:p}).then(function(r){$('sbGo').disabled=false;if(r.error){msg(emsg(r.error));if(/exists/.test(r.error.message))setTimeout(function(){location.reload()},1500);return}
@@ -78,7 +78,7 @@
   function loginScreen(){return new Promise(function(resolve){
     screen('<h1>حسابات محطات البحيرة</h1><p>سجّل الدخول لفتح بياناتك المحفوظة في السحابة</p>'+
       F('sbU','اسم المستخدم','text','username')+F('sbP','كلمة المرور','password','current-password')+
-      '<button type="submit" id="sbGo">دخول</button><p style="font-size:12px;margin-top:12px">نسيت كلمة المرور؟ احذف صف الحساب من جدول stations_auth في لوحة Supabase ثم أنشئ حساباً جديداً — البيانات لا تُحذف.</p>',
+      '<button type="submit" id="sbGo">دخول</button><p style="font-size:12px;margin-top:12px">نسيت كلمة المرور؟ احذف صف الحساب من جدول stations_auth في لوحة Supabase ثم أنشئ حساباً جديداً — البيانات لا تُحذف.</p>'+'<p style="font-size:12px;margin-top:14px;text-align:center;color:#7a84a0"><a href="#" onclick="window.__bhContact&&window.__bhContact();return false" style="color:#23397a;font-weight:700">✉️ التواصل مع المطور</a><br>جميع الحقوق محفوظة © '+new Date().getFullYear()+' لصالح مؤسسة العزي للبرمجيات</p>',
       function($,msg,g){$('sbGo').disabled=true;msg('جارٍ التحقق…',true);
         sb.rpc('st_login',{u:$('sbU').value,p:$('sbP').value}).then(function(r){$('sbGo').disabled=false;
           if(r.error){msg(emsg(r.error));return}if(!r.data){msg('اسم المستخدم أو كلمة المرور غير صحيحة');return}
