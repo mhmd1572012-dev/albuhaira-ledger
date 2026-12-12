@@ -1,5 +1,5 @@
 /* محطاتي — عامل الخدمة: يفتح البرنامج كتطبيق ويعمل بدون إنترنت للواجهة (البيانات تُحفظ في السحابة) */
-const C='mahatati-2026.12.12b';
+const C='mahatati-2026.12.12d';
 const SHELL=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
