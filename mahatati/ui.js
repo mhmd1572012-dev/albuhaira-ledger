@@ -1,13 +1,12 @@
 /* ===== محطاتي — أدوات الواجهة: تبديل العرض، التثبيت كتطبيق، ما الجديد، التواصل مع المطور ===== */
 (function(){
   'use strict';
-  var VERSION='2026.12.12-b';
+  var VERSION='2026.12.12-c';
   var CHANGES=[
-    ['⛽','اسم جديد: «محطاتي»','البرنامج أصبح منصة اشتراكات يمكن لأي منشأة محطات وقود التسجيل فيها.'],
-    ['🏢','تسجيل المنشآت وتجربة مجانية 14 يوماً','كل منشأة لها حسابها وبياناتها المنفصلة تماماً عن غيرها.'],
-    ['💳','الباقات والاشتراك','باقة محطة واحدة، وعدة محطات، والمؤسسات — شهري أو سنوي، مع أكواد الخصم. من زر «الحساب» ← «الاشتراك والباقات».'],
-    ['🔐','حماية أقوى','كل التحقق يتم على الخادم: فصل بيانات المنشآت، وقفل بعد المحاولات الخاطئة، وحد المحطات حسب الباقة.'],
-    ['📱','تبديل الجوال/الكمبيوتر والتثبيت كتطبيق','أزرار واضحة أسفل الشاشة، وتثبيت بأيقونة «محطاتي».']
+    ['🧹','شاشة أنظف','أزرار العرض والحساب والتثبيت أصبحت مخفية، وتظهر عند الضغط على لسان «الأدوات» في يسار الشاشة.'],
+    ['⛽','اسم جديد: «محطاتي»','البرنامج أصبح منصة اشتراكات يمكن لأي منشأة محطات وقود التسجيل فيها، مع تجربة مجانية 14 يوماً.'],
+    ['💳','الباقات والاشتراك','من «الأدوات» ← «الحساب والاشتراك»: الباقات الشهرية والسنوية وأكواد الخصم.'],
+    ['🔐','حماية أقوى','فصل كامل لبيانات كل منشأة، وقفل بعد المحاولات الخاطئة، وكل التحقق على الخادم.']
   ];
   var DEV={org:'مؤسسة العزي للبرمجيات',email:'mhmd1991421@gmail.com'};
   window.__BH_DEV=DEV;
@@ -15,7 +14,7 @@
 
   var css=document.createElement('style');css.textContent=
    '#bhDock{position:fixed;left:12px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:10060;display:flex;flex-direction:column;gap:8px;align-items:flex-end;direction:rtl;font:600 13px/1.4 "IBM Plex Sans Arabic",Tahoma,sans-serif}'+
-   '#bhSeg{display:flex;background:#fff;border:1px solid #cfd6e6;border-radius:14px;padding:4px;box-shadow:0 8px 24px rgba(20,30,70,.18);gap:2px}'+
+   '#bhTab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:10061;border:0;background:#23397a;color:#fff;border-radius:0 14px 14px 0;padding:14px 8px 14px 6px;cursor:pointer;box-shadow:0 6px 18px rgba(20,30,70,.25);font:700 12px/1.2 "IBM Plex Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px;opacity:.85;transition:opacity .15s,padding .15s}'+'#bhTab:hover,#bhTab:focus-visible{opacity:1;padding-left:10px}#bhTab .ar{font-size:14px;transition:transform .2s}#bhTab.open .ar{transform:rotate(180deg)}#bhTab .lb{writing-mode:vertical-rl}'+'#bhDock{transition:opacity .18s,transform .18s}#bhDock.off{opacity:0;transform:translateX(-24px);pointer-events:none;visibility:hidden}html.bh-off #vPill{display:none!important}'+'@media print{#bhTab{display:none!important}}'+'#bhSeg{display:flex;background:#fff;border:1px solid #cfd6e6;border-radius:14px;padding:4px;box-shadow:0 8px 24px rgba(20,30,70,.18);gap:2px}'+
    '#bhSeg button{border:0;background:none;font:inherit;font-family:inherit;color:#3a4566;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px;display:flex;gap:6px;align-items:center;white-space:nowrap}'+
    '#bhSeg button.on{background:#23397a;color:#fff}#bhSeg button:focus-visible{outline:2px solid #ff8a00}'+
    '#bhRow{display:flex;gap:6px;flex-wrap:wrap}'+
@@ -90,12 +89,19 @@
   function dock(){if(document.getElementById('bhDock'))return;var d=document.createElement('div');d.id='bhDock';
     d.innerHTML='<div id="bhSeg" role="group" aria-label="طريقة العرض"><button data-v="mobile">📱 <span>جوال</span></button><button data-v="desktop">💻 <span>كمبيوتر</span></button><button data-v="auto">⚙️ <span>تلقائي</span></button></div>'+
       '<div id="bhRow"><button id="bhAcc" title="الحساب: تغيير كلمة المرور أو الخروج"><i></i><span>الحساب والاشتراك</span></button><button class="inst" id="bhInst">⬇️ <span>تثبيت كتطبيق</span></button><button id="bhCt">✉️ <span>المطور</span></button><button id="bhNew">🔔 <span>الجديد</span></button></div>';
-    document.body.appendChild(d);
+    d.classList.add('off');document.documentElement.classList.add('bh-off');document.body.appendChild(d);
+    var tb=document.createElement('button');tb.id='bhTab';tb.type='button';tb.setAttribute('aria-expanded','false');tb.setAttribute('aria-controls','bhDock');tb.title='إظهار أدوات العرض والحساب';
+    tb.innerHTML='<span class="ar">❯</span><span class="lb">الأدوات</span>';document.body.appendChild(tb);
+    var setOpen=function(o){d.classList.toggle('off',!o);tb.classList.toggle('open',o);tb.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('bh-off',!o)};
+    tb.onclick=function(e){e.stopPropagation();setOpen(d.classList.contains('off'))};
+    document.addEventListener('click',function(e){if(!d.classList.contains('off')&&!d.contains(e.target)&&!e.target.closest('#vPill')&&e.target!==tb)setOpen(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+    d.addEventListener('click',function(e){if(e.target.closest('#bhSeg button,#bhRow button'))setTimeout(function(){setOpen(false)},250)});
     d.querySelectorAll('#bhSeg button').forEach(function(b){b.onclick=function(){setView(b.dataset.v)}});
     d.querySelector('#bhAcc').onclick=function(){window.__mh&&window.__mh.account()};
     d.querySelector('#bhInst').onclick=install;d.querySelector('#bhInst').hidden=standalone();
     d.querySelector('#bhCt').onclick=contact;d.querySelector('#bhNew').onclick=function(){whatsNew(true)};
-    var mm=matchMedia('(max-width:600px)');var fit=function(){d.classList.toggle('min',mm.matches)};fit();try{mm.addEventListener('change',fit)}catch(e){}
+    var mm=matchMedia('(max-width:600px)');var fit=function(){d.classList.remove('min')};fit();try{mm.addEventListener('change',fit)}catch(e){}
     paintSeg()}
   /* run after cloud sign-in finishes (the cloud pill appears) */
   onBody(function(){
