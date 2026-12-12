@@ -15,7 +15,7 @@
   var fd=function(s){if(!s)return'—';var d=new Date(s);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
 
   function err(e){var m=String((e&&(e.message||e.code))||e||'');var x=new Error(m);
-    x.code=/^auth$|28000/.test(m)||(e&&e.code==='28000')?'auth':/^(expired|suspended|limit)/.test(m)?'invalid_argument':/too large|quota/i.test(m)?'quota_exceeded':'unavailable';
+    x.code=/^conflict/.test(m)?'aborted':/^auth$|28000/.test(m)||(e&&e.code==='28000')?'auth':/^(expired|suspended|limit)/.test(m)?'invalid_argument':/too large|quota/i.test(m)?'quota_exceeded':'unavailable';
     x.mh=m;return x}
   function rpc(fn,args){return sb.rpc(fn,args).then(function(r){if(r.error)throw err(r.error);return r.data},function(e){throw err(e)})}
   var noticeAt=0;
@@ -39,13 +39,19 @@
   function changed(coll){fire(coll);try{chan&&chan.send({type:'broadcast',event:'chg',payload:{c:coll}})}catch(e){}}
   function watch(coll,fn){ensureChannel();(watchers[coll]=watchers[coll]||[]).push(fn);return function(){watchers[coll]=(watchers[coll]||[]).filter(function(f){return f!==fn})}}
   function snapDoc(id,data){return{id:id,exists:data!=null,data:function(){return data==null?undefined:JSON.parse(JSON.stringify(data))}}}
+  var VER={},V2=true;
+  var missing=function(e){return /Could not find the function|PGRST202|does not exist/i.test(String(e&&e.message||''))};
+  function rpcV(fn2,a2,fn1,a1,map1){if(!V2)return rpcA(fn1,a1).then(map1);return rpcA(fn2,a2).catch(function(e){if(missing(e)){V2=false;return rpcA(fn1,a1).then(map1)}throw e})}
+  var vset=function(path,v){if(v==null)delete VER[path];else VER[path]=v};
+  function conflictNotice(coll){fire(coll);if(Date.now()-noticeAt<3000)return;noticeAt=Date.now();
+    info('تم التعديل من جهاز آخر','عُدّلت هذه البيانات من جهاز آخر قبل حفظ تعديلك، فلم يُحفظ حتى لا يُمسح عمل الآخر. حمّلنا أحدث نسخة الآن — راجعها ثم أعد إدخال تعديلك.')}
   function docRef(path){var s=split(path);return{id:s.id,
-    get:function(){return rpcA('mh_get',{tok:tok,pth:path}).then(function(d){return snapDoc(s.id,d)})},
-    set:function(obj){return rpcA('mh_put',{tok:tok,pth:path,c:s.coll,i:s.id,d:obj}).then(function(){changed(s.coll)})},
-    delete:function(){return rpcA('mh_del',{tok:tok,pth:path}).then(function(){changed(s.coll)})},
+    get:function(){return rpcV('mh_get2',{tok:tok,pth:path},'mh_get',{tok:tok,pth:path},function(d){return{data:d,ver:null}}).then(function(r){vset(path,r&&r.ver);return snapDoc(s.id,r?r.data:null)})},
+    set:function(obj){return rpcV('mh_put2',{tok:tok,pth:path,c:s.coll,i:s.id,d:obj,expect:VER[path]==null?null:VER[path]},'mh_put',{tok:tok,pth:path,c:s.coll,i:s.id,d:obj},function(){return null}).then(function(nv){vset(path,nv);changed(s.coll)},function(e){if(e.code==='aborted')conflictNotice(s.coll);throw e})},
+    delete:function(){return rpcV('mh_del2',{tok:tok,pth:path,expect:VER[path]==null?null:VER[path]},'mh_del',{tok:tok,pth:path},function(){return null}).then(function(){vset(path,null);changed(s.coll)},function(e){if(e.code==='aborted')conflictNotice(s.coll);throw e})},
     onSnapshot:function(cb,onErr){var me=this;return watch(s.coll,function(){me.get().then(cb,onErr||function(){})})}}}
   function query(coll){return{limit:function(){return query(coll)},
-    get:function(){return rpcA('mh_list',{tok:tok,c:coll}).then(function(a){var docs=(a||[]).map(function(x){return snapDoc(x.id,x.data)});return{docs:docs,size:docs.length,empty:!docs.length}})},
+    get:function(){return rpcV('mh_list2',{tok:tok,c:coll},'mh_list',{tok:tok,c:coll},function(a){return a}).then(function(a){var docs=(a||[]).map(function(x){vset(coll+'/'+x.id,x.ver);return snapDoc(x.id,x.data)});return{docs:docs,size:docs.length,empty:!docs.length}})},
     onSnapshot:function(cb,onErr){var me=this;return watch(coll,function(){me.get().then(cb,onErr||function(){})})}}}
   function collection(name){var q=query(name);q.doc=function(id){return docRef(name+'/'+id)};return q}
   var DBAPI={doc:docRef,collection:collection};
@@ -118,7 +124,7 @@
       '<div class="two"><div>'+F('suN','عدد المحطات','number','off','ltr')+'</div><div>'+F('suPh','رقم الجوال','tel','tel','ltr','05xxxxxxxx')+'</div></div>'+
       F('suU','اسم المستخدم (للدخول)','text','username','ltr','بالإنجليزي أو العربي، بدون مسافات')+
       '<div class="two"><div>'+F('suP','كلمة المرور','password','new-password','ltr')+'</div><div>'+F('suP2','تأكيدها','password','new-password','ltr')+'</div></div>'+
-      '<label class="ck"><input type="checkbox" id="suAg"> أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأن بيانات منشأتي محفوظة في السحابة.</label>'+
+      '<label class="ck"><input type="checkbox" id="suAg"><span>أوافق على <a href="terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>، وأن بيانات منشأتي محفوظة في السحابة.</span></label>'+
       '<button type="submit" class="or" id="suGo">ابدأ التجربة المجانية</button><button type="button" class="ln" id="suIn">لدي حساب — تسجيل الدخول</button>',
       function($,msg,g){var o=$('suO').value.trim(),act=g.querySelector('input[name=act]:checked').value,n=parseInt($('suN').value||'1',10)||1,ph=$('suPh').value.trim(),u=$('suU').value.trim(),p=$('suP').value;
         if(o.length<2){msg('اكتب اسم المنشأة');return}if(!/^[a-zA-Z0-9_.؀-ۿ-]{3,30}$/.test(u)){msg('اسم المستخدم من 3 إلى 30 حرفاً أو رقماً، بدون مسافات');return}
@@ -160,13 +166,27 @@
       m.querySelector('#mhAp').onclick=function(){cp=m.querySelector('#mhCp').value.trim();quote()};
       draw();quote()}).catch(function(){info('تعذّر التحميل','تحقق من الإنترنت وأعد المحاولة.')})}
 
+
+  var AL={create:'إنشاء',update:'تعديل',delete:'حذف'};
+  function pathName(p){var s=split(p);if(p==='app/config')return'الإعدادات والمحطات والعملاء';if(s.coll==='months')return'يوميات شهر '+s.id;if(s.coll==='b')return'سجلات '+s.id;return p}
+  function auditLog(){rpc('mh_audit_list',{tok:tok,lim:200}).catch(function(e){if(missing(e)){info('قريباً','سجل العمليات يتفعّل خلال دقائق بعد تحديث الخادم.');return null}throw e}).then(function(rows){if(!rows)return;
+    modal('سجل العمليات','آخر 200 عملية حفظ — مسجّلة على الخادم ولا يمكن تعديلها أو حذفها',
+      (rows.length?'<div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:#5b6580;text-align:right"><th style="padding:6px">الوقت</th><th>المستخدم</th><th>العملية</th><th>البيانات</th><th>الإصدار</th></tr></thead><tbody>'+
+      rows.map(function(r){var d=new Date(r.at);return'<tr style="border-top:1px solid #eef1f7"><td style="padding:6px;white-space:nowrap">'+d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</td><td dir="ltr" style="text-align:right">'+esc(r.username||'')+'</td><td>'+esc(AL[r.action]||r.action)+'</td><td>'+esc(pathName(r.path))+'</td><td style="white-space:nowrap">'+(r.old_ver==null?'':r.old_ver+' ← ')+(r.new_ver==null?'—':r.new_ver)+'</td></tr>'}).join('')+'</tbody></table></div>'
+      :'<p style="margin:0">لا توجد عمليات مسجّلة بعد. كل حفظ من الآن فصاعداً يُسجَّل هنا.</p>')+'<div class="acts"><button class="btn p" data-x>إغلاق</button></div>')}).catch(function(){info('تعذّر التحميل','تحقق من الإنترنت وأعد المحاولة.')})}
+  function exportAll(btn){var t=btn.textContent;btn.textContent='جارٍ التجهيز…';btn.disabled=true;
+    rpc('mh_export',{tok:tok}).catch(function(e){if(missing(e)){btn.textContent=t;btn.disabled=false;info('قريباً','التصدير يتفعّل خلال دقائق بعد تحديث الخادم.');return null}throw e}).then(function(x){if(!x)return;var b=new Blob([JSON.stringify(x,null,1)],{type:'application/json'});var a=document.createElement('a');var d=new Date();
+      a.href=URL.createObjectURL(b);a.download='محطاتي-'+(ME&&ME.org?ME.org.name:'بيانات').replace(/[\\/:*?"<>|]/g,'')+'-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);btn.textContent='تم التصدير ✓';btn.disabled=false},
+      function(){btn.textContent=t;btn.disabled=false;info('تعذّر التصدير','تحقق من الإنترنت وأعد المحاولة.')})}
   function account(){rpc('mh_me',{tok:tok}).then(function(me){ME=me;
     var m=modal('حساب المنشأة',esc(me.org.name),
       '<div class="kv"><span>المنشأة</span><b>'+esc(me.org.name)+'</b><span>اسم المستخدم</span><b dir="ltr" style="text-align:right">'+esc(me.user.username)+'</b><span>الباقة</span><b>'+esc(me.plan?me.plan.name:'—')+'</b><span>الحالة</span><b>'+esc(stateText(me))+'</b></div>'+
-      '<div class="acts"><button class="btn or" id="mhSub">الاشتراك والباقات</button></div>'+
+      '<div class="acts"><button class="btn or" id="mhSub">الاشتراك والباقات</button><button class="btn" id="mhLog">سجل العمليات</button><button class="btn" id="mhExp">تصدير كل البيانات</button></div>'+
       '<h3 style="font-size:16px;margin:18px 0 4px">تغيير كلمة المرور</h3><div class="row"><input type="password" id="mhO" placeholder="الحالية" autocomplete="current-password"><input type="password" id="mhN" placeholder="الجديدة (8+)" autocomplete="new-password"></div>'+
       '<div class="msg" id="mhPm"></div><div class="acts"><button class="btn p" id="mhPw">حفظ كلمة المرور</button><button class="btn" id="mhOut">تسجيل الخروج</button><button class="btn" data-x>إغلاق</button></div>');
     m.querySelector('#mhSub').onclick=function(){subscribe()};
+    m.querySelector('#mhLog').onclick=auditLog;m.querySelector('#mhExp').onclick=function(){exportAll(this)};
     m.querySelector('#mhPw').onclick=function(){var pm=m.querySelector('#mhPm');rpc('mh_passwd',{tok:tok,oldp:m.querySelector('#mhO').value,newp:m.querySelector('#mhN').value}).then(function(ok){pm.textContent=ok?'تم تغيير كلمة المرور، وخرجت الأجهزة الأخرى':'كلمة المرور الحالية غير صحيحة';pm.className='msg '+(ok?'o':'e')},function(e){pm.textContent=emsg(e);pm.className='msg e'})};
     m.querySelector('#mhOut').onclick=function(){rpc('mh_logout',{tok:tok}).catch(function(){}).then(function(){setTok(null);location.reload()})}}).catch(function(){})}
 
