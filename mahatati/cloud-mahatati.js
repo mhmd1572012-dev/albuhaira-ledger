@@ -15,7 +15,7 @@
   var fd=function(s){if(!s)return'—';var d=new Date(s);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
 
   function err(e){var m=String((e&&(e.message||e.code))||e||'');var x=new Error(m);
-    x.code=/^conflict/.test(m)?'aborted':/^auth$|28000/.test(m)||(e&&e.code==='28000')?'auth':/^(expired|suspended|limit)/.test(m)?'invalid_argument':/too large|quota/i.test(m)?'quota_exceeded':'unavailable';
+    x.code=/^conflict/.test(m)?'aborted':/^auth$|28000/.test(m)||(e&&e.code==='28000')?'auth':/^(expired|suspended|limit|forbidden|readonly)/.test(m)?'invalid_argument':/too large|quota/i.test(m)?'quota_exceeded':'unavailable';
     x.mh=m;return x}
   function rpc(fn,args){return sb.rpc(fn,args).then(function(r){if(r.error)throw err(r.error);return r.data},function(e){throw err(e)})}
   var noticeAt=0;
@@ -24,6 +24,7 @@
     if(e.mh&&Date.now()-noticeAt>4000){
       if(/^expired/.test(e.mh)){noticeAt=Date.now();subscribe('انتهت الفترة — البرنامج الآن للعرض فقط. اشترك لمتابعة الإدخال.')}
       else if(/^suspended/.test(e.mh)){noticeAt=Date.now();info('الحساب موقوف','تم إيقاف حساب المنشأة. تواصل مع المطور لإعادة التفعيل.')}
+      else if(/^(forbidden|readonly)/.test(e.mh)){noticeAt=Date.now();info('صلاحيتك لا تسمح بهذا','دورك في المنشأة ('+roleName(ME&&ME.user&&ME.user.role)+') لا يسمح بهذا التعديل. اطلب من مالك المنشأة تعديل صلاحيتك.')}
       else if(/^limit/.test(e.mh)){noticeAt=Date.now();var n=e.mh.split(':')[1]||'';subscribe('باقتك الحالية تسمح بـ '+n+' محطة نشطة فقط. اختر باقة أكبر لإضافة محطات.')}}
     throw e})}
   function split(path){var i=path.indexOf('/');return{coll:path.slice(0,i),id:path.slice(i+1)}}
@@ -105,7 +106,7 @@
   var F=function(id,label,type,ac,cls,ph){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" autocomplete="'+ac+'"'+(cls?' class="'+cls+'"':'')+(ph?' placeholder="'+ph+'"':'')+'>'};
   function emsg(e){var m=String((e&&(e.mh||e.message))||'');
     return /taken/.test(m)?'اسم المستخدم مستخدم من قبل — اختر اسماً آخر':/username/.test(m)?'اسم المستخدم من 3 إلى 30 حرفاً أو رقماً، بدون مسافات':/weak/.test(m)?'كلمة المرور 8 أحرف على الأقل':
-      /org_name/.test(m)?'اكتب اسم المنشأة':/locked/.test(m)?'محاولات كثيرة. أعد المحاولة بعد 15 دقيقة':'تعذّر الاتصال، تحقق من الإنترنت وأعد المحاولة'}
+      /org_name/.test(m)?'اكتب اسم المنشأة':/inactive/.test(m)?'هذا الحساب موقوف — تواصل مع مالك المنشأة':/self/.test(m)?'لا يمكنك إيقاف حسابك أو تغيير دورك بنفسك':/users_limit/.test(m)?'وصلت للحد الأقصى من المستخدمين':/forbidden/.test(m)?'هذا الإجراء للمالك فقط':/locked/.test(m)?'محاولات كثيرة. أعد المحاولة بعد 15 دقيقة':'تعذّر الاتصال، تحقق من الإنترنت وأعد المحاولة'}
 
   function loginScreen(){return new Promise(function(resolve){
     screen('<h1>تسجيل الدخول</h1><p>ادخل إلى حساب منشأتك</p>'+F('sbU','اسم المستخدم','text','username','ltr')+F('sbP','كلمة المرور','password','current-password','ltr')+
@@ -167,8 +168,11 @@
       draw();quote()}).catch(function(){info('تعذّر التحميل','تحقق من الإنترنت وأعد المحاولة.')})}
 
 
-  var AL={create:'إنشاء',update:'تعديل',delete:'حذف'};
-  function pathName(p){var s=split(p);if(p==='app/config')return'الإعدادات والمحطات والعملاء';if(s.coll==='months')return'يوميات شهر '+s.id;if(s.coll==='b')return'سجلات '+s.id;return p}
+  var RN={owner:'مالك',accountant:'محاسب',station:'عامل محطة',viewer:'عرض فقط'};
+  var RD={owner:'كل الصلاحيات وإدارة المستخدمين والاشتراك',accountant:'إدخال وتعديل كل البيانات',station:'إدخال اليوميات فقط',viewer:'عرض البيانات دون تعديل'};
+  function roleName(r){return RN[r]||r||'—'}
+  var AL={create:'إنشاء',update:'تعديل',delete:'حذف',user_add:'إضافة مستخدم',user_update:'تعديل مستخدم',user_pass:'تغيير كلمة مرور مستخدم'};
+  function pathName(p){var s=split(p);if(s.coll==='users'){var q=s.id.split(':');return'المستخدم '+q[0]+(q[1]?' ('+roleName(q[1])+(q[2]==='off'?'، موقوف':q[2]==='on'?'، مفعّل':'')+')':'')}if(p==='app/config')return'الإعدادات والمحطات والعملاء';if(s.coll==='months')return'يوميات شهر '+s.id.split('_').pop();if(s.coll==='b')return'سجلات '+s.id;return p}
   function auditLog(){rpc('mh_audit_list',{tok:tok,lim:200}).catch(function(e){if(missing(e)){info('قريباً','سجل العمليات يتفعّل خلال دقائق بعد تحديث الخادم.');return null}throw e}).then(function(rows){if(!rows)return;
     modal('سجل العمليات','آخر 200 عملية حفظ — مسجّلة على الخادم ولا يمكن تعديلها أو حذفها',
       (rows.length?'<div style="max-height:60vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:#5b6580;text-align:right"><th style="padding:6px">الوقت</th><th>المستخدم</th><th>العملية</th><th>البيانات</th><th>الإصدار</th></tr></thead><tbody>'+
@@ -179,13 +183,38 @@
       a.href=URL.createObjectURL(b);a.download='محطاتي-'+(ME&&ME.org?ME.org.name:'بيانات').replace(/[\\/:*?"<>|]/g,'')+'-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
       document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);btn.textContent='تم التصدير ✓';btn.disabled=false},
       function(){btn.textContent=t;btn.disabled=false;info('تعذّر التصدير','تحقق من الإنترنت وأعد المحاولة.')})}
+
+  function usersScreen(){rpc('mh_users_list',{tok:tok}).then(function(list){
+    var opts=function(sel){return Object.keys(RN).map(function(k){return'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+RN[k]+'</option>'}).join('')};
+    var m=modal('مستخدمو المنشأة','كل موظف بحسابه ودوره — الصلاحيات تُطبَّق على الخادم، وكل عملية تُسجَّل باسمه',
+      '<div style="max-height:46vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:#5b6580;text-align:right"><th style="padding:6px">الموظف</th><th>الدور</th><th>الحالة</th><th>كلمة مرور جديدة</th></tr></thead><tbody>'+
+      list.map(function(x){return'<tr style="border-top:1px solid #eef1f7" data-u="'+esc(x.id)+'"><td style="padding:6px"><b>'+esc(x.display_name||x.username)+'</b>'+(x.me?' <small style="color:#1d7a4e">(أنت)</small>':'')+'<div dir="ltr" style="text-align:right;color:#5b6580">'+esc(x.username)+'</div></td>'+
+        '<td><select data-role'+(x.me?' disabled':'')+' style="font:inherit;padding:6px;border:1px solid #cfd6e6;border-radius:8px">'+opts(x.role)+'</select></td>'+
+        '<td><button class="btn" data-act style="padding:6px 10px;font-size:12px"'+(x.me?' disabled':'')+'>'+(x.active?'✅ مفعّل':'⛔ موقوف')+'</button></td>'+
+        '<td style="white-space:nowrap"><input type="password" data-np placeholder="8+ أحرف" autocomplete="new-password" style="width:110px;padding:6px;font-size:13px"> <button class="btn" data-sp style="padding:6px 10px;font-size:12px">تعيين</button></td></tr>'}).join('')+'</tbody></table></div>'+
+      '<div class="msg" id="mhUm"></div>'+
+      '<h3 style="font-size:16px;margin:16px 0 4px">إضافة موظف</h3>'+
+      '<div class="row"><input id="nuN" placeholder="الاسم (مثلاً: أحمد — محطة 1)"><input id="nuU" placeholder="اسم المستخدم" dir="ltr" autocomplete="off"></div>'+
+      '<div class="row"><input id="nuP" type="password" placeholder="كلمة المرور (8+)" autocomplete="new-password"><select id="nuR" style="flex:1;font:16px inherit;font-family:inherit;padding:10px;border:1px solid #cfd6e6;border-radius:12px">'+opts('station')+'</select></div>'+
+      '<p class="note" id="nuD">'+esc(RD.station)+'</p>'+
+      '<div class="acts"><button class="btn or" id="nuGo">إضافة الموظف</button><button class="btn" data-x>إغلاق</button></div>');
+    var um=function(t,ok){var e=m.querySelector('#mhUm');e.textContent=t;e.className='msg '+(ok?'o':'e')};
+    m.querySelector('#nuR').onchange=function(){m.querySelector('#nuD').textContent=RD[this.value]||''};
+    m.querySelectorAll('tr[data-u]').forEach(function(tr){var id=tr.dataset.u,x=list.find(function(y){return y.id===id});
+      tr.querySelector('[data-role]').onchange=function(){var r=this.value;rpc('mh_user_update',{tok:tok,uid:id,r:r,act:null,dname:null}).then(function(){um('تم تغيير دور '+(x.display_name||x.username)+' إلى '+roleName(r),true)},function(e){um(emsg(e))})};
+      tr.querySelector('[data-act]').onclick=function(){var b=this,na=!x.active;rpc('mh_user_update',{tok:tok,uid:id,r:null,act:na,dname:null}).then(function(){x.active=na;b.textContent=na?'✅ مفعّل':'⛔ موقوف';um(na?'تم تفعيل الحساب':'تم إيقاف الحساب وإنهاء جلساته',true)},function(e){um(emsg(e))})};
+      tr.querySelector('[data-sp]').onclick=function(){var np=tr.querySelector('[data-np]').value;rpc('mh_user_setpass',{tok:tok,uid:id,newp:np}).then(function(){tr.querySelector('[data-np]').value='';um('تم تعيين كلمة المرور — أبلغ الموظف بها',true)},function(e){um(emsg(e))})}});
+    m.querySelector('#nuGo').onclick=function(){var b=this,u=m.querySelector('#nuU').value.trim(),pw=m.querySelector('#nuP').value;
+      if(!/^[a-zA-Z0-9_.؀-ۿ-]{3,30}$/.test(u)){um('اسم المستخدم من 3 إلى 30 حرفاً أو رقماً، بدون مسافات');return}if(pw.length<8){um('كلمة المرور 8 أحرف على الأقل');return}
+      b.disabled=true;rpc('mh_user_add',{tok:tok,uname:u,p:pw,r:m.querySelector('#nuR').value,dname:m.querySelector('#nuN').value}).then(function(){usersScreen()},function(e){b.disabled=false;um(emsg(e))})};
+  }).catch(function(e){info('تعذّر التحميل',emsg(e))})}
   function account(){rpc('mh_me',{tok:tok}).then(function(me){ME=me;
     var m=modal('حساب المنشأة',esc(me.org.name),
-      '<div class="kv"><span>المنشأة</span><b>'+esc(me.org.name)+'</b><span>اسم المستخدم</span><b dir="ltr" style="text-align:right">'+esc(me.user.username)+'</b><span>الباقة</span><b>'+esc(me.plan?me.plan.name:'—')+'</b><span>الحالة</span><b>'+esc(stateText(me))+'</b></div>'+
-      '<div class="acts"><button class="btn or" id="mhSub">الاشتراك والباقات</button><button class="btn" id="mhLog">سجل العمليات</button><button class="btn" id="mhExp">تصدير كل البيانات</button></div>'+
+      '<div class="kv"><span>المنشأة</span><b>'+esc(me.org.name)+'</b><span>المستخدم</span><b>'+esc(me.user.display_name||me.user.username)+' <small dir="ltr" style="color:#5b6580">'+esc(me.user.username)+'</small></b><span>دورك</span><b>'+esc(roleName(me.user.role))+' <small style="color:#5b6580;font-weight:500">— '+esc(RD[me.user.role]||'')+'</small></b><span>الباقة</span><b>'+esc(me.plan?me.plan.name:'—')+'</b><span>الحالة</span><b>'+esc(stateText(me))+'</b></div>'+
+      '<div class="acts">'+(me.user.role==='owner'?'<button class="btn or" id="mhSub">الاشتراك والباقات</button><button class="btn p" id="mhUsers">المستخدمون والصلاحيات</button>':'')+'<button class="btn" id="mhLog">سجل العمليات</button><button class="btn" id="mhExp">تصدير كل البيانات</button></div>'+
       '<h3 style="font-size:16px;margin:18px 0 4px">تغيير كلمة المرور</h3><div class="row"><input type="password" id="mhO" placeholder="الحالية" autocomplete="current-password"><input type="password" id="mhN" placeholder="الجديدة (8+)" autocomplete="new-password"></div>'+
       '<div class="msg" id="mhPm"></div><div class="acts"><button class="btn p" id="mhPw">حفظ كلمة المرور</button><button class="btn" id="mhOut">تسجيل الخروج</button><button class="btn" data-x>إغلاق</button></div>');
-    m.querySelector('#mhSub').onclick=function(){subscribe()};
+    if(m.querySelector('#mhSub'))m.querySelector('#mhSub').onclick=function(){subscribe()};if(m.querySelector('#mhUsers'))m.querySelector('#mhUsers').onclick=usersScreen;
     m.querySelector('#mhLog').onclick=auditLog;m.querySelector('#mhExp').onclick=function(){exportAll(this)};
     m.querySelector('#mhPw').onclick=function(){var pm=m.querySelector('#mhPm');rpc('mh_passwd',{tok:tok,oldp:m.querySelector('#mhO').value,newp:m.querySelector('#mhN').value}).then(function(ok){pm.textContent=ok?'تم تغيير كلمة المرور، وخرجت الأجهزة الأخرى':'كلمة المرور الحالية غير صحيحة';pm.className='msg '+(ok?'o':'e')},function(e){pm.textContent=emsg(e);pm.className='msg e'})};
     m.querySelector('#mhOut').onclick=function(){rpc('mh_logout',{tok:tok}).catch(function(){}).then(function(){setTok(null);location.reload()})}}).catch(function(){})}
