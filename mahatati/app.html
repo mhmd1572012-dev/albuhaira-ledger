@@ -260,8 +260,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 /* ===== محطاتي — أدوات الواجهة: تبديل العرض، التثبيت كتطبيق، ما الجديد، التواصل مع المطور ===== */
 (function(){
   'use strict';
-  var VERSION='2026.12.13-b';
+  var VERSION='2026.12.13-c';
   var CHANGES=[
+    ['🔎','الأستاذ العام: بحث وتصفية','فلترة حسب الفترة (من تاريخ إلى تاريخ) ونوع الحساب واسم الحساب أو رمزه ونوع الحركة، والكشف لا يظهر إلا بعد الضغط على «بحث». بدون اسم حساب يظهر ملخص لكل الحسابات المطابقة.'],
+    ['↩️','القيد العكسي للفترات المقفلة','تعديل حركة داخل فترة مقفلة لا يغيّر القيد الأصلي: يُفعَّل «وضع التصحيح» مع كتابة السبب، فيُسجَّل قيد عكسي يلغي الأصل وقيد تصحيح بالأرقام الجديدة بتاريخ اليوم، ويظهران في دفتر القيود وسجل العمليات.'],
+    ['💵','قائمة التدفقات النقدية','حركة النقدية في الصناديق والبنوك مقسّمة إلى أنشطة تشغيلية واستثمارية وتمويلية، مع مطابقة تلقائية مع الأرصدة.'],
     ['📒','محرك القيود المحاسبية','كل يومية وفاتورة وسند تتحول تلقائياً إلى قيد مزدوج. أُضيف من «التقارير»: دليل الحسابات المرقّم، دفتر القيود العام، الأستاذ العام لكل حساب برصيد متراكم، والقوائم المالية (قائمة الدخل والميزانية العمومية) مع تقييم مخزون الخزانات بالتكلفة.'],
     ['👥','حساب لكل موظف بصلاحياته','المالك يضيف موظفيه من «الحساب ← المستخدمون والصلاحيات»: محاسب، أو عامل محطة (اليوميات فقط)، أو عرض فقط. الصلاحيات تُطبَّق على الخادم، وكل عملية تُسجَّل باسم صاحبها، ويمكن إيقاف أي حساب فوراً.'],
     ['🛡️','لا ضياع للبيانات بين الأجهزة','إذا عدّل جهازان نفس البيانات في نفس الوقت، يرفض الخادم الحفظ القديم ويحمّل أحدث نسخة بدل أن يمسح عمل الآخر.'],
@@ -972,7 +975,7 @@ function migrateV2(d){
 function load(){let r=null;try{r=localStorage.getItem(KEY)}catch(e){}if(r){try{return JSON.parse(r)}catch(e){}}return window.__SEED?JSON.parse(JSON.stringify(window.__SEED)):null}
 function normalize(d){
   const D=defaults();if(!d||typeof d!=='object')return migrateV2(D);
-  d.settings=Object.assign(D.settings,d.settings||{});if(!Array.isArray(d.audit))d.audit=[];if(!d.bankRecon||typeof d.bankRecon!=='object')d.bankRecon={matched:{},stmt:{}};if(!d.bankRecon.matched)d.bankRecon.matched={};if(!d.bankRecon.stmt)d.bankRecon.stmt={};if(!d.budget||typeof d.budget!=='object'||Array.isArray(d.budget))d.budget={};
+  d.settings=Object.assign(D.settings,d.settings||{});if(!Array.isArray(d.audit))d.audit=[];if(!Array.isArray(d.glAdj))d.glAdj=[];if(!d.bankRecon||typeof d.bankRecon!=='object')d.bankRecon={matched:{},stmt:{}};if(!d.bankRecon.matched)d.bankRecon.matched={};if(!d.bankRecon.stmt)d.bankRecon.stmt={};if(!d.budget||typeof d.budget!=='object'||Array.isArray(d.budget))d.budget={};
   ['fuels','stations','expCats','customers','banks','days','payments'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=D[k]});
   d.stations.forEach(s=>{s.tanks=s.tanks||[];s.nozzles=s.nozzles||[];if(s.active==null)s.active='1'});
   d.days.forEach(x=>{x.expenses=x.expenses||[];x.expenses.forEach(e=>{if(!e.kind)e.kind='exp'});
@@ -1014,7 +1017,9 @@ function persist(){
       C.forEach((js,k)=>{const o=A.get(k);if(o===js)return;out.push({c,k,a:o?'edit':'add',it:JSON.parse(js),old:o?JSON.parse(o):null})});
       A.forEach((js,k)=>{if(!C.has(k))out.push({c,k,a:'del',it:JSON.parse(js),old:null})})}
     const lock=db.settings.lockUntil||'',keep=[];
-    out.forEach(e=>{if(lock&&AUD_DATED.includes(e.c)&&[e.it.date,e.old&&e.old.date].some(x=>x&&String(x)<=lock)){audRevert(e);blocked++}else keep.push(e)});
+    const hit=e=>lock&&AUD_DATED.includes(e.c)&&[e.it.date,e.old&&e.old.date].some(x=>x&&String(x)<=lock);const lk=out.filter(hit);
+    if(lk.length&&typeof glCorrActive==='function'&&glCorrActive()&&glCanCorr()){glRecordCorr(lk,window.__glCorr,lock);out.forEach(e=>keep.push(e))}
+    else out.forEach(e=>{if(hit(e)){audRevert(e);blocked++}else keep.push(e)});
     let setNote='';
     if(cur.settings!==P.settings){const o=JSON.parse(P.settings),n=Object.assign({},db.settings);delete n.logo;
       if(usersOn()&&!isAdmin()&&((o.lockUntil||'')!==(n.lockUntil||'')||(o.fyClosed||'')!==(n.fyClosed||''))){db.settings.lockUntil=o.lockUntil||'';db.settings.fyClosed=o.fyClosed||'';blocked++}
@@ -1022,7 +1027,7 @@ function persist(){
       if(ks.length)setNote=ks.map(k=>k==='lockUntil'?'إقفال الفترة: '+(db.settings.lockUntil||'بدون'):k==='fyClosed'?'إقفال السنة المالية: '+(db.settings.fyClosed||'إعادة فتح'):k).join('، ')}
     keep.forEach(e=>{audPush(e.a,e.c,audLabel(e.c,e.it));logged++});
     if(setNote){audPush('edit','settings',setNote);logged++}
-    if(blocked){invalidate();AUD.blockedAt=Date.now();toast('الفترة مقفلة حتى '+fmtD(db.settings.lockUntil)+': لا يمكن إضافة أو تعديل أو حذف حركات بتاريخ داخلها','err')}
+    if(blocked){invalidate();AUD.blockedAt=Date.now();toast('الفترة مقفلة حتى '+fmtD(db.settings.lockUntil)+': لا يمكن إضافة أو تعديل أو حذف حركات بتاريخ داخلها','err');if(typeof glOfferCorr==='function')setTimeout(glOfferCorr,60)}
     AUD.prev=audSnap();
     if(cloud()&&logged&&typeof cloudPutConfig==='function'){clearTimeout(_audCloud);_audCloud=setTimeout(()=>{try{cloudPutConfig()}catch(e){}},4000)}
   }catch(e){console.error('audit',e)}}
@@ -1040,7 +1045,7 @@ function validateBackup(d){
 const cloud=()=>STORE==='cloud';
 function errMsg(e){const c=e&&e.code;return c==='quota_exceeded'?'امتلأت سعة قاعدة البيانات':c==='invalid_argument'?'لا تملك صلاحية التعديل':c==='revoked'?'تم سحب الوصول':'تعذّر الاتصال، أعد المحاولة'}
 async function withRetry(fn){for(let i=0;;i++){try{return await fn()}catch(e){const c=e&&e.code;if(i<4&&(c==='unavailable'||c==='resource_exhausted')){await new Promise(r=>setTimeout(r,(c==='resource_exhausted'?1500:500)*(i+1)+Math.random()*300));continue}throw e}}}
-const configBody=()=>clone({v:2,settings:db.settings,fuels:db.fuels,stations:db.stations,expCats:db.expCats,customers:db.customers,banks:db.banks,bankAccts:db.bankAccts,suppliers:db.suppliers,prices:db.prices,users:db.users,workers:db.workers,stRecs:db.stRecs||[],audit:db.audit||[],bankRecon:db.bankRecon||{matched:{},stmt:{}},budget:db.budget||{}});
+const configBody=()=>clone({v:2,settings:db.settings,fuels:db.fuels,stations:db.stations,expCats:db.expCats,customers:db.customers,banks:db.banks,bankAccts:db.bankAccts,suppliers:db.suppliers,prices:db.prices,users:db.users,workers:db.workers,stRecs:db.stRecs||[],audit:db.audit||[],glAdj:db.glAdj||[],bankRecon:db.bankRecon||{matched:{},stmt:{}},budget:db.budget||{}});
 const dayBody=d=>{const o=clone(d);delete o._new;return o};
 function cloudPutConfig(){if(!cloud())return Promise.resolve();return withRetry(()=>DBX.doc('app/config').set(configBody())).catch(e=>toast('تعذّر حفظ الإعدادات: '+errMsg(e),'err'))}
 /* one document per station per month: months/<stationId>_<YYYY-MM> holding {stationId, ym, days:{<dayId>: day}} */
@@ -2785,8 +2790,9 @@ function tbGroup(a){const [t,id]=accSplit(a);if(a==='inv'||a==='gaininv')return 
   if(['cash','bank','cust'].includes(t))return 0;if(['sup','wk'].includes(t))return 1;if(a==='vatin'||a==='vatout'||(t==='oth'&&(id==='vatin'||id==='vatout')))return 2;
   if(['sales','revother','wkded'].includes(t)||a==='revother'||a==='wkded')return 3;if(['exp','purch'].includes(t)||a==='wksal')return 4;
   if(a==='open'||a==='retained'||(t==='oth'&&id==='owner'))return 6;if(t==='oth'&&id==='assets')return 0;if(t==='oth'&&(id==='loan'||id==='accr'))return 1;return 5}
-function tbPosts(sid,lastYm){
-  const key='TB'+sid+'|'+lastYm;if(LC[key])return LC[key];
+function tbPosts(sid,lastYm){const k='TB'+sid+'|'+lastYm;if(LC[k])return LC[k];const P=tbPostsRaw(sid,lastYm);return LC[k]=typeof glAdjApply==='function'?glAdjApply(sid,lastYm,P):P}
+function tbPostsRaw(sid,lastYm){
+  const key='TBR'+sid+'|'+lastYm;if(LC[key])return LC[key];
   const st=station(sid),P=[],Z='0000-00-00';
   let JE=0;const E=(date,legs,desc,src)=>{if(!date)return;const je=++JE;let sd=0,sc=0;const out=[];legs.forEach(([a,d,c])=>{const n=(+d||0)-(+c||0);if(Math.abs(n)<0.005)return;const dr=n>0?n:0,cr=n<0?-n:0;sd+=dr;sc+=cr;out.push({date,acc:a,dr,cr,je,desc:desc||'',src:src||''})});
     const rs=sd-sc;if(Math.abs(rs)>=0.005)out.push({date,acc:'unbal',dr:rs<0?-rs:0,cr:rs>0?rs:0,je,desc:desc||'',src:src||''});out.forEach(x=>P.push(x))};
@@ -3617,14 +3623,14 @@ function coa(a){const [t,id]=accSplit(a);
 const accTitle=a=>tbName(a);
 
 /* ---------- جمع القيود (محطة أو كل المحطات) ---------- */
-const SRC={day:'يومية',pur:'فاتورة شراء',sp:'سداد مورد',pay:'عميل',wp:'دفعة عامل',b:'حركة بنكية',j:'قيد يدوي',open:'رصيد افتتاحي',sal:'استحقاق راتب',st:'زيادة / نقص كميات',inv:'مخزون',invm:'تسوية مخزون'};
+const SRC={day:'يومية',pur:'فاتورة شراء',sp:'سداد مورد',pay:'عميل',wp:'دفعة عامل',b:'حركة بنكية',j:'قيد يدوي',open:'رصيد افتتاحي',sal:'استحقاق راتب',st:'زيادة / نقص كميات',inv:'مخزون',invm:'تسوية مخزون',rev:'قيد عكسي',cor:'قيد تصحيح'};
 const srcType=s=>{const t=String(s||'').split(':')[0];return SRC[t]?t:(t==='invm'?'invm':'open')};
 function glSids(){return sel.station!=='all'&&station(sel.station)?[sel.station]:activeStations().map(s=>s.id)}
 function glEntries(sids,lastYm){
   const key='GL|'+sids.join(',')+'|'+lastYm;if(LC[key])return LC[key];
   const E={},seen=new Set(),out=[];
   sids.forEach(sid=>{tbPosts(sid,lastYm).forEach(p=>{const k=sid+'|'+(p.je||0);let e=E[k];
-    if(!e){const sk=p.src||'';if(/^(b|j|sp|pay|wp):/.test(sk)&&seen.has(sk))return;if(sk&&/^(b|j|sp|pay|wp):/.test(sk))seen.add(sk);
+    if(!e){const sk=p.src||'';const shr=/^(?:(?:rev|cor):\d+:)?(b|j|sp|pay|wp):/.test(sk);if(shr&&seen.has(sk))return;if(shr)seen.add(sk);
       e=E[k]={key:k,sid,date:p.date,desc:p.desc||'',src:sk,type:srcType(sk),lines:[]};out.push(e)}
     e.lines.push({acc:p.acc,dr:p.dr,cr:p.cr})})});
   out.forEach(e=>{e.dr=e.lines.reduce((s,l)=>s+l.dr,0);e.cr=e.lines.reduce((s,l)=>s+l.cr,0)});
@@ -3654,7 +3660,7 @@ function vGL(){
   const chips=['',...Object.keys(SRC)].filter(t=>!t||counts[t]).map(t=>`<button class="${glType===t?'on':''}" data-act="gl-type" data-k="${t}">${t?esc(SRC[t])+' ('+counts[t]+')':'الكل ('+Object.values(counts).reduce((a,b)=>a+b,0)+')'}</button>`).join('');
   const rows=ents.slice(0,600).map(e=>`<tr class="openrow"><td class="n">${e.no}</td><td class="n">${fmtD(e.date==='0000-00-00'?from:e.date)}</td><td colspan="2"><b>${esc(e.desc||SRC[e.type]||'قيد')}</b> <small class="chip">${esc(SRC[e.type]||'')}</small>${sids.length>1?` <small style="color:var(--muted)">${esc(stName(e.sid))}</small>`:''}</td><td class="n"></td><td class="n"></td></tr>`+
     e.lines.map(l=>{const c=coa(l.acc);return `<tr><td></td><td class="n" style="color:var(--muted)">${c.code}</td><td${l.cr?' style="padding-inline-start:28px"':''}><a href="#" data-act="gl-acct" data-a="${esc(l.acc)}">${esc(accTitle(l.acc))}</a></td><td style="color:var(--muted);font-size:12px">${esc(CLS[c.cls])}</td><td class="n">${l.dr?f2(l.dr):''}</td><td class="n">${l.cr?f2(l.cr):''}</td></tr>`}).join('')).join('');
-  return `<div class="head"><div><h1>${ic('file','hi')} دفتر القيود العام</h1><p class="sub">${esc(scope())} — ${esc(ymLabel(ym))} — قيود مزدوجة تُولَّد تلقائياً من كل عملية</p></div>${tools('tGL')}</div>${rhead('دفتر القيود العام — '+scope(),ymLabel(ym))}
+  return `<div class="head"><div><h1>${ic('file','hi')} دفتر القيود العام</h1><p class="sub">${esc(scope())} — ${esc(ymLabel(ym))} — قيود مزدوجة تُولَّد تلقائياً من كل عملية</p></div><div class="row">${db.settings.lockUntil&&window.glCanCorr()?`<button class="btn sm ghost no-print" data-act="corr-start">${ic('lock')} تصحيح حركة في فترة مقفلة</button>`:''}${tools('tGL')}</div></div>${rhead('دفتر القيود العام — '+scope(),ymLabel(ym))}
   <div class="kpis"><div class="kpi"><span class="kic" style="--c:var(--k1)">${ic('file')}</span><div><span>عدد القيود</span><b>${ents.length}</b><small>في ${esc(ymLabel(ym))}</small></div></div>
   <div class="kpi"><span class="kic" style="--c:${off(TD-TC)||unb.length?'var(--bad)':'var(--good)'}">${ic(off(TD-TC)||unb.length?'alert':'check')}</span><div><span>التوازن</span><b>${off(TD-TC)||unb.length?'يوجد فرق':'متوازن'}</b><small>مدين ${f2(TD)} — دائن ${f2(TC)}</small></div></div></div>
   ${unb.length?`<div class="banner no-print">${ic('alert')} ${unb.length} قيد فيه «فروق غير مصنفة» — غالباً قيد يدوي أو حركة غير متوازنة. افتح القيد وراجعه.</div>`:''}
@@ -3666,29 +3672,48 @@ function vGL(){
   <p class="sub" style="margin-top:10px">كل يومية تولّد قيدها تلقائياً: الصندوق والشبكة (البنك) والآجل (العملاء) مدين، والمبيعات صافية من الضريبة وضريبة المخرجات دائن، مع فروقات الصندوق. ولكل مصروف وإيداع وسلفة وفاتورة شراء وسداد وحركة بنكية قيده. ويُقوَّم مخزون الخزانات آخر كل شهر بسعر التكلفة. تعديل أي عملية يحدّث قيدها فوراً، وكل تعديل مسجّل في «سجل العمليات» على الخادم.</p>`;
 }
 
-/* ---------- واجهة: الأستاذ العام ---------- */
-let glAcc='',glPer='m';
+/* ---------- واجهة: الأستاذ العام (بحث وتصفية — لا يظهر الكشف قبل «بحث») ---------- */
+let glAcc='';const lg={from:'',to:'',cls:'',acc:'',type:'',done:false};
+const accLabel=a=>coa(a).code+' — '+accTitle(a);
+function lgPick(list){const q=(lg.acc||'').trim();let L=list.filter(x=>!lg.cls||x.c.cls===lg.cls);if(!q)return L;
+  const ex=L.filter(x=>accLabel(x.a)===q||String(x.c.code)===q);if(ex.length)return ex;const ql=q.toLowerCase();return L.filter(x=>accLabel(x.a).toLowerCase().includes(ql))}
 function vLedger(){
   const sids=glSids();if(!sids.length)return `<section class="card empty"><h2>أضف محطة أولاً</h2></section>`;
-  const ym=sel.month,to=ymEnd(ym),from=glPer==='c'?'0000-00-00':glPer==='y'?ym.slice(0,4)+'-01-01':ym+'-01';
-  const all=glEntries(sids,ym),accs=new Set();all.forEach(e=>e.lines.forEach(l=>accs.add(l.acc)));
+  if(!lg.from){lg.from=sel.month+'-01';lg.to=ymEnd(sel.month)}
+  const from=lg.from,to=lg.to&&lg.to>=from?lg.to:ymEnd(from.slice(0,7));
+  const all=glEntries(sids,to.slice(0,7)),accs=new Set();all.forEach(e=>e.lines.forEach(l=>accs.add(l.acc)));
   const list=[...accs].map(a=>({a,c:coa(a)})).sort((x,y)=>x.c.code-y.c.code);
-  if(!glAcc||!accs.has(glAcc))glAcc=(list.find(x=>x.a.startsWith('cash:'))||list[0]||{}).a||'';
-  const c=coa(glAcc);let open=0;const rows=[];
-  all.forEach(e=>{if(e.date>to)return;e.lines.forEach(l=>{if(l.acc!==glAcc)return;if(e.date<from){open+=l.dr-l.cr;return}rows.push({e,l})})});
-  let run=open,TD=0,TC=0;
-  const h=rows.map(({e,l})=>{run+=l.dr-l.cr;TD+=l.dr;TC+=l.cr;return `<tr><td class="n">${fmtD(e.date==='0000-00-00'?from:e.date)}</td><td class="n">${e.no}</td><td>${esc(e.desc||SRC[e.type]||'')} <small class="chip">${esc(SRC[e.type]||'')}</small></td><td class="n">${l.dr?f2(l.dr):''}</td><td class="n">${l.cr?f2(l.cr):''}</td><td class="n"><b>${money(run)}</b></td></tr>`}).join('');
-  const opts=CLS_ORDER.map(k=>{const g=list.filter(x=>x.c.cls===k);return g.length?`<optgroup label="${esc(CLS[k])}">${g.map(x=>`<option value="${esc(x.a)}"${x.a===glAcc?' selected':''}>${x.c.code} — ${esc(accTitle(x.a))}</option>`).join('')}</optgroup>`:''}).join('');
-  const perLab=glPer==='c'?'منذ بدء التشغيل حتى '+fmtD(to):glPer==='y'?'من بداية '+ym.slice(0,4)+' حتى '+fmtD(to):ymLabel(ym);
-  return `<div class="head"><div><h1>${ic('clipboard','hi')} الأستاذ العام</h1><p class="sub">${esc(scope())} — ${esc(perLab)}</p></div><div class="row"><div class="seg no-print"><button class="${glPer==='m'?'on':''}" data-act="gl-per" data-k="m">الشهر</button><button class="${glPer==='y'?'on':''}" data-act="gl-per" data-k="y">من بداية السنة</button><button class="${glPer==='c'?'on':''}" data-act="gl-per" data-k="c">تراكمي</button></div>${tools('tLedger')}</div></div>${rhead('الأستاذ العام — '+c.code+' '+accTitle(glAcc),scope()+' — '+perLab)}
-  <div class="no-print" style="margin-bottom:12px"><select id="glAccSel" style="width:100%;max-width:640px">${opts}</select></div>
-  <div class="kpis"><div class="kpi"><span class="kic" style="--c:var(--k1)">${ic('clipboard')}</span><div><span>${c.code} — ${esc(CLS[c.cls])}</span><b>${esc(accTitle(glAcc))}</b><small>طبيعته: ${NATURE[c.cls]}</small></div></div>
-  <div class="kpi"><span class="kic" style="--c:var(--muted)">${ic('wallet')}</span><div><span>رصيد أول المدة</span><b>${money(open)}</b><small>${open>=0?'مدين':'دائن'}</small></div></div>
-  <div class="kpi"><span class="kic" style="--c:var(--good)">${ic('trend')}</span><div><span>رصيد آخر المدة</span><b>${money(run)}</b><small>مدين ${f2(TD)} — دائن ${f2(TC)}</small></div></div></div>
+  const types=Object.keys(SRC).filter(t=>all.some(e=>e.type===t));
+  const head=`<div class="head"><div><h1>${ic('clipboard','hi')} الأستاذ العام</h1><p class="sub">${esc(scope())} — كشف حساب لكل حساب من القيود المحاسبية</p></div>${lg.done?tools('tLedger'):''}</div>`;
+  const form=`<section class="card no-print lgf"><div class="lgrow">
+    <label>من تاريخ<input type="date" id="lgFrom" value="${esc(from)}"></label>
+    <label>إلى تاريخ<input type="date" id="lgTo" value="${esc(to)}"></label>
+    <label>نوع الحساب<select id="lgCls"><option value="">كل الأنواع</option>${CLS_ORDER.map(k=>`<option value="${k}"${lg.cls===k?' selected':''}>${esc(CLS[k])}</option>`).join('')}</select></label>
+    <label class="grow">اسم الحساب أو رمزه<input id="lgAcc" list="lgAccList" value="${esc(lg.acc)}" placeholder="اكتب جزءاً من الاسم أو الرمز — فارغ = كل الحسابات" autocomplete="off"></label>
+    <label>نوع الحركة<select id="lgType"><option value="">كل الحركات</option>${types.map(t=>`<option value="${t}"${lg.type===t?' selected':''}>${esc(SRC[t])}</option>`).join('')}</select></label>
+    <div class="lgbtns"><button class="btn pri" data-act="lg-go">بحث</button><button class="btn ghost" data-act="lg-reset">مسح</button></div></div>
+    <div class="lgq"><span>فترة سريعة:</span><button class="btn sm ghost" data-act="lg-q" data-k="m">${esc(ymLabel(sel.month))}</button><button class="btn sm ghost" data-act="lg-q" data-k="y">من بداية ${sel.month.slice(0,4)}</button><button class="btn sm ghost" data-act="lg-q" data-k="c">منذ بدء التشغيل</button></div>
+    <datalist id="lgAccList">${list.filter(x=>!lg.cls||x.c.cls===lg.cls).map(x=>`<option value="${esc(accLabel(x.a))}"></option>`).join('')}</datalist></section>`;
+  if(!lg.done)return head+form+`<section class="card empty lgempty">${ic('clipboard')}<h2>حدد معايير البحث ثم اضغط «بحث»</h2><p class="sub">اختر الفترة، ويمكنك تحديد نوع الحساب أو كتابة اسمه أو رمزه ونوع الحركة. إذا تركت اسم الحساب فارغاً يظهر ملخص لكل الحسابات المطابقة، واضغط أي حساب لعرض كشفه.</p></section>`;
+  const M=lgPick(list),perLab='من '+fmtD(from)+' إلى '+fmtD(to)+(lg.type?' — '+SRC[lg.type]:'');
+  const mov=(a)=>{let o=0,d=0,c=0;const rows=[];all.forEach(e=>{if(e.date>to)return;e.lines.forEach(l=>{if(l.acc!==a)return;if(e.date<from||e.date==='0000-00-00'&&from>'0000-00-00'){o+=l.dr-l.cr;return}if(lg.type&&e.type!==lg.type)return;d+=l.dr;c+=l.cr;rows.push({e,l})})});return{o,d,c,rows}};
+  if(!M.length)return head+form+`<section class="card empty"><h2>لا توجد حسابات مطابقة</h2><p class="sub">غيّر اسم الحساب أو نوعه ثم اضغط «بحث».</p></section>`;
+  if(M.length>1){
+    let TO=0,TD=0,TC=0;const rows=M.map(x=>{const m=mov(x.a);if(!nz(m.o)&&!m.rows.length)return'';TO+=m.o;TD+=m.d;TC+=m.c;
+      return `<tr><td class="n">${x.c.code}</td><td><a href="#" data-act="lg-pick" data-a="${esc(x.a)}">${esc(accTitle(x.a))}</a></td><td style="color:var(--muted)">${esc(CLS[x.c.cls])}</td><td class="n">${money(m.o)}</td><td class="n">${m.d?f2(m.d):''}</td><td class="n">${m.c?f2(m.c):''}</td><td class="n"><b>${money(m.o+m.d-m.c)}</b></td></tr>`}).filter(Boolean);
+    return head+form+rhead('الأستاذ العام — ملخص الحسابات',scope()+' — '+perLab)+`<div class="tblwrap"><table class="list" id="tLedger"><thead><tr><th class="n">الرمز</th><th>الحساب</th><th>النوع</th><th class="n">رصيد أول المدة</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">رصيد آخر المدة</th></tr></thead>
+    <tbody>${rows.join('')||'<tr><td colspan="7" class="empty">لا توجد حركات في هذه الفترة</td></tr>'}</tbody>${rows.length?`<tfoot><tr><td colspan="3">الإجمالي (${rows.length} حساب)</td><td class="n">${money(TO)}</td><td class="n">${f2(TD)}</td><td class="n">${f2(TC)}</td><td class="n">${money(TO+TD-TC)}</td></tr></tfoot>`:''}</table></div>
+    <p class="sub" style="margin-top:10px">اضغط اسم أي حساب لعرض كشفه التفصيلي. الرصيد الموجب مدين والسالب (بين قوسين) دائن.</p>`}
+  const a=M[0].a,c=M[0].c;glAcc=a;const m=mov(a);let run=m.o;
+  const h=m.rows.map(({e,l})=>{run+=l.dr-l.cr;return `<tr><td class="n">${fmtD(e.date==='0000-00-00'?from:e.date)}</td><td class="n">${e.no}</td><td>${esc(e.desc||SRC[e.type]||'')} <small class="chip">${esc(SRC[e.type]||'')}</small></td><td class="n">${l.dr?f2(l.dr):''}</td><td class="n">${l.cr?f2(l.cr):''}</td><td class="n"><b>${money(run)}</b></td></tr>`}).join('');
+  return head+form+rhead('الأستاذ العام — '+c.code+' '+accTitle(a),scope()+' — '+perLab)+`
+  <div class="kpis"><div class="kpi"><span class="kic" style="--c:var(--k1)">${ic('clipboard')}</span><div><span>${c.code} — ${esc(CLS[c.cls])}</span><b>${esc(accTitle(a))}</b><small>طبيعته: ${NATURE[c.cls]}</small></div></div>
+  <div class="kpi"><span class="kic" style="--c:var(--muted)">${ic('wallet')}</span><div><span>رصيد أول المدة</span><b>${money(m.o)}</b><small>${m.o>=0?'مدين':'دائن'} — في ${fmtD(from)}</small></div></div>
+  <div class="kpi"><span class="kic" style="--c:var(--good)">${ic('trend')}</span><div><span>رصيد آخر المدة</span><b>${money(run)}</b><small>مدين ${f2(m.d)} — دائن ${f2(m.c)}</small></div></div></div>
   <div class="tblwrap"><table class="list" id="tLedger"><thead><tr><th class="n">التاريخ</th><th class="n">رقم القيد</th><th>البيان</th><th class="n">مدين</th><th class="n">دائن</th><th class="n">الرصيد</th></tr></thead>
-  <tbody><tr class="openrow"><td colspan="5">رصيد أول المدة</td><td class="n"><b>${money(open)}</b></td></tr>${h||'<tr><td colspan="6" class="empty">لا توجد حركات على هذا الحساب في الفترة</td></tr>'}</tbody>
-  <tfoot><tr><td colspan="3">الإجمالي / رصيد آخر المدة</td><td class="n">${f2(TD)}</td><td class="n">${f2(TC)}</td><td class="n">${money(run)}</td></tr></tfoot></table></div>
-  <p class="sub" style="margin-top:10px">الرصيد الموجب مدين والسالب (بين قوسين) دائن.</p>`;
+  <tbody><tr class="openrow"><td colspan="5">رصيد أول المدة</td><td class="n"><b>${money(m.o)}</b></td></tr>${h||'<tr><td colspan="6" class="empty">لا توجد حركات على هذا الحساب بهذه المعايير</td></tr>'}</tbody>
+  <tfoot><tr><td colspan="3">الإجمالي / رصيد آخر المدة</td><td class="n">${f2(m.d)}</td><td class="n">${f2(m.c)}</td><td class="n">${money(run)}</td></tr></tfoot></table></div>
+  <p class="sub" style="margin-top:10px">الرصيد الموجب مدين والسالب (بين قوسين) دائن.${lg.type?' مع تصفية نوع الحركة، رصيد آخر المدة = رصيد أول المدة + الحركات المعروضة فقط.':''}</p>`;
 }
 
 /* ---------- واجهة: دليل الحسابات ---------- */
@@ -3739,19 +3764,118 @@ function vFin(){
   <p class="sub" style="margin-top:10px">المبيعات صافية من الضريبة. تكلفة المبيعات = المشتريات + تغيّر المخزون (تقويم الخزانات آخر كل شهر بسعر التكلفة) + نواقص الكميات. الموازنات والتحويلات للإدارة تُعامل ضمن حقوق الملكية لا كمصروف. الحسابات الوسيطة أرصدة تحتاج تسوية (مثل شبكة غير مربوطة ببنك). القوائم إدارية لدعم القرار، ويُفضَّل مراجعتها من محاسب قانوني قبل اعتمادها رسمياً.</p>`;
 }
 
+/* ---------- واجهة: قائمة التدفقات النقدية (الطريقة المباشرة من القيود) ---------- */
+let cfPer='m';
+const isCashAcc=a=>{const t=accSplit(a)[0];return t==='cash'||t==='bank'};
+function cfSec(a){const c=coa(a);if(c.sub==='الأصول الثابتة')return'inv';if(c.cls==='equity'||c.sub==='القروض والتمويل')return'fin';return'op'}
+const CF_LAB={'مبيعات الوقود':'متحصلات مبيعات الوقود','إيرادات أخرى':'إيرادات أخرى','العملاء (ذمم مدينة)':'العملاء: البيع الآجل والتحصيل','المشتريات':'مدفوعات مشتريات الوقود','الموردون (ذمم دائنة)':'الموردون: الفواتير الآجلة والسداد','المصروفات':'المصروفات التشغيلية','الرواتب والأجور':'الرواتب والأجور','العمال (رواتب وسلف)':'العمال: السلف والمستحقات','ضريبة القيمة المضافة':'ضريبة القيمة المضافة','عجز وزيادة الصندوق':'عجز وزيادة الصندوق','حسابات وسيطة':'حسابات وسيطة تحت التسوية','الأصول الثابتة':'شراء وبيع أصول ثابتة','القروض والتمويل':'القروض والتمويل','جاري الشريك':'جاري الشريك (إيداع وسحب)','رأس المال والأرصدة الافتتاحية':'رأس المال','الموازنات والتحويلات للإدارة':'التحويلات للإدارة','الأرباح المبقاة':'الأرباح المبقاة','المخزون':'المخزون','تغيّر المخزون':'المخزون','نواقص وتهوية الكميات':'نواقص الكميات','مصروفات مستحقة':'مصروفات مستحقة'};
+function vCF(){
+  const sids=glSids();if(!sids.length)return `<section class="card empty"><h2>أضف محطة أولاً</h2></section>`;
+  const ym=sel.month,to=ymEnd(ym),from=cfPer==='c'?'0000-00-01':cfPer==='y'?ym.slice(0,4)+'-01-01':ym+'-01';
+  const ents=glEntries(sids,ym);let open=0,close=0;const G={op:{},inv:{},fin:{}},acct={},GR={};
+  ents.forEach(e=>{if(e.date>to)return;const pre=e.date<from;e.lines.forEach(l=>{if(!isCashAcc(l.acc))return;const v=l.dr-l.cr;close+=v;const x=acct[l.acc]||(acct[l.acc]={o:0,m:0});if(pre)open+=v,x.o+=v;else x.m+=v});
+    if(pre)return;const cn=e.lines.reduce((s,l)=>s+(isCashAcc(l.acc)?l.dr-l.cr:0),0);if(!nz(cn))return;
+    const m=/^(?:rev|cor):(\d+):/.exec(e.src||''),gk=m?'c'+m[1]:e.key,grp=GR[gk]||(GR[gk]={});
+    e.lines.forEach(l=>{if(isCashAcc(l.acc))return;const v=l.cr-l.dr;if(!nz(v))return;const sec=cfSec(l.acc),lab=CF_LAB[coa(l.acc).sub]||coa(l.acc).sub,k=sec+'|'+lab;grp[k]=(grp[k]||0)+v})});
+  Object.values(GR).forEach(grp=>Object.keys(grp).forEach(k=>{const v=grp[k];if(!nz(v))return;const [sec,lab]=k.split('|');const g=G[sec][lab]||(G[sec][lab]={in:0,out:0});if(v>0)g.in+=v;else g.out-=v}));
+  const S=o=>Object.values(o).reduce((s,g)=>s+g.in-g.out,0),NO=S(G.op),NI=S(G.inv),NF=S(G.fin),NET=NO+NI+NF,diff=open+NET-close;
+  const sec=(t,o,tot)=>{const ks=Object.keys(o).sort((a,b)=>Math.abs(o[b].in-o[b].out)-Math.abs(o[a].in-o[a].out));
+    return `<tr class="openrow"><td><b>${t}</b></td><td class="n">مقبوضات</td><td class="n">مدفوعات</td><td class="n">الصافي</td></tr>${ks.map(k=>`<tr><td style="padding-inline-start:22px">${esc(k)}</td><td class="n">${o[k].in?f2(o[k].in):''}</td><td class="n">${o[k].out?f2(o[k].out):''}</td><td class="n">${money(o[k].in-o[k].out)}</td></tr>`).join('')||'<tr><td style="padding-inline-start:22px;color:var(--muted)" colspan="4">لا يوجد</td></tr>'}<tr><td colspan="3"><b>صافي التدفق من ${t.replace('الأنشطة ','')}</b></td><td class="n"><b style="color:${tot>=0?'var(--good)':'var(--bad)'}">${money(tot)}</b></td></tr>`};
+  const perLab=cfPer==='c'?'منذ بدء التشغيل حتى '+fmtD(to):cfPer==='y'?'من 1 يناير '+ym.slice(0,4)+' حتى '+fmtD(to):ymLabel(ym);
+  const accRows=Object.keys(acct).sort((a,b)=>coa(a).code-coa(b).code).filter(a=>nz(acct[a].o)||nz(acct[a].m)).map(a=>`<tr><td class="n">${coa(a).code}</td><td><a href="#" data-act="gl-acct" data-a="${esc(a)}">${esc(accTitle(a))}</a></td><td class="n">${money(acct[a].o)}</td><td class="n">${money(acct[a].m)}</td><td class="n"><b>${money(acct[a].o+acct[a].m)}</b></td></tr>`).join('');
+  return `<div class="head"><div><h1>${ic('cash','hi')} قائمة التدفقات النقدية</h1><p class="sub">${esc(scope())} — حركة النقدية في الصناديق والبنوك من القيود المحاسبية</p></div><div class="row"><div class="seg no-print"><button class="${cfPer==='m'?'on':''}" data-act="cf-per" data-k="m">الشهر</button><button class="${cfPer==='y'?'on':''}" data-act="cf-per" data-k="y">من بداية السنة</button><button class="${cfPer==='c'?'on':''}" data-act="cf-per" data-k="c">تراكمي</button></div>${tools('tCF')}</div></div>${rhead('قائمة التدفقات النقدية — '+scope(),perLab)}
+  <div class="kpis"><div class="kpi"><span class="kic" style="--c:var(--muted)">${ic('wallet')}</span><div><span>النقدية أول المدة</span><b>${money(open)}</b><small>الصناديق والبنوك</small></div></div>
+  <div class="kpi"><span class="kic" style="--c:${NO>=0?'var(--good)':'var(--bad)'}">${ic('trend')}</span><div><span>صافي التدفق التشغيلي</span><b>${money(NO)}</b><small>${esc(perLab)}</small></div></div>
+  <div class="kpi"><span class="kic" style="--c:var(--k1)">${ic('cash')}</span><div><span>النقدية آخر المدة</span><b>${money(close)}</b><small>صافي التغيّر ${money(NET)}</small></div></div>
+  <div class="kpi"><span class="kic" style="--c:${off(diff)?'var(--bad)':'var(--good)'}">${ic(off(diff)?'alert':'check')}</span><div><span>المطابقة مع الأرصدة</span><b>${off(diff)?'يوجد فرق':'مطابقة'}</b><small>${off(diff)?'الفرق '+money(diff):'أول المدة + صافي التغيّر = آخر المدة'}</small></div></div></div>
+  <div class="tblwrap"><table class="list" id="tCF"><tbody>${sec('الأنشطة التشغيلية',G.op,NO)}${sec('الأنشطة الاستثمارية',G.inv,NI)}${sec('الأنشطة التمويلية',G.fin,NF)}
+  <tr style="background:var(--soft)"><td colspan="3"><b>صافي التغيّر في النقدية</b></td><td class="n"><b>${money(NET)}</b></td></tr>
+  <tr><td colspan="3">النقدية أول المدة</td><td class="n">${money(open)}</td></tr>
+  <tr style="background:var(--soft)"><td colspan="3"><b>النقدية آخر المدة</b></td><td class="n"><b>${money(open+NET)}</b></td></tr></tbody></table></div>
+  <section class="card" style="margin-top:16px"><h2>النقدية حسب الحساب</h2><div class="tblwrap"><table class="list"><thead><tr><th class="n">الرمز</th><th>الصندوق / البنك</th><th class="n">أول المدة</th><th class="n">صافي الحركة</th><th class="n">آخر المدة</th></tr></thead><tbody>${accRows||'<tr><td colspan="5" class="empty">لا توجد أرصدة نقدية</td></tr>'}</tbody></table></div></section>
+  <p class="sub" style="margin-top:10px">التحويل بين الصندوق والبنك (الإيداع) لا يظهر كتدفق لأنه انتقال داخل النقدية. البيع الآجل يظهر في بند «العملاء» بالسالب حتى يُحصَّل، وكذلك الشراء الآجل في بند «الموردين». المبالغ مصنفة حسب الحساب المقابل في كل قيد.</p>`;
+}
+
+/* ---------- القيد العكسي: تعديل حركة داخل فترة مقفلة ---------- */
+window.glCanCorr=function(){try{if(window.__mh&&__mh.me){const m=__mh.me();if(m&&m.role)return m.role==='owner'||m.role==='accountant'}}catch(e){}return typeof isAdmin==='function'?isAdmin():true};
+window.glCorrActive=function(){const c=window.__glCorr;if(c&&Date.now()<c.until)return true;if(c){window.__glCorr=null;corrBar()}return false};
+const r4=v=>Math.round(v*1e4)/1e4;
+function rawSnap(lock){const ym=lock.slice(0,7),R={};(db.stations||[]).forEach(st=>{const G={};tbPostsRaw(st.id,ym).forEach(p=>{if(p.date>lock)return;const k=p.src||('~'+p.desc);const g=G[k]||(G[k]={date:p.date,desc:p.desc,L:{}});g.L[p.acc]=(g.L[p.acc]||0)+p.dr-p.cr});R[st.id]=G});return R}
+function audApply(e){const arr=db[e.c];if(!Array.isArray(arr))return;const i=arr.findIndex(x=>String(x&&(x.id||x.name))===e.k);if(e.a==='del'){if(i>=0)arr.splice(i,1)}else if(i>=0)arr[i]=e.it;else arr.push(e.it)}
+const linesOf=L=>Object.keys(L).map(a=>[a,r4(L[a])]).filter(x=>Math.abs(x[1])>=0.00005);
+const sameL=(a,b)=>{const m={};a.forEach(([k,v])=>m[k]=(m[k]||0)+v);b.forEach(([k,v])=>m[k]=(m[k]||0)-v);return Object.values(m).every(v=>Math.abs(v)<0.005)};
+window.glRecordCorr=function(lk,corr,lock){try{
+  const A=rawSnap(lock);lk.slice().reverse().forEach(e=>audRevert(e));invalidate();const B=rawSnap(lock);lk.forEach(audApply);invalidate();
+  const items=[];Object.keys(Object.assign({},A,B)).forEach(sid=>{const a=A[sid]||{},b=B[sid]||{};Object.keys(Object.assign({},a,b)).forEach(k=>{
+    const lb=linesOf((b[k]||{}).L||{}),la=linesOf((a[k]||{}).L||{});if(sameL(lb,la))return;const g=b[k]||a[k];items.push({sid,src:k,date:g.date,desc:g.desc,before:lb,after:la})})});
+  if(!items.length)return 0;db.glAdj=Array.isArray(db.glAdj)?db.glAdj:[];
+  const no=db.glAdj.reduce((m,c)=>Math.max(m,c.no||0),0)+1,t=todayISO(),at=t>lock?t:addDays(lock,1);
+  let by='';try{const m=window.__mh&&__mh.me&&__mh.me();by=m?(m.display_name||m.username):(typeof meName==='function'?meName():'')}catch(e){}
+  db.glAdj.push({no,at,lock,t:Date.now(),by:by||'',reason:corr.reason,items});invalidate();
+  if(typeof audPush==='function')audPush('add','journal','قيد عكسي وقيد تصحيح رقم '+no+' بتاريخ '+at+' — '+corr.reason);
+  setTimeout(()=>{if(typeof toast==='function')toast('سُجّل التعديل بقيد عكسي وقيد تصحيح رقم '+no+' بتاريخ '+fmtD(at)+' — القيد الأصلي لم يتغيّر')},300);
+  return no}catch(e){console.error('glRecordCorr',e);return 0}};
+window.glAdjApply=function(sid,lastYm,P){
+  const adj=Array.isArray(db.glAdj)?db.glAdj:[];if(!adj.length)return P;const its=[];adj.forEach(c=>(c.items||[]).forEach(i=>{if(i.sid===sid)its.push({c,i})}));if(!its.length)return P;
+  const end=lastYm+'-31',first={},last={};its.forEach(x=>{const k=x.i.src;if(!first[k]||x.c.no<first[k].c.no)first[k]=x;if(!last[k]||x.c.no>last[k].c.no)last[k]=x});
+  let je=P.reduce((m,p)=>Math.max(m,p.je||0),0);const raw={};
+  const out=P.filter(p=>{const k=p.src||('~'+p.desc),f=first[k];if(f&&p.date<=f.c.lock){const r=raw[k]||(raw[k]={});r[p.acc]=(r[p.acc]||0)+p.dr-p.cr;return false}return true});
+  const push=(date,L,desc,src,neg)=>{if(date>end||!L.length)return;const j=++je;L.forEach(([a,v])=>{v=neg?-v:v;if(Math.abs(v)<0.00005)return;out.push({date,acc:a,dr:v>0?v:0,cr:v<0?-v:0,je:j,desc,src})})};
+  Object.keys(first).forEach(k=>{const f=first[k].i,src=k[0]==='~'?'':k;push(f.date,f.before,f.desc,src);
+    const r=linesOf(raw[k]||{}),la=last[k].i.after;if(!sameL(r,la)){const m={};r.forEach(([a,v])=>m[a]=(m[a]||0)+v);la.forEach(([a,v])=>m[a]=(m[a]||0)-v);push(f.date,linesOf(m),f.desc+' (تعديل بعد إعادة فتح الفترة)',src)}});
+  its.sort((a,b)=>a.c.no-b.c.no).forEach(({c,i})=>{const base=i.src[0]==='~'?'x':i.src;
+    push(c.at,i.before,'قيد عكسي ('+c.no+'): إلغاء «'+i.desc+'» بتاريخ '+fmtD(i.date)+' — '+c.reason,'rev:'+c.no+':'+base,true);
+    push(c.at,i.after,'قيد تصحيح ('+c.no+'): «'+i.desc+'» بتاريخ '+fmtD(i.date)+' — '+c.reason,'cor:'+c.no+':'+base)});
+  return out};
+function corrBar(){let b=document.getElementById('glCorrBar');const on=window.__glCorr&&Date.now()<window.__glCorr.until;
+  if(!on){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='glCorrBar';document.body.appendChild(b)}
+  const mins=Math.max(1,Math.round((window.__glCorr.until-Date.now())/60000));
+  b.innerHTML=`<span>${ic('edit')} <b>وضع تصحيح الفترة المقفلة مفعّل</b> — أي تعديل على حركة بتاريخ حتى ${fmtD(db.settings.lockUntil||'')} يُسجَّل بقيد عكسي وقيد تصحيح بتاريخ اليوم. السبب: «${esc(window.__glCorr.reason)}» — ينتهي خلال ${mins} دقيقة</span><button class="btn sm" data-act="corr-off">إنهاء</button>`}
+setInterval(()=>{if(window.__glCorr)window.glCorrActive()&&corrBar()},30000);
+window.glOfferCorr=function(){if(!window.glCanCorr()||!db.settings.lockUntil||document.getElementById('glCorrDlg'))return;
+  const d=document.createElement('div');d.id='glCorrDlg';d.innerHTML=`<div class="gcbox" role="dialog" aria-modal="true"><h2>${ic('lock')} الفترة مقفلة حتى ${fmtD(db.settings.lockUntil)}</h2>
+  <p>لا يُعدَّل القيد الأصلي داخل فترة مقفلة. يمكنك تسجيل التعديل بالطريقة المحاسبية الصحيحة: <b>قيد عكسي</b> يلغي أثر القيد الأصلي، ثم <b>قيد تصحيح</b> بالأرقام الجديدة، وكلاهما بتاريخ اليوم داخل الفترة المفتوحة.</p>
+  <label>سبب التعديل (يظهر في القيد وفي سجل العمليات)<input id="gcReason" maxlength="120" placeholder="مثال: تصحيح قراءة عداد مسجّلة خطأ"></label>
+  <div class="gcbtn"><button class="btn pri" data-act="corr-on">تفعيل وضع التصحيح</button><button class="btn ghost" data-act="corr-x">إلغاء</button></div>
+  <p class="sub">بعد التفعيل اضغط «حفظ» مرة أخرى في الشاشة التي كنت تعدّلها. ينتهي الوضع تلقائياً بعد 20 دقيقة.</p></div>`;
+  document.body.appendChild(d);setTimeout(()=>{const i=document.getElementById('gcReason');if(i)i.focus()},50)};
+
 /* ---------- التسجيل في القائمة والعرض ---------- */
 const ti=NAV.findIndex(n=>n[0]==='trial');
-NAV.splice(ti+1,0,['coa','دليل الحسابات','scale'],['gl','دفتر القيود العام','file'],['ledgerAcc','الأستاذ العام','clipboard'],['fin','القوائم المالية','trend']);
-Object.assign(VIEWS,{gl:vGL,ledgerAcc:vLedger,coa:vCOA,fin:vFin});
-['gl','ledgerAcc','coa','fin'].forEach(v=>{VIEW_MOD[v]='reports';if(!FILTER_VIEWS.includes(v))FILTER_VIEWS.push(v)});
+NAV.splice(ti+1,0,['coa','دليل الحسابات','scale'],['gl','دفتر القيود العام','file'],['ledgerAcc','الأستاذ العام','clipboard'],['fin','القوائم المالية','trend'],['cf','قائمة التدفقات النقدية','cash']);
+Object.assign(VIEWS,{gl:vGL,ledgerAcc:vLedger,coa:vCOA,fin:vFin,cf:vCF});
+['gl','ledgerAcc','coa','fin','cf'].forEach(v=>{VIEW_MOD[v]='reports';if(!FILTER_VIEWS.includes(v))FILTER_VIEWS.push(v)});
 
+const lgRead=()=>{const v=id=>{const x=document.getElementById(id);return x?x.value:''};lg.from=v('lgFrom')||lg.from;lg.to=v('lgTo')||lg.to;lg.cls=v('lgCls');lg.acc=v('lgAcc');lg.type=v('lgType');if(lg.to<lg.from){const t=lg.to;lg.to=lg.from;lg.from=t}};
+let lastView='';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='gl-type'){glType=b.dataset.k||'';rerender()}
-  else if(a==='gl-per'){glPer=b.dataset.k;rerender()}
   else if(a==='fin-per'){finPer=b.dataset.k;rerender()}
-  else if(a==='gl-acct'){e.preventDefault();glAcc=b.dataset.a;go('ledgerAcc')}});
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='glAccSel'){glAcc=e.target.value;rerender()}});
+  else if(a==='cf-per'){cfPer=b.dataset.k;rerender()}
+  else if(a==='gl-acct'){e.preventDefault();lg.acc=accLabel(b.dataset.a);lg.cls='';lg.type='';if(!lg.from){lg.from=sel.month+'-01';lg.to=ymEnd(sel.month)}lg.done=true;lastView='ledgerAcc';go('ledgerAcc')}
+  else if(a==='lg-go'){lgRead();lg.done=true;rerender()}
+  else if(a==='lg-reset'){Object.assign(lg,{from:sel.month+'-01',to:ymEnd(sel.month),cls:'',acc:'',type:'',done:false});rerender()}
+  else if(a==='lg-q'){const k=b.dataset.k,ym=sel.month;lgRead();lg.to=ymEnd(ym);lg.from=k==='c'?'2000-01-01':k==='y'?ym.slice(0,4)+'-01-01':ym+'-01';const f=document.getElementById('lgFrom'),t=document.getElementById('lgTo');if(f)f.value=lg.from;if(t)t.value=lg.to}
+  else if(a==='lg-pick'){e.preventDefault();lg.acc=accLabel(b.dataset.a);lg.done=true;rerender()}
+  else if(a==='corr-on'){const i=document.getElementById('gcReason'),r=(i&&i.value||'').trim();if(r.length<3){if(i){i.focus();i.style.borderColor='var(--bad)'}return}
+    window.__glCorr={reason:r,until:Date.now()+20*60000};const d=document.getElementById('glCorrDlg');if(d)d.remove();corrBar();if(typeof toast==='function')toast('تم التفعيل — اضغط «حفظ» مرة أخرى لتسجيل التعديل')}
+  else if(a==='corr-x'){const d=document.getElementById('glCorrDlg');if(d)d.remove()}
+  else if(a==='corr-off'){window.__glCorr=null;corrBar()}
+  else if(a==='corr-start'){window.glOfferCorr()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&/^lg(From|To|Acc|Cls|Type)$/.test(e.target.id)){e.preventDefault();lgRead();lg.done=true;rerender()}if(e.key==='Escape'){const d=document.getElementById('glCorrDlg');if(d)d.remove()}});
+/* الكشف لا يظهر قبل «بحث»: عند الدخول للشاشة من مكان آخر تُمسح النتيجة السابقة */
+const _vl=vLedger;VIEWS.ledgerAcc=function(){if(lastView!=='ledgerAcc')lg.done=false;lastView='ledgerAcc';return _vl()};
+['gl','coa','fin','cf'].forEach(v=>{const f=VIEWS[v];VIEWS[v]=function(){lastView=v;return f()}});
 let qT=null;document.addEventListener('input',e=>{if(e.target&&e.target.id==='glQ'){clearTimeout(qT);const v=e.target.value;qT=setTimeout(()=>{glQ=v;rerender();const i=document.getElementById('glQ');if(i){i.focus();i.setSelectionRange(v.length,v.length)}},300)}});
+const css=document.createElement('style');css.textContent=`
+.lgf{padding:14px 16px;margin-bottom:14px}.lgrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.lgrow label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:140px;flex:0 1 160px}.lgrow label.grow{flex:1 1 260px}.lgrow input,.lgrow select{width:100%}.lgbtns{display:flex;gap:6px}.lgbtns .btn{min-width:84px}
+.lgq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.lgempty{text-align:center;padding:36px 18px}.lgempty svg{width:38px;height:38px;color:var(--muted)}
+#glCorrBar{position:fixed;inset-inline:0;bottom:0;z-index:9000;background:#7c2d12;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:13.5px;box-shadow:0 -4px 18px rgba(0,0,0,.2)}#glCorrBar svg{width:16px;height:16px;vertical-align:-3px}#glCorrBar .btn{background:#fff;color:#7c2d12;border:0;font-weight:700;flex:0 0 auto}
+#glCorrDlg{position:fixed;inset:0;z-index:9500;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#glCorrDlg .gcbox{background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:18px;max-width:520px;width:100%;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}#glCorrDlg h2{margin:0 0 8px;font-size:18px;display:flex;gap:8px;align-items:center}#glCorrDlg h2 svg{width:20px;height:20px}
+#glCorrDlg p{line-height:1.8;margin:6px 0}#glCorrDlg label{display:flex;flex-direction:column;gap:6px;margin:10px 0;font-size:13px}#glCorrDlg input{width:100%}.gcbtn{display:flex;gap:8px;margin-top:6px}
+@media(max-width:640px){.lgrow label{flex:1 1 45%}.lgbtns{flex:1 1 100%}.lgbtns .btn{flex:1}#glCorrBar{flex-direction:column;align-items:stretch;font-size:12.5px}}`;document.head.appendChild(css);
 })();
 
 </script></body></html>

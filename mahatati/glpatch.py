@@ -56,4 +56,19 @@ def patch(s):
     # update trial-balance footnote (inventory no longer excluded)
     old="والمشتريات بدون مخزون (نظام جرد دوري)"
     if old in s: s=s.replace(old,"والمشتريات مع تقويم مخزون الخزانات آخر كل شهر بسعر التكلفة (نظام جرد دوري)")
+    # ---- القيد العكسي: محرك خام + طبقة التصحيحات، وحفظ glAdj، ووضع التصحيح في persist ----
+    R2=[
+     ("function tbPosts(sid,lastYm){\n  const key='TB'+sid+'|'+lastYm;if(LC[key])return LC[key];",
+      "function tbPosts(sid,lastYm){const k='TB'+sid+'|'+lastYm;if(LC[k])return LC[k];const P=tbPostsRaw(sid,lastYm);return LC[k]=typeof glAdjApply==='function'?glAdjApply(sid,lastYm,P):P}\nfunction tbPostsRaw(sid,lastYm){\n  const key='TBR'+sid+'|'+lastYm;if(LC[key])return LC[key];"),
+     ("audit:db.audit||[],bankRecon:","audit:db.audit||[],glAdj:db.glAdj||[],bankRecon:"),
+     ("if(!Array.isArray(d.audit))d.audit=[];","if(!Array.isArray(d.audit))d.audit=[];if(!Array.isArray(d.glAdj))d.glAdj=[];"),
+     ("out.forEach(e=>{if(lock&&AUD_DATED.includes(e.c)&&[e.it.date,e.old&&e.old.date].some(x=>x&&String(x)<=lock)){audRevert(e);blocked++}else keep.push(e)});",
+      "const hit=e=>lock&&AUD_DATED.includes(e.c)&&[e.it.date,e.old&&e.old.date].some(x=>x&&String(x)<=lock);const lk=out.filter(hit);\n    if(lk.length&&typeof glCorrActive==='function'&&glCorrActive()&&glCanCorr()){glRecordCorr(lk,window.__glCorr,lock);out.forEach(e=>keep.push(e))}\n    else out.forEach(e=>{if(hit(e)){audRevert(e);blocked++}else keep.push(e)});"),
+     ("toast('الفترة مقفلة حتى '+fmtD(db.settings.lockUntil)+': لا يمكن إضافة أو تعديل أو حذف حركات بتاريخ داخلها','err')}",
+      "toast('الفترة مقفلة حتى '+fmtD(db.settings.lockUntil)+': لا يمكن إضافة أو تعديل أو حذف حركات بتاريخ داخلها','err');if(typeof glOfferCorr==='function')setTimeout(glOfferCorr,60)}"),
+    ]
+    for a,b in R2:
+        n=s.count(a)
+        assert n==1, ('count2',n,a[:90])
+        s=s.replace(a,b)
     return s
