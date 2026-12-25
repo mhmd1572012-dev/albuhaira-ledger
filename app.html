@@ -587,6 +587,144 @@ body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
   body.printing .pp{box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always}
   body.printing .pp:last-child{break-after:auto;page-break-after:auto}
 }
+/* ===== واجهة 2026: الشريط العائم وشاشة القيود =====
+   أرضية رمادية هادئة وبطاقات كبيرة الاستدارة، وبطاقة تنبيه واحدة بزر واحد، وأسهم: مدين أخضر، دائن رمادي، أحمر للمراجعة فقط. */
+:root{--bg:#F2F2F7;--j-line:#E6E6EC;--j-mut:#5F5F68;--j-ink:#0B0B0F;--j-dr:#0F7A4B;--j-cr:#6B6B75;--j-bad:#B42318;--j-on:#DDDDE2;--j-bar:#FAFAFC;--j-soft:#EFEFF4;--j-pill:linear-gradient(100deg,#E2F6EF,#E3ECFD 55%,#EFE9FB);--j-pill-ink:#14213D;--j-pill-line:#C9DDF5}
+:root[data-skin="dark"]{--bg:#0E0E11;--j-line:#2C2C33;--j-mut:#A6A6B0;--j-ink:#F4F4F6;--j-dr:#4CC38A;--j-cr:#A6A6B0;--j-bad:#FF8A80;--j-on:#3A3A42;--j-bar:#222227;--j-soft:#2A2A31;--j-pill:linear-gradient(100deg,#1F3B33,#22304D 55%,#322B47);--j-pill-ink:#EDF2FF;--j-pill-line:#3B4A66}
+:root[data-skin="dark"] body{background:var(--bg)}
+.app{grid-template-columns:minmax(0,1fr)}
+/* الشريط */
+#tabbar{display:flex;gap:2px;padding:4px;border-radius:30px;background:var(--j-bar);border:1px solid var(--j-line);color:var(--j-ink)}
+#tabbar button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:26px;background:none;cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap}
+#tabbar button:hover{background:var(--j-soft)}
+#tabbar button[aria-current="page"],#tabbar button[aria-expanded="true"]{background:var(--j-on);font-weight:700}
+.st-full #tabbar{display:none}
+header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
+#cloud-menu{bottom:auto!important;top:62px}
+/* المزيد */
+#side{position:fixed;inset:auto;top:70px;left:50%;height:auto;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 100px);transform:translate(-50%,-8px);visibility:hidden;opacity:0;transition:opacity .16s,transform .16s,visibility .16s;background:var(--surface);color:var(--j-ink);border:1px solid var(--j-line);border-radius:28px;padding:16px;box-shadow:0 20px 60px rgb(15 15 30 / .25)}
+#side.open{visibility:visible;opacity:1;transform:translate(-50%,0)}
+.sidebk.show{display:block;position:fixed;inset:0;background:rgb(15 15 25 / .38);z-index:25}
+#side .logo{padding:4px 8px 10px}
+#side .logo b,#side .logo small{color:inherit}
+#side .nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 8px;overflow:visible}
+#side .navh{grid-column:1/-1;color:var(--j-mut);opacity:1;font-size:14px;letter-spacing:0;padding:12px 12px 4px}
+#side .nav button{min-height:46px;margin:0;border:0;border-radius:18px;background:none;box-shadow:none;color:inherit;font-size:16px;font-weight:500}
+#side .nav button:hover{background:var(--j-soft)}
+#side .nav button[aria-current="page"]{background:var(--j-on);color:inherit;font-weight:700}
+#side .seg{align-self:flex-start;margin:12px 8px 0}
+#side .desk-dock{position:static;max-width:none;box-shadow:none;border:0;border-top:1px solid var(--j-line);border-radius:0;margin-top:12px;padding:14px 4px 4px;background:none}
+/* القيود */
+#view-journal{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);color:var(--j-ink)}
+#view-journal .panel{background:none;border:0;box-shadow:none;padding:0}
+#view-journal .view-head .badge{display:none}
+#view-journal .view-head h2{font-size:28px;font-weight:700}
+#view-journal .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
+#view-journal .btn.ghost{border-color:transparent;background:none}
+#view-journal .btn.primary,.jsheet .btn.primary,#jalert .btn{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
+.jcard,#unk-notice,#remote-notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 24px;min-height:88px;margin:0 0 18px;padding:18px 24px;border:1px solid var(--j-line);border-radius:28px;background:var(--surface);color:var(--j-ink);font-size:17px;font-weight:700;text-align:center}
+.jcard p{margin:0}
+.jcard.idle{font-weight:500;color:var(--j-mut)}
+#view-journal #unk-notice .btn,#view-journal #remote-notice .btn{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700}
+#unk-notice select{min-height:44px;border:1px solid var(--line-strong);border-radius:22px;padding:0 16px;background:var(--surface);font-weight:500}
+#view-journal .daynav{background:none;padding:0}
+#view-journal .daynav input{height:44px;border:1px solid var(--line-strong);border-radius:22px;padding:0 16px}
+#view-journal .gridwrap{border:0;border-radius:28px;padding:4px 12px}
+#view-journal .jt th{background:var(--surface);border-bottom:1px solid var(--j-line)}
+#view-journal .jt td+td,#view-journal .jt th+th{border-inline-start:0}
+#view-journal .jt td.ln,#view-journal .jt th.ln{width:64px;border-inline-end:0}
+#view-journal .jt td{height:54px}
+#view-journal .jt input{height:53px;border-radius:14px}
+#view-journal .jt td.accc input{font-size:17px;font-weight:600}
+#view-journal .jt input.amt{color:var(--j-ink);font-weight:600;font-family:var(--f-body)}
+#view-journal .jt input.ref,#view-journal .jt input.dt{font-family:var(--f-body)}
+#view-journal .jt tr.unk td.accc{box-shadow:none}
+#view-journal .jt tr.unk td.accc input{color:var(--j-bad)}
+#view-journal .jt tfoot td{background:var(--surface);border-top:0;border-bottom:0;height:58px}
+#view-journal .jt tfoot .num,#view-journal .jt tfoot #tot-diff{color:var(--j-ink);font-family:var(--f-body);font-size:17px}
+.ja{display:inline-block;vertical-align:middle;width:20px;height:20px;margin-inline-end:6px}
+.ja svg,.jline>svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.k-dr{color:var(--j-dr)}.k-cr{color:var(--j-cr)}.k-bad{color:var(--j-bad)}
+.jlayout{grid-template-columns:minmax(0,1fr) 290px}
+.jside h4{font-size:16px;font-weight:600;color:var(--j-mut);margin:18px 16px 8px}
+.jside .daysearch{height:46px;border-radius:23px;padding:0 18px;margin:0 0 10px}
+.jside .daylist{border:0;border-radius:28px;padding:8px}
+.jside .dayrow{display:flex;justify-content:space-between;align-items:center;min-height:62px;flex:none;border:0;border-radius:20px;padding:6px 14px}
+.jside .dayrow:hover{background:var(--j-soft)}.jside .dayrow.on{background:var(--j-on)}
+.jside .dayrow b{display:block;font-size:16px;font-weight:600}
+.jside .dayrow small{font-size:14px;color:var(--j-mut)}
+.jtools{display:none}
+#jlist{display:none}
+/* قائمة الجوال */
+.jlist-h{display:flex;justify-content:space-between;padding:0 18px 8px;color:var(--j-mut);font-size:15px}
+.jlist-h b{font-size:16px;font-weight:600}
+.jlist-c{background:var(--surface);border-radius:28px;padding:4px 18px}
+.jline{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:10px 0;border:0;border-bottom:1px solid var(--j-line);background:none;color:var(--j-ink);text-align:start;cursor:pointer}
+.jline>svg{flex:none;width:22px;height:22px}
+.jline .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.jline .t b,.jline .t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jline .t b{font-size:18px;font-weight:600;line-height:1.4}
+.jline .t small{font-size:14px;color:var(--j-mut)}
+.jline .v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.jline .v svg{width:16px;height:16px}
+.jline .v.k-dr,.jline .v.k-cr{color:var(--j-ink)}
+.jline.hl{background:var(--j-soft)}
+.jtot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:14px 0;font-size:15px;color:var(--j-mut)}
+.jtot b{color:var(--j-ink);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.jempty{padding:30px 8px;text-align:center;color:var(--j-mut);font-size:16px}
+/* نافذة السطر */
+.jsheet{--ink:var(--j-ink);border-radius:30px!important;width:min(460px,100%)!important}
+.jsheet .mh{border:0!important;padding:18px 22px 4px!important}.jsheet .mh h2{font-size:20px!important}
+.jsheet form{display:grid;gap:12px;padding:8px 22px 22px}
+.jsheet fieldset{display:contents}
+.jsheet label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--j-mut)}
+.jsheet input{height:48px;border-radius:16px;padding:0 16px;font-size:17px}
+.jsheet .sgm{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:26px;background:var(--j-soft)}
+.jsheet .sgm button{height:44px;border:0;border-radius:22px;background:none;font-size:16px;font-weight:600;cursor:pointer}
+.jsheet .sgm button[aria-pressed="true"]{background:var(--surface)}
+.jsheet .btn{min-height:48px;border-radius:24px;justify-content:center}
+.jsheet .er{margin:0;color:var(--j-bad);font-size:14px}
+.jsheet .er:empty{display:none}
+.jx{width:44px;height:44px;border:0;border-radius:22px;background:var(--j-soft);font-size:22px;line-height:1;cursor:pointer}
+@media (max-width:1020px){.jlayout{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:901px){header.top{position:sticky}header.top #tabbar{margin-inline:auto}header.top .spacer{display:none}}
+@media (min-width:901px) and (max-width:1180px){#tabbar button{padding:0 13px}#tabbar svg{display:none}header.top .top-title,.top .conn:has(.dot.ok){display:none}}
+@media (max-width:900px){
+  main.wrap{padding-bottom:130px}
+  :root[data-skin] .top{background:var(--bg);backdrop-filter:none;border-bottom-color:transparent;flex-wrap:nowrap}
+  .v-journal .top-title{visibility:hidden}
+  .top .conn:has(.dot.ok){display:none}
+  body>#vPill{display:none!important}
+  #side #vPill{position:static;margin:12px 8px 0;box-shadow:none}
+  .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:9600}
+  #tabbar{position:fixed;z-index:22;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:440px;margin-inline:auto;height:66px;border-radius:33px;box-shadow:0 6px 20px rgb(20 20 40 / .14)}
+  #tabbar button{flex:1 1 0;min-width:0;flex-direction:column;gap:0;padding:0;border-radius:29px;font-size:13px}
+  #tabbar svg.i{width:23px;height:23px}
+  body:has(:is(input:not([type=checkbox],[type=radio],[type=file],[type=button]),textarea):focus) #tabbar{display:none}
+  #side{top:auto;bottom:12px;width:calc(100vw - 20px);max-height:82vh;transform:translate(-50%,16px)}
+  #side .nav{grid-template-columns:1fr 1fr;gap:0 6px}
+  #side .nav button{white-space:normal;text-align:start;font-size:15px;line-height:1.3;padding:8px 10px}
+  /* القيود على الجوال */
+  #view-journal .view-head{margin-bottom:6px;padding-inline-start:6px}
+  #view-journal #btn-today{display:none}
+  .jtools{display:flex}
+  .jtools button{width:46px;height:46px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;border-radius:23px}
+  .jtools button[aria-pressed="true"]{color:#2F6FED}
+  :root[data-skin="dark"] .jtools button[aria-pressed="true"]{color:#8DB4FF}
+  .jtools svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #jl-q{width:100%;height:48px;margin-bottom:14px;padding:0 20px;border:1px solid var(--line-strong);border-radius:24px;background:var(--surface)}
+  .jcard,#unk-notice,#remote-notice{flex-direction:column;margin-inline:22px;padding:22px 18px;border-radius:32px}
+  .jcard.idle{display:none}
+  #view-journal .daynav{width:100%}.daynav input[type=date]{flex:1;min-width:0;text-align:center}
+  #view-journal .jbar{gap:8px 14px;margin-bottom:14px}
+  #view-journal .dayinfo{flex:1;padding-inline-start:6px}
+  #view-journal.aslist .gridwrap,#view-journal.aslist #btn-addrows,#view-journal .jfoot .hint{display:none}
+  #view-journal.aslist #jlist{display:block}
+  #view-journal .jfoot .btn{flex:1 1 40%;justify-content:center}
+  .emod:has(.jsheet){padding:0 10px 12px;align-items:flex-end}
+}
+@media (prefers-reduced-motion:reduce){#side{transition:none}}
+@media print{#tabbar{display:none!important}}
 </style>
 
 </head>
@@ -648,8 +786,13 @@ body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
 <button type="button" id="stBack" data-go="home" aria-label="العودة إلى النظام المحاسبي" title="العودة إلى النظام المحاسبي"><span>↩ العودة إلى النظام المحاسبي</span></button>
 <div class="mainc">
 <header class="top">
-  <button class="btn ham" id="ham" aria-label="القائمة">☰</button>
   <b class="top-title" id="top-title">لوحة التحكم</b>
+  <nav id="tabbar" aria-label="التنقل الرئيسي">
+    <button type="button" data-go="home" data-tab="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>الرئيسية</button>
+    <button type="button" data-go="journal" data-tab="journal"><svg class="i" aria-hidden="true"><use href="#i-journal"/></svg>القيود</button>
+    <button type="button" data-go="balances" data-tab="accounts"><svg class="i" aria-hidden="true"><use href="#i-accounts"/></svg>الحسابات</button>
+    <button type="button" id="tab-more" data-tab="more" aria-expanded="false" aria-controls="side"><svg class="i" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg>المزيد</button>
+  </nav>
   <span class="spacer"></span>
   <span class="pill warn" id="lock-chip" hidden></span>
   <div class="conn"><span class="dot" id="conn-dot"></span><span id="conn-text">جارٍ الاتصال…</span></div>
@@ -687,8 +830,17 @@ body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
       <h2><span class="badge" style="background:var(--g91)"><svg class="i"><use href="#i-journal"/></svg></span><span id="jv-title">قيد اليوم</span></h2>
       <span class="spacer"></span>
       <button class="btn" id="btn-today"><svg class="i"><use href="#i-plus"/></svg>قيد جديد لليوم</button>
+      <div class="jtools">
+        <button type="button" id="jl-add" aria-label="إضافة سطر"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+        <button type="button" id="jl-side" aria-label="تصفية السطور" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M13 12h8M13 19h8M3 11h7l-2.6 3.4V19H5.6v-4.6z"/></svg></button>
+        <button type="button" id="jl-find" aria-label="بحث في السطور" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+      </div>
     </div>
+    <input type="search" id="jl-q" placeholder="الاسم أو المرجع أو البيان" aria-label="بحث في السطور" hidden>
     <div class="panel">
+      <div class="jcard" id="jalert" aria-live="polite" hidden></div>
+      <div class="notice" id="unk-notice" hidden></div>
+      <div class="notice" id="remote-notice" hidden>تم تعديل هذا القيد من جهاز آخر. <button class="btn" id="btn-reload-remote">عرض النسخة المحدَّثة</button></div>
       <div class="notice" id="lock-note" hidden></div>
       <div class="notice" id="dup-note" hidden></div>
       <div class="jbar" id="jbar-day">
@@ -710,11 +862,10 @@ body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
         <span id="page-del-confirm" hidden><button class="btn danger" id="page-del-yes">تأكيد الحذف وإزالة أثرها من الأرصدة</button> <button class="btn ghost" id="page-del-no">إلغاء</button></span>
       </div>
 
-      <div class="notice" id="unk-notice" hidden></div>
-      <div class="notice" id="remote-notice" hidden>تم تعديل هذا القيد من جهاز آخر. <button class="btn" id="btn-reload-remote">عرض النسخة المحدَّثة</button></div>
 
       <div class="jlayout">
         <div style="min-width:0">
+          <div id="jlist"></div>
           <div class="gridwrap">
             <table class="jt" id="jt">
               <colgroup><col class="ln"><col class="c-acc"><col class="c-amt"><col class="c-amt"><col class="c-ref"><col class="c-desc"><col class="c-dt"><col class="c-x"></colgroup>
@@ -730,11 +881,12 @@ body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
             <button class="btn ghost" id="btn-addrows">+ ١٥ سطراً</button>
             <button class="btn" id="btn-print">طباعة / مراجعة / PDF</button>
             <button class="btn ghost" id="btn-copyday">نسخ القيد</button>
+            <button class="btn ghost" id="btn-astable" type="button">عرض الجدول</button>
             <span class="spacer"></span>
             <p class="hint">الصق من Excel مباشرة: قف على الخانة ثم <kbd>Ctrl</kbd>+<kbd>V</kbd>. ترتيب الأعمدة: الاسم، مدين، دائن، المرجع، البيان، التاريخ. <kbd>Enter</kbd> ينزل للسطر التالي.</p>
           </div>
         </div>
-        <aside class="side" id="jside">
+        <aside class="jside" id="jside">
           <h4>القيود المرحّلة</h4>
           <input type="search" class="daysearch" id="day-search" placeholder="بحث بالتاريخ أو المرجع أو الاسم" aria-label="بحث في القيود المرحّلة">
           <div class="daylist" id="daylist"><div class="empty" style="padding:20px">لا قيود بعد</div></div>
@@ -3523,7 +3675,7 @@ function typeChips(el, sel, onPick){
 function goEntry(day, idx){
   if(day.startsWith('page:')){ openJournalPage(day.slice(5)); }
   else { showView('journal'); if(curPage||day!==curDay){ if(curPage){ curPage=null; curDay=day; loadDraft(); } else goDay(day); } }
-  requestAnimationFrame(()=>{ const tr=$('#jt-body').querySelector(`tr[data-i="${idx}"]`); if(!tr) return; tr.classList.add('hl'); tr.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>tr.classList.remove('hl'),2600); });
+  requestAnimationFrame(()=>{ const tr=jIsList()?$('#jlist').querySelector(`[data-line="${idx}"]`):$('#jt-body').querySelector(`tr[data-i="${idx}"]`); if(!tr) return; tr.classList.add('hl'); tr.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>tr.classList.remove('hl'),2600); });
 }
 function openLedger(id){ ledgerAcc=id; lf={from:'',to:'',q:'',side:''}; showView('ledger'); }
 function sortedDays(){ return [...days.keys()].sort(); }
@@ -3554,7 +3706,7 @@ function rowHTML(r,i){
   const unk = r.acc.trim() && !findAcc(r.acc);
   const badAmt = (r.debit && isNaN(parseNum(r.debit))) || (r.credit && isNaN(parseNum(r.credit))) || (r.date && parseDate(r.date)===null);
   return `<tr data-i="${i}" class="${unk?'unk':''} ${badAmt?'err':''}">
-    <td class="ln">${i+1}</td>
+    <td class="ln"><span class="ja k-${rowKind(r)}">${jArrow(rowKind(r))}</span>${i+1}</td>
     <td class="accc"><input data-c="0" list="acc-options" value="${esc(r.acc)}" aria-label="الحساب سطر ${i+1}" autocomplete="off"></td>
     <td><input data-c="1" class="amt dr" inputmode="decimal" value="${esc(r.debit)}" aria-label="مدين سطر ${i+1}"></td>
     <td><input data-c="2" class="amt cr" inputmode="decimal" value="${esc(r.credit)}" aria-label="دائن سطر ${i+1}"></td>
@@ -3566,7 +3718,97 @@ function rowHTML(r,i){
 function renderTotals(){
   let dr=0,cr=0,n=0; for(const r of draft){ if(rowEmpty(r)) continue; n++; dr+=parseNum(r.debit)||0; cr+=parseNum(r.credit)||0; }
   $('#tot-dr').textContent=fmt(dr); $('#tot-cr').textContent=fmt(cr); $('#tot-diff').textContent=fmt(dr-cr); $('#tot-count').textContent=n;
+  renderJAlert(); renderJList();
 }
+/* ---------- واجهة القيود: الأسهم، بطاقة التنبيه، قائمة الجوال ---------- */
+const JARROW={dr:['M6 18 18 6M9 6h9v9','مدين'],cr:['M18 6 6 18M6 9v9h9','دائن'],bad:['M4 13V6h7M4 6l8 8 8-8','يحتاج مراجعة']};
+function jArrow(k){ const a=JARROW[k]; return a?`<svg viewBox="0 0 24 24" role="img" aria-label="${a[1]}"><path d="${a[0]}"/></svg>`:''; }
+function jRowErr(r){ return !!((r.debit && isNaN(parseNum(r.debit))) || (r.credit && isNaN(parseNum(r.credit))) || (r.date && parseDate(r.date)===null)); }
+function rowKind(r){ if(rowEmpty(r)) return ''; if(jRowErr(r)||(r.acc.trim()&&!findAcc(r.acc))) return 'bad'; return parseNum(r.debit)?'dr':parseNum(r.credit)?'cr':''; }
+function linesCount(n){ return n===1?'سطر واحد':n===2?'سطران':n+(n%100>=3&&n%100<=10?' أسطر':n%100>=11?' سطراً':' سطر'); }
+const jMobile=matchMedia('(max-width:900px)');
+let jAsTable=false, jq='', jside='';
+const jIsList=()=>jMobile.matches&&!jAsTable;
+const jReadonly=()=>roleNow()==='viewer'||(!curPage&&isLocked(curDay));
+function renderJAlert(){
+  const el=$('#jalert'); if(!el) return;
+  const rows=draft.filter(r=>!rowEmpty(r)); let txt='', act='', lbl='', at=-1;
+  if(jReadonly()||!$('#unk-notice').hidden||!$('#remote-notice').hidden){ el.hidden=true; return; }
+  if(dirty&&rows.length){
+    const mode=ERP.cfg?.bal||'strict', editing=document.activeElement?.closest?.('#jt-body tr')?.dataset.i;
+    at=draft.findIndex((r,i)=>!rowEmpty(r)&&String(i)!==editing&&(!r.acc.trim()||jRowErr(r)||(mode!=='off'&&!parseNum(r.debit)&&!parseNum(r.credit))));
+    const diff=r2n(rows.reduce((t,r)=>t+(parseNum(r.debit)||0)-(parseNum(r.credit)||0),0));
+    if(at>=0){ const r=draft[at]; txt=`السطر ${at+1} ${!r.acc.trim()?'بلا اسم حساب':jRowErr(r)?'فيه مبلغ أو تاريخ غير صحيح':'بلا مبلغ'}.`; act='row'; lbl='إكمال السطر'; }
+    else if(mode!=='off'&&Math.abs(diff)>=0.005){ txt=`${curPage?'الصفحة غير متوازنة':'القيد غير متوازن'}. الفرق ${fmt(Math.abs(diff))} ريال.`; act='bal'; lbl='إضافة السطر المقابل'; }
+    else { txt=curPage?'في الصفحة تعديلات لم تُرحّل بعد.':Math.abs(diff)<0.005?'القيد متوازن ولم يُرحّل بعد.':'في القيد تعديلات لم تُرحّل بعد.'; act='post'; lbl='ترحيل القيد'; }
+  } else if(dirty){ txt='حُذفت كل السطور ولم يُرحّل الحذف بعد.'; act='post'; lbl='ترحيل القيد'; }
+  else txt=rows.length?`${curPage?'الصفحة مرحّلة':'القيد مرحّل'}، ${linesCount(rows.length)}.`:'لا توجد سطور مرحّلة هنا. أدخل السطور ثم رحّل القيد.';
+  const sig=[txt,act,at].join('|'); el.hidden=false; if(el.dataset.sig===sig) return;
+  el.dataset.sig=sig; el.classList.toggle('idle',!act);
+  el.innerHTML=`<p>${esc(txt)}</p>${act?`<button type="button" class="btn" data-act="${act}" data-at="${at}">${lbl}</button>`:''}`;
+}
+$('#jalert').addEventListener('click',e=>{ const b=e.target.closest('[data-act]'); if(!b) return;
+  if(b.dataset.act==='post') $('#btn-save').click();
+  else if(b.dataset.act==='row'){ const i=+b.dataset.at; if(jIsList()) openLine(i); else focusCell(i,draft[i].acc.trim()?1:0); }
+  else { const diff=r2n(draft.reduce((t,r)=>t+(parseNum(r.debit)||0)-(parseNum(r.credit)||0),0)); const pre={debit:diff<0?fmtIn(-diff):'',credit:diff>0?fmtIn(diff):''};
+    if(jIsList()) openLine(-1,pre);
+    else { const i=nextRow(); draft[i]={...blankRow(),...pre}; ensureTail(); markDirty(); renderJournal(); focusCell(i,0); } } });
+function nextRow(){ let i=draft.length; while(i>0&&rowEmpty(draft[i-1])) i--; if(i===draft.length) draft.push(blankRow()); return i; }
+function renderJList(){
+  const v=$('#view-journal'), el=$('#jlist'); if(!el) return; v.classList.toggle('aslist',jIsList()); if(!jIsList()) return;
+  const dups=draftDups(), n=normName(jq), all=draft.map((r,i)=>({r,i})).filter(({r})=>!rowEmpty(r));
+  const shown=all.filter(({r})=>(!jside||parseNum(jside==='dr'?r.debit:r.credit))&&(!n||[r.acc,r.ref,r.desc].some(x=>normName(x).includes(n))));
+  let dr=0,cr=0; for(const {r} of shown){ dr+=parseNum(r.debit)||0; cr+=parseNum(r.credit)||0; }
+  el.innerHTML=`<div class="jlist-h"><b>${jside==='dr'?'السطور المدينة':jside==='cr'?'السطور الدائنة':'السطور'}</b><span>${shown.length?linesCount(shown.length):''}</span></div><div class="jlist-c">${shown.map(({r,i})=>{ const k=dups.has(i)?'bad':rowKind(r), a=parseNum(r.debit)||parseNum(r.credit), both=parseNum(r.debit)&&parseNum(r.credit);
+    return `<button type="button" class="jline" data-line="${i}">${jArrow(k||'cr').replace('<svg ',`<svg class="k-${k||'cr'}" `)}<span class="t"><b>${esc(r.acc||'بلا اسم حساب')}</b><small>${esc([r.desc,r.date].filter(Boolean).join('، ')||'السطر '+(i+1))}</small></span><span class="v k-${k}"><span dir="ltr">${isNaN(a)?esc(r.debit||r.credit):both?fmt(parseNum(r.debit))+' / '+fmt(parseNum(r.credit)):fmt(a)}</span>${r.ref?`<svg viewBox="0 0 16 16" role="img" aria-label="مرجع ${esc(r.ref)}"><path d="M3 0h7l5 5v8a3 3 0 0 1-3 3H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#2F6FED"/><path d="M4.5 8h7M4.5 11h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`:''}</span></button>`; }).join('')
+    ||`<div class="jempty">${all.length?'لا سطور مطابقة. غيّر البحث أو التصفية.':'لا سطور بعد. اضغط + لإضافة أول سطر.'}</div>`}${shown.length?`<div class="jtot"><span>مدين <b>${fmt(dr)}</b></span><span>دائن <b>${fmt(cr)}</b></span></div>`:''}</div>`;
+}
+$('#jlist').addEventListener('click',e=>{ const b=e.target.closest('[data-line]'); if(b) openLine(+b.dataset.line); });
+$('#jl-add').onclick=()=>openLine(-1);
+$('#jl-side').onclick=()=>{ jside={'':'dr',dr:'cr',cr:''}[jside]; $('#jl-side').setAttribute('aria-pressed',!!jside); renderJList(); toast(jside==='dr'?'المدين فقط':jside==='cr'?'الدائن فقط':'كل السطور'); };
+$('#jl-find').onclick=()=>{ const q=$('#jl-q'); q.hidden=!q.hidden; $('#jl-find').setAttribute('aria-pressed',!q.hidden); if(q.hidden){ jq=q.value=''; renderJList(); } else q.focus(); };
+$('#jl-q').addEventListener('input',e=>{ jq=e.target.value; renderJList(); });
+$('#btn-astable').onclick=()=>{ jAsTable=!jAsTable; $('#btn-astable').textContent=jAsTable?'عرض القائمة':'عرض الجدول'; renderJournal(); };
+jMobile.addEventListener('change',()=>{ renderJList(); placeChrome(); });
+/* إضافة سطر أو تعديله من الجوال: يكتب في المسودة نفسها التي يكتب فيها الجدول */
+function openLine(i,pre){
+  const ro=jReadonly(); if(i<0&&ro){ toast(roleNow()==='viewer'?'صلاحيتك للمشاهدة فقط':'هذا اليوم ضمن فترة مقفلة'); return; }
+  const key=draftKey(), src=i>=0?draft[i]:null, r={...blankRow(),...(src||pre)};
+  const both=!!(parseNum(r.debit)&&parseNum(r.credit)); let side=r.credit&&!r.debit?'credit':'debit';
+  const f=(id,l,v,x='')=>`<label>${l}<input id="${id}" value="${esc(v)}" autocomplete="off" ${x}></label>`;
+  const box=eModal(`<div class="mh"><h2>${src?'السطر '+(i+1):'سطر جديد'}</h2><button type="button" class="jx" id="ln-x" aria-label="إغلاق">×</button></div><form novalidate><fieldset ${ro?'disabled':''}>
+    ${both?f('ln-dr','مدين',r.debit,'inputmode="decimal"')+f('ln-cr','دائن',r.credit,'inputmode="decimal"'):`<div class="sgm"><button type="button" data-s="debit" class="k-dr">مدين</button><button type="button" data-s="credit" class="k-cr">دائن</button></div>`}
+    ${f('ln-acc','اسم العميل أو المورد',r.acc,'list="acc-options"')}${both?'':f('ln-amt','المبلغ',r.debit||r.credit,'inputmode="decimal"')}${f('ln-ref','رقم مرجع أرامكو',r.ref,'inputmode="numeric"')}${f('ln-desc','البيان',r.desc)}${f('ln-date','التاريخ',r.date,`placeholder="${baseDate()}" inputmode="numeric"`)}
+    <p class="er" role="alert"></p>${ro?'':`<button type="submit" class="btn primary">${src?'حفظ السطر':'إضافة السطر'}</button>`}</fieldset>
+    ${src?`<div class="row">${findAcc(r.acc)?'<button type="button" class="btn" id="ln-led" style="flex:1">كشف الحساب</button>':''}${ro?'':'<button type="button" class="btn danger" id="ln-del" style="flex:1">حذف السطر</button>'}</div>`:''}</form>`);
+  box.classList.add('jsheet'); const q=s=>box.querySelector(s);
+  const paint=()=>box.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===side)); paint();
+  box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ side=b.dataset.s; paint(); });
+  q('#ln-x').onclick=closeModal;
+  const stale=()=>{ if(draftKey()===key&&(!src||draft[i]===src)) return false; closeModal(); toast('تغيّر القيد أثناء التعديل. افتح السطر من جديد'); return true; };
+  if(q('#ln-led')) q('#ln-led').onclick=()=>{ closeModal(); openLedger(findAcc(r.acc)); };
+  if(q('#ln-del')) q('#ln-del').onclick=()=>{ if(stale()) return; draft.splice(i,1); ensureTail(); closeModal(); markDirty(); renderJournal(); toast('حُذف السطر من المسودة'); };
+  q('form').onsubmit=e=>{ e.preventDefault(); if(ro||stale()) return; const er=t=>{ q('.er').textContent=t; };
+    const num=id=>{ const v=q(id).value.trim(); return v?parseNum(v):0; }; let name=q('#ln-acc').value.trim(); if(!name) return er('اكتب اسم الحساب.');
+    const dr=both?num('#ln-dr'):side==='debit'?num('#ln-amt'):0, cr=both?num('#ln-cr'):side==='credit'?num('#ln-amt'):0;
+    if(isNaN(dr)||isNaN(cr)||dr<0||cr<0||!(dr||cr)) return er('اكتب مبلغاً أكبر من صفر.');
+    const rawD=q('#ln-date').value.trim(), d=rawD?parseDate(rawD):''; if(d===null) return er('التاريخ غير صحيح. اكتبه بصيغة '+baseDate()+'.');
+    const id=findAcc(name); if(id) name=accounts.get(id).name;
+    const row={acc:name,debit:fmtIn(dr),credit:fmtIn(cr),ref:normDigits(q('#ln-ref').value).replace(/\s/g,''),desc:q('#ln-desc').value.trim(),date:(!curPage&&d===curDay)?'':d};
+    draft[src?i:nextRow()]=row; ensureTail(); closeModal(); markDirty(); renderJournal(); toast(src?'عُدّل السطر':'أُضيف السطر'); };
+  if(!src) q('#ln-acc').focus();
+}
+/* الشريط العائم: أعلى الصفحة على الكمبيوتر وأسفلها على الجوال */
+function placeChrome(){ const m=jMobile.matches, top=$('header.top'), side=$('#side'), bar=$('#tabbar'), seg=$('[data-skin-set]').parentElement, dock=$('#desk-dock'), pill=$('#cloud-pill');
+  if(m){ $('.app').appendChild(bar); side.append(seg); if(dock) side.append(dock); }
+  else { $('#top-title').after(bar); top.append(seg); if(dock) document.body.append(dock); }
+  if(pill) top.append(pill); const vp=$('#vPill'); if(vp) (m?side:document.body).append(vp); }
+function toggleMore(on){ if(on) placeChrome(); $('#side').classList.toggle('open',on); $('#sidebk').classList.toggle('show',on); $('#tab-more').setAttribute('aria-expanded',on); }
+function syncTabs(v){ document.body.classList.toggle('v-journal',v==='journal'); const t={home:'home',journal:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
+  document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{ if(b.dataset.tab===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
+$('#tab-more').onclick=()=>toggleMore(!$('#side').classList.contains('open'));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#side').classList.contains('open')){ toggleMore(false); $('#tab-more').focus(); } });
+document.addEventListener('DOMContentLoaded',()=>setTimeout(placeChrome,0)); placeChrome();
 function renderStatus(){
   $('#jbar-day').hidden=!!curPage; $('#jbar-page').hidden=!curPage; $('#jside').hidden=!!curPage;
   $('#jv-title').textContent = curPage ? 'صفحة قيود' : 'قيد اليوم';
@@ -3590,13 +3832,13 @@ function renderDayList(){
   const shown=ds.map((d,i)=>({d,i})).filter(({d})=>match(d));
   if(!shown.length){ el.innerHTML='<div class="empty" style="padding:20px">لا قيود تطابق البحث</div>'; return; }
   el.innerHTML = shown.reverse().map(({d,i})=>{ const doc=days.get(d); let t=0; for(const l of doc.lines) t+=(+l.debit||0)+(+l.credit||0);
-    return `<button class="dayrow ${d===curDay?'on':''}" data-day="${d}"><span class="dn">${i+1}</span><span class="dd">${d}</span><span class="dc">${doc.lines.length} سطر</span></button>`; }).join('');
+    return `<button class="dayrow ${d===curDay?'on':''}" data-day="${d}"><span><b>${weekday(d)} ${d.split('-').reverse().join('/')}</b><small>${linesCount(doc.lines.length)}</small></span><small>قيد ${i+1}</small></button>`; }).join('');
 }
 function renderUnknown(){
   const names=[...new Set(draft.filter(r=>r.acc.trim()&&!findAcc(r.acc)).map(r=>r.acc.trim()))];
   const el=$('#unk-notice');
-  if(!names.length){ el.hidden=true; return; }
-  el.hidden=false;
+  if(!names.length){ el.hidden=true; renderJAlert(); return; }
+  el.hidden=false; renderJAlert();
   el.innerHTML = `<span>${names.length===1?'اسم غير موجود في الحسابات':'أسماء غير موجودة في الحسابات'}: <b>${names.map(esc).join('، ')}</b></span>
     <select id="unk-type" aria-label="نوع الحسابات الجديدة">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select>
     <button class="btn" id="btn-create-unk">إنشاؤها كحسابات جديدة</button>`;
@@ -3606,7 +3848,8 @@ function refreshRowFlags(i){
   const tr=$('#jt-body').querySelector(`tr[data-i="${i}"]`); if(!tr) return; const r=draft[i];
   tr.classList.toggle('unk', !!(r.acc.trim() && !findAcc(r.acc)));
   const go=tr.querySelector('[data-goacc]'); if(go) go.hidden=!findAcc(r.acc);
-  tr.classList.toggle('err', !!((r.debit && isNaN(parseNum(r.debit))) || (r.credit && isNaN(parseNum(r.credit))) || (r.date && parseDate(r.date)===null)));
+  tr.classList.toggle('err', jRowErr(r));
+  const ja=tr.querySelector('.ja'), k=rowKind(r); if(ja){ ja.className='ja k-'+k; ja.innerHTML=jArrow(k); }
 }
 function renderAccOptions(){ $('#acc-options').innerHTML=[...accounts.values()].sort((a,b)=>a.name.localeCompare(b.name,'ar')).map(a=>`<option value="${esc(a.name)}">`).join(''); }
 
@@ -3623,6 +3866,7 @@ jt.addEventListener('blur',e=>{
   if(c===0){ const id=findAcc(inp.value); if(id && accounts.get(id).name!==inp.value){ inp.value=draft[i].acc=accounts.get(id).name; refreshRowFlags(i); saveLocalDraft(); } renderUnknown(); }
   if(c===5 && inp.value.trim()){ const d=parseDate(inp.value); if(d){ inp.value=draft[i].date=((!curPage&&d===curDay)?'':d); refreshRowFlags(i); saveLocalDraft(); } }
 },true);
+jt.addEventListener('focusout',()=>setTimeout(renderJAlert,0));
 function appendRows(from){ const tb=$('#jt-body'); let h=''; for(let i=from;i<draft.length;i++) h+=rowHTML(draft[i],i); tb.insertAdjacentHTML('beforeend',h); }
 jt.addEventListener('keydown',e=>{
   const inp=e.target; if(!inp.dataset.c) return;
@@ -3659,7 +3903,7 @@ function goDay(d){ if(!d) return; if(dirty) saveLocalDraft(); curPage=null; curD
 $('#day-input').addEventListener('change',e=>goDay(e.target.value));
 $('#day-prev').onclick=()=>goDay(shiftDay(curDay,-1));
 $('#day-next').onclick=()=>goDay(shiftDay(curDay,1));
-function openToday(){ showView('journal'); goDay(todayISO()); setTimeout(()=>focusCell(days.get(curDay)?.lines.length||0,0),50); }
+function openToday(){ showView('journal'); goDay(todayISO()); setTimeout(()=>jIsList()?openLine(-1):focusCell(days.get(curDay)?.lines.length||0,0),50); }
 $('#btn-today').onclick=openToday;
 $('#day-search').addEventListener('input',()=>renderDayList());
 $('#daylist').addEventListener('click',e=>{ const b=e.target.closest('[data-day]'); if(b) goDay(b.dataset.day); });
@@ -4415,9 +4659,8 @@ function syncSkin(){ const s=document.documentElement.dataset.skin||'light'; doc
 document.querySelectorAll('[data-skin-set]').forEach(b=>b.onclick=()=>{ document.documentElement.dataset.skin=b.dataset.skinSet; try{localStorage.setItem('bh.skin',b.dataset.skinSet);}catch(__e){ errLog("silent",__e); } syncSkin(); renderHome(); });
 syncSkin();
 const TITLES={stations:'حسابات المحطات',home:'لوحة التحكم',journal:'قيد اليوم',reader:'قارئ طلبات أرامكو',ledger:'كشوف الحسابات',orders:'مراقبة فواتير الشراء',aging:'أعمار ديون الموردين',tb:'ميزان المراجعة',docs:'الفواتير والسندات',dispatch:'قارئ اليومية',prods:'المنتجات والأسعار',seq:'ترقيم المستندات',balances:'الأرصدة',search:'بحث الحركات',accounts:'الموردون والحسابات',monthly:'جدول شهري',data:'النسخ والتصدير'};
-function setTop(v){ const t=$('#top-title'); if(t) t.textContent=(v==='journal'&&curPage)?'صفحة قيود':(TITLES[v]||''); $('#side').classList.remove('open'); $('#sidebk').classList.remove('show'); }
-$('#ham').onclick=()=>{ $('#side').classList.toggle('open'); $('#sidebk').classList.toggle('show'); };
-$('#sidebk').onclick=()=>{ $('#side').classList.remove('open'); $('#sidebk').classList.remove('show'); };
+function setTop(v){ const t=$('#top-title'); if(t) t.textContent=(v==='journal'&&curPage)?'صفحة قيود':(TITLES[v]||''); toggleMore(false); syncTabs(v); }
+$('#sidebk').onclick=()=>toggleMore(false);
 
 
 /* ---------- مراقبة فواتير الشراء مع الطلبات (لا تؤثر على القيود ولا القارئ) ---------- */
@@ -4596,7 +4839,7 @@ function saveGate(){
   return true; }
 const _saveOrig=$('#btn-save').onclick;
 $('#btn-save').onclick=async function(){ if(!saveGate()) return; const r=await _saveOrig.call(this); dupAck=false; return r; };
-{ const _rs=renderStatus; renderStatus=function(){ _rs(); lockUI(); flagDups(); }; }
+{ const _rs=renderStatus; renderStatus=function(){ _rs(); lockUI(); flagDups(); renderJAlert(); }; }
 $('#jt-body').addEventListener('input',e=>{ if(e.target.closest('input')){ if(dupAck===true) dupAck=false; flagDups(); } });
 /* ---- قفل في الجدول الشهري ---- */
 { const _ms=mSet; mSet=function(key,f,val){ if(isLocked(key)){ toast('اليوم '+key+' ضمن فترة مقفلة'); return; } return _ms(key,f,val); }; }
@@ -5215,7 +5458,7 @@ const curUser=()=>{ try{ const id=sessionStorage.getItem('bh.user'); return id&&
 const roleNow=()=>Object.keys(ERP.users||{}).length?(curUser()?.role||'viewer'):'owner';
 function canWrite(path,m){ const r=roleNow(); if(r==='owner') return true; if(r==='viewer') return false; const [c,id]=path.split('/'); if(c==='settings'&&id==='users') return false; if(r==='entry'){ if(c==='settings'&&['lock','erp','seq'].includes(id)&&!(id==='seq')) return false; if(c==='accounts'&&m==='delete') return false; } return true; }
 function guardDb(){ if(!db||db.__g) return; db.__g=true; const _d=db.doc.bind(db); db.doc=function(path){ const r=_d(path); for(const m of ['set','update','delete']){ const f=r[m]; if(typeof f==='function') r[m]=function(...a){ if(!canWrite(path,m)) return Promise.reject(new Error('ليست لديك صلاحية التعديل ('+ROLES[roleNow()]+')')); return f.apply(r,a); }; } return r; }; }
-function applyRole(){ const r=roleNow(); document.body.dataset.role=r; const hide=ROLE_HIDE[r]||[]; document.querySelectorAll('#nav [data-go]').forEach(b=>{ b.hidden=hide.includes(b.dataset.go)||(b.id==='nav-data'&&false); }); document.querySelectorAll('#nav .navh').forEach(h=>{ let n=h.nextElementSibling,any=false; while(n&&!n.classList.contains('navh')){ if(!n.hidden) any=true; n=n.nextElementSibling; } h.hidden=!any; });
+function applyRole(){ const r=roleNow(); document.body.dataset.role=r; const hide=ROLE_HIDE[r]||[]; document.querySelectorAll('#nav [data-go]').forEach(b=>{ b.hidden=hide.includes(b.dataset.go)||(b.id==='nav-data'&&false); }); document.querySelectorAll('#tabbar [data-go]').forEach(b=>{ b.hidden=hide.includes(b.dataset.go); }); document.querySelectorAll('#nav .navh').forEach(h=>{ let n=h.nextElementSibling,any=false; while(n&&!n.classList.contains('navh')){ if(!n.hidden) any=true; n=n.nextElementSibling; } h.hidden=!any; });
   window.__bhUser=curUser()?.name||'المالك'; const u=curUser(); let chip=$('#user-chip'); if(!chip){ chip=document.createElement('button'); chip.id='user-chip'; chip.type='button'; chip.className='btn sm'; $('header.top .conn').before(chip); chip.onclick=()=>{ if(!confirm('تسجيل الخروج؟')) return; try{ sessionStorage.removeItem('bh.user'); }catch(__e){ errLog("silent",__e); } userGate(); }; } chip.hidden=!u; if(u) chip.textContent='👤 '+u.name+' · '+ROLES[u.role]; }
 function userGate(){ const has=Object.keys(ERP.users||{}).length; let ov=$('#user-gate'); if(!has||curUser()){ if(ov) ov.remove(); applyRole(); return; } if(ov) return; ov=document.createElement('div'); ov.id='user-gate'; ov.className='emod'; ov.style.zIndex=9500;
   const act=Object.entries(ERP.users).filter(([,u])=>u.active!==false); ov.innerHTML=`<div class="ebox" style="width:min(400px,100%);margin-top:12vh"><div class="mh"><h2>تسجيل دخول المستخدم</h2></div><div class="mb"><label class="f"><span>المستخدم</span><select id="ug-u">${act.map(([id,u])=>`<option value="${id}">${esc(u.name)} — ${ROLES[u.role]}</option>`).join('')}</select></label><label class="f" style="margin-top:8px"><span>كلمة المرور</span><input type="password" id="ug-p" autocomplete="current-password"></label><div class="hint" id="ug-m" style="color:var(--bad)"></div></div><div class="mf"><button class="btn primary" id="ug-go" type="button">دخول</button></div></div>`; document.body.appendChild(ov);
