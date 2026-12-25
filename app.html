@@ -776,7 +776,9 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
 #view-ledger .llayout{grid-template-columns:310px minmax(0,1fr);gap:16px}
 #view-ledger .lt.ledger{min-width:0;table-layout:auto}
 #view-ledger .lt.ledger :is(th,td){width:auto!important;padding-inline:8px}
-#view-ledger .lt.ledger td.desc{width:40%!important}
+#view-ledger .lt.ledger th{white-space:normal}
+#view-ledger .lt.ledger td{font-size:14px}
+#view-ledger .lt.ledger td.desc{width:99%!important;min-width:110px}
 #view-ledger .acclist{border:0;border-radius:0;background:none;max-height:calc(100vh - 250px);min-height:380px;overflow-y:auto}
 #view-ledger .acclist .jgroup{padding-inline:18px;flex:none}
 #view-ledger .acclist .jline{min-height:62px}
@@ -814,6 +816,7 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
   #view-ledger .lfilters .spacer{display:none}
   #view-ledger .lfilters .btn{justify-content:center;padding:0 10px}
   #view-ledger .lfilters #lf-clear{grid-column:1/-1}
+  #stm-list .jline .t small{white-space:normal}
   #stm-list .jline .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px}
   .jline .v small{font-size:13px}
 }
