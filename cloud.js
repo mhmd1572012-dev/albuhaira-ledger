@@ -38,6 +38,22 @@
       body: body ? JSON.stringify(body) : undefined
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.msg || j.error_description || j.message || j.error || ('HTTP ' + r.status)); e.status = r.status; e.code = j.error_code || j.code; throw e; } return j; }); });
   }
+  /* رابط استعادة كلمة المرور يصل إلى البريد ويعود إلى صفحة الدخول */
+  function homeUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+  function recover(email) { return authFetch('recover?redirect_to=' + encodeURIComponent(homeUrl()), { email: String(email || '').trim() }); }
+  var AR = [
+    [/Invalid login credentials/i, 'البريد أو كلمة المرور غير صحيحة'],
+    [/Email not confirmed/i, 'لم يتم تأكيد البريد بعد — افتح رسالة التأكيد في بريدك'],
+    [/already registered/i, 'هذا البريد مسجّل مسبقاً'],
+    [/Signups not allowed/i, 'إنشاء الحسابات الجديدة مغلق — تواصل مع مدير النظام'],
+    [/Failed to fetch|Load failed|NetworkError/i, 'تعذّر الاتصال بالخادم — تحقق من الإنترنت'],
+    [/rate limit|security purposes/i, 'طلبات كثيرة. انتظر قليلاً ثم أعد المحاولة'],
+    [/different from the old/i, 'هذه هي كلمة المرور الحالية نفسها — اختر كلمة أخرى'],
+    [/Password should|weak/i, 'كلمة المرور ضعيفة — استخدم 8 أحرف على الأقل'],
+    [/link is invalid|expired/i, 'الرابط منتهي أو استُخدم من قبل — اطلب رابطاً جديداً'],
+    [/not authorized|sending .*email/i, 'تعذّر إرسال الرسالة من الخادم — راجع إعدادات البريد في Supabase']
+  ];
+  function errText(e) { var m = (e && e.message) || String(e); for (var i = 0; i < AR.length; i++) if (AR[i][0].test(m)) return AR[i][1]; return m; }
   var refreshing = null;
   function token() {
     var s = getSession();
@@ -181,7 +197,7 @@
     });
   }
 
-  window.BuhairaCloud = { cfg: CFG, getSession: getSession, setSession: setSession, authFetch: authFetch, prepare: prepare, flush: flush, signOut: signOut };
+  window.BuhairaCloud = { cfg: CFG, getSession: getSession, setSession: setSession, authFetch: authFetch, recover: recover, errText: errText, homeUrl: homeUrl, prepare: prepare, flush: flush, signOut: signOut };
 
   /* ---------- وضع البرنامج: التقاط الكتابة في مخزن المتصفح ---------- */
   if (document.documentElement.getAttribute('data-cloud') !== 'app') return;

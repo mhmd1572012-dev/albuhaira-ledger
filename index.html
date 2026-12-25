@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دفتر قيود البحيرة — تسجيل الدخول</title>
 <meta name="robots" content="noindex">
-<script src="cloud.js"></script>
+<script src="cloud.js?v=2"></script>
 <style>
 :root{--g:#0f5c4a;--g2:#13785f;--bg:#f3f6f5;--line:#d9e3df;--txt:#1d2b27;--mut:#62736d;--red:#b42318}
 *{box-sizing:border-box}
@@ -65,6 +65,7 @@ button:disabled{opacity:.6;cursor:wait}
   <form id="v-newpass" hidden>
     <h2>تعيين كلمة مرور جديدة</h2>
     <label>كلمة المرور الجديدة<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>تأكيد كلمة المرور<input id="n-pass2" type="password" autocomplete="new-password" minlength="8" required></label>
     <button>حفظ والدخول</button>
   </form>
 
@@ -78,10 +79,9 @@ var views=['v-busy','v-login','v-signup','v-forgot','v-newpass'];
 function show(v,keepMsg){views.forEach(function(x){$(x).hidden=x!==v}); if(!keepMsg) msg('');}
 function msg(t,ok){var m=$('msg');m.textContent=t||'';m.className='msg '+(ok?'ok':'err');}
 function busy(t){$('busy-t').textContent=t;show('v-busy',true);}
-var AR={'Invalid login credentials':'البريد أو كلمة المرور غير صحيحة','Email not confirmed':'لم يتم تأكيد البريد بعد — افتح رسالة التأكيد في بريدك','User already registered':'هذا البريد مسجّل مسبقاً','Signups not allowed for this instance':'إنشاء الحسابات الجديدة مغلق — تواصل مع مدير النظام','Failed to fetch':'تعذّر الاتصال بالخادم — تحقق من الإنترنت'};
-function err(e){var m=(e&&e.message)||String(e);for(var k in AR) if(m.indexOf(k)>=0) return AR[k]; if(/rate limit/i.test(m)) return 'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة'; if(/Password should/i.test(m)) return 'كلمة المرور ضعيفة — استخدم 8 أحرف على الأقل'; return m;}
-document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){show(a.dataset.go)}});
-var here=location.origin+location.pathname.replace(/[^/]*$/,'');
+var err=C.errText;
+document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(){if(a.dataset.go==='v-forgot'&&$('l-email').value) $('f-email').value=$('l-email').value;show(a.dataset.go)}});
+var here=C.homeUrl();
 
 function enter(){
   busy('جارٍ تنزيل بياناتك من السحابة…');
@@ -105,17 +105,18 @@ $('v-signup').onsubmit=function(e){e.preventDefault();if($('s-pass').value!==$('
    .then(function(j){ if(j.access_token){C.setSession(j);return enter();} show('v-login',true); $('l-email').value=$('s-email').value; msg('تم إنشاء الحساب. افتح رسالة التأكيد التي أُرسلت إلى بريدك ثم سجّل الدخول.',true); })
    .catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
 
-$('v-forgot').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;
-  fetch(C.cfg.url+'/auth/v1/recover?redirect_to='+encodeURIComponent(here),{method:'POST',headers:{apikey:C.cfg.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('f-email').value.trim()})})
-   .then(function(r){if(!r.ok) return r.json().then(function(j){throw new Error(j.msg||j.message||('HTTP '+r.status))});msg('إن كان البريد مسجّلاً فستصلك رسالة فيها رابط لتعيين كلمة مرور جديدة.',true);})
+$('v-forgot').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;msg('');
+  C.recover($('f-email').value)
+   .then(function(){msg('إن كان البريد مسجّلاً فستصلك رسالة فيها رابط لتعيين كلمة مرور جديدة. تحقق أيضاً من الرسائل غير المرغوبة.',true);})
    .catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
 
-$('v-newpass').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;
-  C.authFetch('user',{password:$('n-pass').value},'PUT').then(function(){return enter();}).catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
+$('v-newpass').onsubmit=function(e){e.preventDefault();if($('n-pass').value!==$('n-pass2').value) return msg('كلمتا المرور غير متطابقتين');
+  var b=this.querySelector('button');b.disabled=true;msg('');
+  C.authFetch('user',{password:$('n-pass').value},'PUT').then(function(){try{sessionStorage.setItem(C.cfg.prefix+'cloud:recovered','1')}catch(x){} return enter();}).catch(function(e){msg(err(e))}).then(function(){b.disabled=false});};
 
 /* رجوع من رابط البريد (تأكيد الحساب أو استعادة كلمة المرور) */
 var h=new URLSearchParams(location.hash.slice(1));
-if(h.get('error_description')){ history.replaceState(null,'',location.pathname); show('v-login',true); msg(h.get('error_description').replace(/\+/g,' ')); }
+if(h.get('error_description')){ history.replaceState(null,'',location.pathname); show('v-forgot',true); msg(err(h.get('error_description').replace(/\+/g,' '))); }
 else if(h.get('access_token')){
   var type=h.get('type'); history.replaceState(null,'',location.pathname);
   busy('جارٍ التحقق…');

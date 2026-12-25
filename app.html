@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-cloud="app">
 <head>
-<script src="cloud.js"></script>
+<script src="cloud.js?v=2"></script>
 <meta name="robots" content="noindex">
 <script>
 /* ===== V17: سجل الأخطاء التقني ===== */
@@ -579,7 +579,7 @@ body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
 @media print{
   body.printing{visibility:visible!important;background:#fff!important;padding:0!important}
   body.printing .app{display:block!important;min-height:0!important}
-  body.printing .side,body.printing .sidebk,body.printing .mainc,body.printing #desk-auth,body.printing .desk-dock,body.printing .desk-modal,body.printing .toast{display:none!important}
+  body.printing .side,body.printing .sidebk,body.printing .mainc,body.printing .desk-dock,body.printing .desk-modal,body.printing .toast{display:none!important}
   body.printing .pvmodal{position:static!important;display:block!important;background:none!important}
   body.printing .pv-tools{display:none!important}
   body.printing .pv-scroll{padding:0!important;overflow:visible!important;background:none!important}
@@ -691,7 +691,7 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 @media (min-width:901px) and (max-width:1180px){#tabbar button{padding:0 13px}#tabbar svg{display:none}header.top .top-title,.top .conn:has(.dot.ok){display:none}}
 @media (max-width:900px){
   main.wrap{padding-bottom:130px}
-  :root[data-skin] .top{background:var(--bg);backdrop-filter:none;border-bottom-color:transparent;flex-wrap:nowrap}
+  :root[data-skin] header.top{background:var(--bg);backdrop-filter:none;border-bottom-color:transparent;flex-wrap:nowrap}
   .v-journal .top-title{visibility:hidden}
   .top .conn:has(.dot.ok){display:none}
   body>#vPill{display:none!important}
@@ -725,6 +725,99 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){#side{transition:none}}
 @media print{#tabbar{display:none!important}}
+/* ===== الرئيسية والأرصدة والكشوف بالشكل نفسه ===== */
+#view-home,#view-balances,#view-ledger{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
+:is(#view-balances,#view-ledger) .view-head .badge{display:none}
+:is(#view-balances,#view-ledger) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
+:is(#view-home,#view-balances,#view-ledger) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
+:is(#view-home,#view-balances,#view-ledger) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
+:is(#view-home,#view-balances,#view-ledger) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
+:is(#view-home,#view-balances,#view-ledger) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
+:is(#view-home,#view-balances,#view-ledger) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
+:is(#view-home,#view-balances,#view-ledger) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
+.jgroup{background:var(--surface);border-radius:28px;padding:4px 18px}
+.jgroup .ja{flex:none;margin:0}
+.jgroup>.jline:last-child,.jgroup>.bcard:last-child .jline{border-bottom:0}
+button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-radius:14px}
+.jline.st{cursor:default}
+.jline .v small{font-size:14px;font-weight:500;color:var(--j-mut)}
+.jline .v small.k-dr{color:var(--j-dr)}
+.jline.on{background:var(--j-on);border-radius:18px;margin-inline:-10px;padding-inline:10px;width:calc(100% + 20px);border-bottom-color:transparent}
+.jline.on .t small,.jline.on .v small{color:inherit}
+.gh,#view-home .sect,#view-balances .sec-head h3,#view-home .sec-head h3{font-family:inherit;font-size:16px!important;font-weight:600;color:var(--j-mut);margin:18px 18px 8px!important}
+.gh small{font-weight:500}
+.hcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 18px;align-items:start}
+#dash .grid{margin-top:18px}
+#dash .card{padding:20px 22px}
+#dash .card h2{font-family:inherit;font-size:16px;font-weight:600;color:var(--j-mut)}
+.hmore{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;flex-basis:100%}
+.hmore .fchip{font-weight:500}
+#view-home .sec-head{margin:0}#view-home .sec-head h3{margin-bottom:8px!important}#view-home .sec-head .btn{min-height:44px;margin-top:8px}
+#view-home .tiles{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#view-home .tile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;min-height:70px;padding:10px 16px;border:0;border-radius:24px;box-shadow:none;background:var(--surface);text-align:start;justify-content:stretch}
+#view-home .tile::after{display:none}
+#view-home .tile:hover{transform:none;background:var(--j-soft)}
+#view-home .tile .ic{grid-row:1/3;width:28px;height:28px;background:none;box-shadow:none;color:var(--j-ink)}
+#view-home .tile .ic svg.i{width:23px;height:23px}
+#view-home .tile b{font-family:inherit;font-size:16px;font-weight:600;align-self:end}
+#view-home .tile small{font-size:14px;color:var(--j-mut);align-self:start}
+#mini-bal{margin-bottom:8px}
+@media (min-width:901px){#mini-bal{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}}
+.brow{display:flex;align-items:center;gap:8px}
+#view-balances .bcard{display:block;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none}
+#view-balances .brow .jline{flex:1;min-width:0}
+#view-balances .bopt{width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--j-mut)}
+#view-balances .bopt:hover{background:var(--j-soft)}
+#view-balances .bmenu{border:0;border-radius:20px;background:var(--j-soft);padding:14px 16px;margin:8px 0}
+#view-balances #home-search{flex:1;min-width:180px}
+#view-balances .tw{overflow-x:auto}
+#view-balances .rev{min-width:0}
+#view-balances .rt th{background:none}
+#view-ledger .llayout{grid-template-columns:310px minmax(0,1fr);gap:16px}
+#view-ledger .lt.ledger{min-width:0;table-layout:auto}
+#view-ledger .lt.ledger :is(th,td){width:auto!important;padding-inline:8px}
+#view-ledger .lt.ledger td.desc{width:40%!important}
+#view-ledger .acclist{border:0;border-radius:0;background:none;max-height:calc(100vh - 250px);min-height:380px;overflow-y:auto}
+#view-ledger .acclist .jgroup{padding-inline:18px;flex:none}
+#view-ledger .acclist .jline{min-height:62px}
+#view-ledger .acclist .jline .t b{font-size:16px}
+#view-ledger .search{min-width:0}
+.stm-back{display:none!important}
+#view-ledger .lhead2{justify-content:space-between;text-align:start}
+.lhead2 h2{margin:0;font-size:22px;font-weight:700;line-height:1.35}
+.lhead2 small,.ltot{font-size:14px;font-weight:500;color:var(--j-mut)}
+.lbal b{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}.lbal b span{font-size:15px}
+.ltot{display:flex;flex-wrap:wrap;gap:4px 24px;flex-basis:100%;border-top:1px solid var(--j-line);padding-top:12px}.ltot b{color:var(--j-ink);font-size:16px;font-variant-numeric:tabular-nums}
+#view-ledger .lt th,#view-ledger .lt tfoot td{background:var(--surface)}
+#view-ledger .lt td{font-family:var(--f-body)}
+@media (max-width:900px){
+  #view-home .g3{grid-template-columns:minmax(0,1fr)}#view-home .span2{grid-column:auto}
+  #view-home .dhead,:is(#view-balances,#view-ledger) .view-head{padding-inline-start:6px}
+  #view-balances .view-head p{display:none}
+  body:is(.v-home,.v-balances,.v-ledger) .top-title{visibility:hidden}
+  #view-home .tiles{display:block;background:var(--surface);border-radius:28px;padding:4px 18px}
+  #view-home .tile{width:100%;padding:10px 0;border-radius:0;border-bottom:1px solid var(--j-line);background:none}
+  #view-home .tile:last-child{border-bottom:0}
+  #view-home .jcard{margin-inline:22px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.chips .fchip{flex:none}
+  #view-balances .sec-head #home-search{flex:1 1 100%}
+  #view-balances .sec-head .sorter{flex:1;min-width:0}
+  #view-ledger .llayout{display:block}
+  #view-ledger .acclist{max-height:none;min-height:0;overflow:visible}
+  #view-ledger:not(.stm-open) #ledger-main,#view-ledger.stm-open :is(aside,.view-head){display:none}
+  #view-ledger.stm-open .stm-back{display:inline-flex!important;margin-bottom:12px;border-color:transparent;background:none;padding:0 6px}
+  #view-ledger .lhead2{margin-inline:0;align-items:stretch;padding:20px 22px;gap:12px}
+  #view-ledger .lfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #view-ledger .lfilters label{flex-direction:column;align-items:stretch;gap:2px;min-width:0;padding-inline-start:0}
+  #view-ledger .lfilters :is(input,select){width:100%;min-width:0}
+  #view-ledger .lfilters input[type=search]{align-self:end}
+  #view-ledger .lfilters .spacer{display:none}
+  #view-ledger .lfilters .btn{justify-content:center;padding:0 10px}
+  #view-ledger .lfilters #lf-clear{grid-column:1/-1}
+  #stm-list .jline .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px}
+  .jline .v small{font-size:13px}
+}
+
 </style>
 
 </head>
@@ -751,7 +844,7 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
   </button>
   <nav class="nav" id="nav" aria-label="الشاشات">
     <div class="navh">الرئيسية</div>
-    <button data-go="home"><svg class="i"><use href="#i-home"/></svg>لوحة التحكم</button>
+    <button data-go="home"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
     <button data-go="journal"><svg class="i"><use href="#i-journal"/></svg>قيد اليوم</button>
     <button data-go="reader"><svg class="i"><use href="#i-reader"/></svg>قارئ الطلبات</button>
     <button data-go="dispatch"><svg class="i"><use href="#i-reader"/></svg>قارئ اليومية</button>
@@ -786,7 +879,7 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 <button type="button" id="stBack" data-go="home" aria-label="العودة إلى النظام المحاسبي" title="العودة إلى النظام المحاسبي"><span>↩ العودة إلى النظام المحاسبي</span></button>
 <div class="mainc">
 <header class="top">
-  <b class="top-title" id="top-title">لوحة التحكم</b>
+  <b class="top-title" id="top-title">الرئيسية</b>
   <nav id="tabbar" aria-label="التنقل الرئيسي">
     <button type="button" data-go="home" data-tab="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>الرئيسية</button>
     <button type="button" data-go="journal" data-tab="journal"><svg class="i" aria-hidden="true"><use href="#i-journal"/></svg>القيود</button>
@@ -808,10 +901,13 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
   </section>
 
   <section id="view-home">
-    <div class="dhead"><div><h1 id="hero-title">لوحة التحكم</h1><p class="sub" id="hero-date"></p></div><button class="btn primary" data-go="journal-today"><svg class="i"><use href="#i-plus"/></svg>قيد جديد لليوم</button></div>
+    <div class="dhead"><div><h1 id="hero-title">الرئيسية</h1><p class="sub" id="hero-date"></p></div><button class="btn primary" data-go="journal-today"><svg class="i"><use href="#i-plus"/></svg>قيد جديد لليوم</button></div>
     <div id="dash"></div>
 
-    <h3 class="sect" style="margin:26px 0 12px">اختصارات</h3>
+    <div class="sec-head"><h3>الأرصدة النشطة</h3><span class="spacer"></span><button class="btn sm" data-go="balances">عرض الكل</button></div>
+    <div class="jgroup" id="mini-bal"></div>
+
+    <h3 class="sect">اختصارات</h3>
     <div class="tiles" id="tiles"></div>
     <form class="newpage" id="newpage" hidden>
       <input id="np-name" placeholder="اسم الصفحة، مثال: قيود الصيانة" aria-label="اسم الصفحة" required>
@@ -820,8 +916,6 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
       <button class="btn ghost" type="button" id="np-cancel">إلغاء</button>
     </form>
 
-    <div class="sec-head"><h3>الأرصدة (النشطة)</h3><span class="spacer"></span><button class="btn sm" data-go="balances">عرض كل الأرصدة ←</button></div>
-    <div class="mini-grid" id="mini-bal"></div>
   </section>
 
   <!-- JOURNAL -->
@@ -967,16 +1061,15 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
   <section id="view-balances" hidden>
     <div class="view-head">
       <h2><span class="badge" style="background:var(--brand)"><svg class="i"><use href="#i-accounts"/></svg></span>الأرصدة</h2>
-      <p>كل الحسابات برصيدها، وتحتها الإيرادات اليومية لكل شهر. من زر ⋯ في أي كشف: «نشط» يُظهره في لوحة التحكم، وغير النشط يختفي منها.</p>
+      <p>كل الحسابات برصيدها، وتحتها الإيرادات اليومية لكل شهر. من زر ⋯ في أي كشف: «نشط» يُظهره في الرئيسية، وغير النشط يختفي منها.</p>
     </div>
     <div class="sec-head">
-      <select class="sorter" id="bal-st" aria-label="الحالة"><option value="act">النشطة</option><option value="inact">غير النشطة</option><option value="all">الكل</option></select>
-      <span class="spacer"></span>
       <input type="search" id="home-search" placeholder="بحث عن حساب" aria-label="بحث عن حساب">
+      <select class="sorter" id="bal-st" aria-label="الحالة"><option value="act">النشطة</option><option value="inact">غير النشطة</option><option value="all">الكل</option></select>
       <select class="sorter" id="home-sort" aria-label="ترتيب"><option value="bal">الأكبر رصيداً</option><option value="name">بالاسم</option><option value="recent">آخر حركة</option></select>
     </div>
     <div class="chips" id="home-chips"></div>
-    <div class="bal-grid" id="bal-grid"></div>
+    <div class="hcols" id="bal-grid"></div>
     <div class="sec-head" id="mon-head" style="margin-top:26px"><h3>الإيرادات اليومية لكل شهر</h3></div>
     <div id="mon-rev"></div>
   </section>
@@ -3677,7 +3770,7 @@ function goEntry(day, idx){
   else { showView('journal'); if(curPage||day!==curDay){ if(curPage){ curPage=null; curDay=day; loadDraft(); } else goDay(day); } }
   requestAnimationFrame(()=>{ const tr=jIsList()?$('#jlist').querySelector(`[data-line="${idx}"]`):$('#jt-body').querySelector(`tr[data-i="${idx}"]`); if(!tr) return; tr.classList.add('hl'); tr.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>tr.classList.remove('hl'),2600); });
 }
-function openLedger(id){ ledgerAcc=id; lf={from:'',to:'',q:'',side:''}; showView('ledger'); }
+function openLedger(id){ ledgerAcc=id; stmOpen=true; stmMax=200; lf={from:'',to:'',q:'',side:''}; showView('ledger'); }
 function sortedDays(){ return [...days.keys()].sort(); }
 
 /* ---------- journal ---------- */
@@ -3804,7 +3897,7 @@ function placeChrome(){ const m=jMobile.matches, top=$('header.top'), side=$('#s
   else { $('#top-title').after(bar); top.append(seg); if(dock) document.body.append(dock); }
   if(pill) top.append(pill); const vp=$('#vPill'); if(vp) (m?side:document.body).append(vp); }
 function toggleMore(on){ if(on) placeChrome(); $('#side').classList.toggle('open',on); $('#sidebk').classList.toggle('show',on); $('#tab-more').setAttribute('aria-expanded',on); }
-function syncTabs(v){ document.body.classList.toggle('v-journal',v==='journal'); const t={home:'home',journal:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
+function syncTabs(v){ for(const x of ['home','journal','balances','ledger']) document.body.classList.toggle('v-'+x,v===x); const t={home:'home',journal:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
   document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{ if(b.dataset.tab===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
 $('#tab-more').onclick=()=>toggleMore(!$('#side').classList.contains('open'));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#side').classList.contains('open')){ toggleMore(false); $('#tab-more').focus(); } });
@@ -3982,12 +4075,21 @@ function renderLedgerSide(){
   const el=$('#acclist');
   if(!accounts.size){ el.innerHTML='<div class="empty" style="padding:20px">لا حسابات بعد</div>'; return; }
   if(!list.length){ el.innerHTML='<div class="empty" style="padding:20px">لا حسابات تطابق البحث</div>'; return; }
-  el.innerHTML=groups.map(([t,l])=>`<div class="grp">${t} · ${l.length}</div>`+sortAccs(l,bal).map(([id,a])=>{ const b=bal.get(id)?.bal||0;
-    return `<button class="accrow ${id===ledgerAcc?'on':''}" data-acc="${id}"><span class="an"><i style="--c:${accColor(id)}"></i>${esc(a.name)}</span><span class="ab num ${cls(b)}">${fmt(Math.abs(b))}</span></button>`; }).join('')).join('');
+  el.innerHTML=groups.map(([t,l])=>`<h3 class="gh">${t} <small>${l.length}</small></h3><div class="jgroup">`+sortAccs(l,bal).map(([id,a])=>{
+    return `<button type="button" class="jline ${id===ledgerAcc?'on':''}" data-acc="${id}">${balInner({...a,type:''},bal.get(id)||{bal:0})}</button>`; }).join('')+'</div>').join('');
 }
 $('#acc-search').addEventListener('input',renderLedgerSide);
 $('#acc-sort').addEventListener('change',e=>{accSort=e.target.value; renderLedgerSide();});
-$('#acclist').addEventListener('click',e=>{ const b=e.target.closest('[data-acc]'); if(!b) return; ledgerAcc=b.dataset.acc; lf={from:'',to:'',q:'',side:''}; renderLedgerSide(); renderLedger(); if(innerWidth<860) $('#ledger-main').scrollIntoView({behavior:'smooth',block:'start'}); });
+$('#acclist').addEventListener('click',e=>{ const b=e.target.closest('[data-acc]'); if(!b) return; ledgerAcc=b.dataset.acc; lf={from:'',to:'',q:'',side:''}; stmOpen=true; stmMax=200; renderLedgerSide(); renderLedger(); if(jMobile.matches) scrollTo({top:0}); });
+/* على الجوال: القائمة أولاً ثم الكشف في شاشة مستقلة مع زر رجوع */
+let stmOpen=false, stmMax=200;
+jMobile.addEventListener('change',()=>{ renderHome(); renderLedger(); });
+function stmList(rows,open,di){
+  const all=[...rows].reverse(), shown=all.slice(0,stmMax);
+  return `<div class="jlist-h"><b>الحركات</b><span>${linesN(rows.length)} · الأحدث أولاً</span></div><div class="jgroup" id="stm-list">${shown.map(r=>{ const k=+r.debit?'dr':'cr', inv=(OM.m[ordKey(r.ref)]||{}).inv||'';
+    return `<button type="button" class="jline" data-day="${esc(r.day)}" data-idx="${r.idx}"><span class="ja k-${k}">${jArrow(k)}</span><span class="t"><b>${esc(r.desc||r.ref||'بدون بيان')}</b><small>${r.date} · قيد <bdi dir="ltr">${entryNo(r.day,r.idx,di)}</bdi></small>${r.ref||inv?`<small>${[r.ref&&'أرامكو '+esc(r.ref),inv&&'فاتورة '+esc(inv)].filter(Boolean).join(' · ')}</small>`:''}</span><span class="v"><bdi dir="ltr">${fmt(+r.debit||+r.credit||0)}</bdi><small>الرصيد <bdi dir="ltr">${fmt(Math.abs(r.run))}</bdi> ${sideLabel(r.run)}</small></span></button>`; }).join('')||'<p class="jempty">لا حركات تطابق الفلاتر</p>'}
+    ${all.length>shown.length?`<button type="button" class="jline" id="stm-more"><span class="t"><b>عرض حركات أقدم</b><small>المعروض ${shown.length} من ${all.length}</small></span></button>`:lf.from?`<div class="jline st"><span class="t"><b>رصيد ما قبل الفترة</b><small>${lf.from}</small></span><span class="v"><bdi dir="ltr">${fmt(Math.abs(open))}</bdi><small>${sideLabel(open)}</small></span></div>`:''}</div>`;
+}
 
 function ledgerRows(){
   const L=allLines().filter(l=>l.acc===ledgerAcc);
@@ -4006,15 +4108,16 @@ function ledgerRows(){
   return {rows:out, open, total:L.reduce((s,l)=>s+(+l.debit||0)-(+l.credit||0),0)};
 }
 function renderLedger(){
-  const main=$('#ledger-main');
+  const main=$('#ledger-main'); $('#view-ledger').classList.toggle('stm-open',stmOpen&&accounts.has(ledgerAcc));
   if(!ledgerAcc||!accounts.has(ledgerAcc)){ main.innerHTML='<div class="empty"><b>اختر حساباً</b>يظهر كشف الحساب هنا بكل حركاته ورصيده الجاري.</div>'; return; }
   const a=accounts.get(ledgerAcc); const {rows,open,total}=ledgerRows(); const di=dayIndex();
   let dr=0,cr=0; rows.forEach(r=>{dr+=+r.debit||0;cr+=+r.credit||0;});
   const end = rows.length? rows[rows.length-1].run : open;
   main.innerHTML=`
-   <div class="lhead" style="--c:${accColor(ledgerAcc)}">
-     <div><h2><span class="av" style="--c:${accColor(ledgerAcc)}">${esc((a.name.replace(/^شركة\s+/,'')||'?').charAt(0))}</span>${esc(a.name)}</h2><div class="type">${esc(a.type)}${a.phone?' · <span class="num">'+esc(a.phone)+'</span>':''} · ${rows.length} حركة معروضة</div></div>
-     <div class="balbox"><div class="lbl">الرصيد الحالي</div><div><span class="big ${cls(total)}">${fmt(Math.abs(total))}</span><span class="side-lbl ${cls(total)}">${sideLabel(total)}</span></div></div>
+   <button type="button" class="btn stm-back" id="stm-back">→ كل الحسابات</button>
+   <div class="jcard lhead2"><div><h2>${esc(a.name)}</h2><small>${esc(a.type||'')}${a.phone?' · <bdi dir="ltr">'+esc(a.phone)+'</bdi>':''} · ${linesN(rows.length)} معروضة</small></div>
+     <div class="lbal"><small>الرصيد الحالي</small><b><bdi dir="ltr">${fmt(Math.abs(total))}</bdi> <span class="k-${balKind(total)||'cr'}">${sideLabel(total)}</span></b></div>
+     <div class="ltot"><span>مدين <b><bdi dir="ltr">${fmt(dr)}</bdi></b></span><span>دائن <b><bdi dir="ltr">${fmt(cr)}</bdi></b></span></div>
    </div>
    <div class="lfilters">
      <label>من <input type="date" id="lf-from" value="${lf.from}"></label>
@@ -4027,7 +4130,7 @@ function renderLedger(){
      <button class="btn primary" id="btn-printledger">طباعة / PDF</button>
      ${downloads?'<button class="btn" id="btn-dlledger">تنزيل CSV</button>':''}
    </div>
-   <div class="gridwrap"><table class="lt ledger">
+   ${jMobile.matches?stmList(rows,open,di):`<div class="gridwrap"><table class="lt ledger">
      <thead><tr><th class="sn">م</th><th style="width:80px">القيد</th><th style="width:110px">التاريخ</th><th style="width:125px">مرجع أرامكو</th><th style="width:130px">فاتورة المشتريات</th><th>البيان</th><th class="n" style="width:125px">مدين</th><th class="n" style="width:125px">دائن</th><th class="n" style="width:140px">الرصيد</th></tr></thead>
      <tbody>
       ${lf.from?`<tr class="open"><td></td><td></td><td class="d">${lf.from}</td><td></td><td></td><td>رصيد ما قبل الفترة</td><td></td><td></td><td class="r num ${cls(open)}">${fmt(open)}</td></tr>`:''}
@@ -4035,7 +4138,9 @@ function renderLedger(){
         :'<tr><td colspan="9"><div class="empty" style="padding:24px">لا حركات تطابق الفلاتر</div></td></tr>'}
      </tbody>
      <tfoot><tr><td colspan="6">الإجمالي · ${rows.length} حركة · الرصيد ${sideLabel(end)}</td><td class="r pos">${fmt(dr)}</td><td class="r neg">${fmt(cr)}</td><td class="r ${cls(end)}">${fmt(end)}</td></tr></tfoot>
-   </table></div>`;
+   </table></div>`}`;
+  $('#stm-back').onclick=()=>{ stmOpen=false; renderLedger(); scrollTo({top:0}); const on=$('#acclist .on'); if(on) on.scrollIntoView({block:'center'}); };
+  const sm=$('#stm-more'); if(sm) sm.onclick=()=>{ stmMax+=300; renderLedger(); };
   $('#lf-from').onchange=e=>{lf.from=e.target.value;renderLedger();};
   $('#lf-to').onchange=e=>{lf.to=e.target.value;renderLedger();};
   $('#lf-side').onchange=e=>{lf.side=e.target.value;renderLedger();};
@@ -4044,7 +4149,7 @@ function renderLedger(){
   $('#btn-printledger').onclick=()=>openPreview('ledger');
   $('#btn-copyledger').onclick=()=>copyText(ledgerTSV('\t'),'نُسخ الكشف، الصقه في Excel');
   if(downloads) $('#btn-dlledger').onclick=async()=>{ try{ await downloads.save({filename:`كشف ${a.name}.csv`, data:'﻿'+ledgerTSV(',',true)}); }catch(err){ if(err?.code!=='declined') toast('تعذّر التنزيل'); } };
-  main.querySelector('tbody').onclick=e=>{ const tr=e.target.closest('[data-day]'); if(!tr) return; goEntry(tr.dataset.day, +tr.dataset.idx); };
+  main.querySelector('tbody,#stm-list').onclick=e=>{ const tr=e.target.closest('[data-day]'); if(!tr) return; goEntry(tr.dataset.day, +tr.dataset.idx); };
 }
 function ledgerTSV(sep,quote){
   const {rows,open}=ledgerRows(); const q=v=>{ v=String(v??''); return quote&&/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
@@ -4491,18 +4596,22 @@ $('#m-copy').onclick=()=>{ const p=pages.get(curMonthly); const out=[['التا�
 
 /* ---------- dashboard (ERP style) ---------- */
 const sk=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':String(Math.round(v));
-function dkCard(t,v,sub,c,ic){ return `<div class="card dk ${c||''}"><span class="ico">${ic}</span><small>${t}</small><b>${v}</b><i>${sub||''}</i></div>`; }
+function dkCard(t,v,sub,k){ return `<div class="jline st">${k?`<span class="ja k-${k}">${jArrow(k)}</span>`:''}<span class="t"><b>${t}</b><small>${sub||''}</small></span><span class="v"><bdi dir="ltr">${v}</bdi></span></div>`; }
+/* سطر حساب موحّد: السهم للجهة، والاسم، والرصيد */
+const balKind=b=>b>0.005?'dr':b<-0.005?'cr':'';
+function balInner(a,e){ const k=balKind(e.bal); return `<span class="ja k-${k||'cr'}">${k?jArrow(k):''}</span><span class="t"><b>${esc(a.name)}</b><small>${[a.type,linesN(e.n||0),e.last?'آخرها '+e.last:''].filter(Boolean).map(esc).join(' · ')}</small></span><span class="v"><bdi dir="ltr">${fmt(Math.abs(e.bal))}</bdi><small class="k-${k||'cr'}">${sideLabel(e.bal)}</small></span>`; }
+const linesN=n=>n===0?'بدون حركات':n===1?'حركة واحدة':n===2?'حركتان':n%100>=3&&n%100<=10?n+' حركات':n+' حركة';
 function gaugeSvg(pct){ const N=26,cx=100,cy=100,r1=62,r2=88; let g='';
   for(let i=0;i<N;i++){ const a=(-225+270*i/(N-1))*Math.PI/180, on=(i+.5)/N*100<=pct; const ri=r1+(r2-r1)*(0.45+0.55*i/(N-1));
     g+=`<line x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+ri*Math.cos(a)).toFixed(1)}" y2="${(cy+ri*Math.sin(a)).toFixed(1)}" stroke-width="${(3+5*i/(N-1)).toFixed(1)}" stroke-linecap="round" style="stroke:${on?'var(--brand)':'var(--line)'}"/>`; }
   return `<svg viewBox="0 0 200 175" width="220" role="img" aria-label="${pct}%" style="direction:ltr"><g>${g}</g><text x="100" y="108" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--ink)">${pct}%</text></svg>`; }
 function dashChart(labels,a,b){
-  const W=640,H=260,Lm=44,B=28,Tp=16; const top=Math.max(1,...a,...b)*1.1; const gw=(W-Lm-8)/labels.length, bw=Math.min(46,gw*.5);
+  const W=jMobile.matches?350:640,H=260,Lm=44,B=28,Tp=16; const top=Math.max(1,...a,...b)*1.1; const gw=(W-Lm-8)/labels.length, bw=Math.min(46,gw*.5);
   const yy=v=>H-B-(H-B-Tp)*v/top;
   let g='<defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent2)"/><stop offset="1" style="stop-color:var(--brand)"/></linearGradient></defs>';
-  for(let i=0;i<=4;i++){ const v=top*i/4,y=yy(v); g+=`<line x1="${Lm}" x2="${W-8}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-width="1"/><text x="${Lm-6}" y="${y+4}" text-anchor="end" font-size="10.5" style="fill:var(--muted)">${sk(v)}</text>`; }
+  for(let i=0;i<=4;i++){ const v=top*i/4,y=yy(v); g+=`<line x1="${Lm}" x2="${W-8}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-width="1"/><text x="${Lm-6}" y="${y+4}" text-anchor="end" font-size="12" style="fill:var(--muted)">${sk(v)}</text>`; }
   labels.forEach((lb,i)=>{ const cx=Lm+gw*i+gw/2, h=(H-B-Tp)*a[i]/top;
-    g+=`<rect x="${cx-bw/2}" y="${H-B-h}" width="${bw}" height="${Math.max(h,0)}" rx="5" fill="url(#og)"><title>${esc(lb+' - فواتير الشراء: '+fmt(a[i]))}</title></rect><text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${esc(lb)}</text>`; });
+    g+=`<rect x="${cx-bw/2}" y="${H-B-h}" width="${bw}" height="${Math.max(h,0)}" rx="5" fill="url(#og)"><title>${esc(lb+' - فواتير الشراء: '+fmt(a[i]))}</title></rect><text x="${cx}" y="${H-8}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${esc(lb)}</text>`; });
   const pts=b.map((v,i)=>[Lm+gw*i+gw/2,yy(v)]);
   g+=`<polyline fill="none" stroke-width="2.4" stroke-linejoin="round" style="stroke:var(--teal)" points="${pts.map(q=>q.join(',')).join(' ')}"/>`;
   pts.forEach((q,i)=>{ g+=`<circle cx="${q[0]}" cy="${q[1]}" r="3.6" style="fill:var(--teal);stroke:var(--surface)" stroke-width="1.5"><title>${esc(labels[i]+' - السداد والتسويات: '+fmt(b[i]))}</title></circle>`; });
@@ -4522,29 +4631,29 @@ function renderDash(bal,owe,due,net,td,tl){
   const refc=new Map(); L.forEach(l=>{ if(l.ref&&+l.credit>0) refc.set(dupKey(l),(refc.get(dupKey(l))||0)+1); }); const dups=[...refc.values()].filter(n=>n>1).length;
   const overpaid=[...accounts.entries()].filter(([id,a])=>a.type==='مورد'&&(bal.get(id)?.bal||0)>0.005).length;
   const bk=window.__ledger?.meta?.().backupAt; const bage=bk?Math.floor((Date.now()-bk)/864e5):null;
-  const alerts=[];
-  if(dirty) alerts.push('<span class="pill warn">قيد غير مرحّل في المسودة</span>');
-  { const wo=orderList().filter(o=>!o.inv&&!o.void&&o.posted).length; if(wo) alerts.push(`<button class="pill warn" data-go="orders">${wo} طلب بدون فاتورة شراء</button>`); }
-  if(dups) alerts.push(`<button class="pill warn" data-sdup="1">${dups} فاتورة بمرجع مكرر</button>`);
-  if(overpaid) alerts.push(`<span class="pill warn">${overpaid} مورد برصيد مدين (مدفوع زيادة)</span>`);
-  if(bage===null||bage>=7) alerts.push(`<button class="pill ${bage===null?'bad':'warn'}" data-go="data">${bage===null?'لم تُحفظ نسخة احتياطية':'آخر نسخة احتياطية منذ '+bage+' يوم'}</button>`);
-  const top=[...accounts.entries()].filter(([,a])=>a.active!==false).map(([id,a])=>({id,a,b:bal.get(id)?.bal||0})).filter(x=>Math.abs(x.b)>0.005).sort((x,y)=>Math.abs(y.b)-Math.abs(x.b)).slice(0,6); const mx=Math.max(1,...top.map(x=>Math.abs(x.b)));
+  /* التنبيهات: الأهم في البطاقة بزر واحد، والباقي أزرار صغيرة تحته */
+  const alerts=[]; const AL=(t,b,attr)=>alerts.push({t,b,attr});
+  if(dirty) AL('قيد غير مرحّل في المسودة','إكمال القيد','data-go="journal"');
+  { const wo=orderList().filter(o=>!o.inv&&!o.void&&o.posted).length; if(wo) AL(`${wo} طلب بدون فاتورة شراء`,'عرض الطلبات','data-go="orders"'); }
+  if(dups) AL(`${dups} فاتورة بمرجع مكرر`,'مراجعة المكرر','data-sdup="1"');
+  if(overpaid) AL(`${overpaid} مورد برصيد مدين (مدفوع زيادة)`,'عرض الأرصدة','data-go="balances"');
+  if(bage===null||bage>=7) AL(bage===null?'لم تُحفظ نسخة احتياطية':'آخر نسخة احتياطية منذ '+bage+' يوم','حفظ نسخة','data-go="data"');
   $('#dash').innerHTML=
-   '<div class="grid g4">'+
-    dkCard('مستحق للموردين (دائن)',fmt(owe),'إجمالي الأرصدة الدائنة','bad','▼')+
-    dkCard('مستحق لكم (مدين)',fmt(due),'إجمالي الأرصدة المدينة','good','▲')+
-    dkCard('الصافي',fmt(Math.abs(net)),sideLabel(net),net>0?'good':net<0?'bad':'','Σ')+
-    dkCard('حركات اليوم',String(tl),tl?'سطر في قيد اليوم':'لم يُفتح قيد اليوم','','✎')+
-    dkCard('فواتير الشراء — '+moName,fmt(pm),'دائن على الموردين','','▤')+
-    dkCard('السداد والتسويات — '+moName,fmt(qm),'مدين على الموردين','','⬢')+
-    dkCard('عدد الموردين',String(sup),'من أصل '+accounts.size+' حساب','','◉')+
-    dkCard('إجمالي الحركات',L.length.toLocaleString('en-US'),Object.keys(store0().days).length+' قيد يومية','','≡')+
-   '</div>'+
-   '<div class="grid g3" style="margin-top:14px"><div class="card span2"><h2>فواتير الشراء والسداد — آخر 6 أشهر</h2>'+dashChart(months.map(m=>MON[+m.slice(5)-1]),months.map(m=>r2n(P[m])),months.map(m=>r2n(Q[m])))+
+   (alerts.length?`<div class="jcard"><p>${alerts[0].t}</p><button type="button" class="btn primary" ${alerts[0].attr}>${alerts[0].b}</button>${alerts.length>1?`<div class="hmore">${alerts.slice(1).map(a=>`<button type="button" class="fchip" ${a.attr}>${a.t}</button>`).join('')}</div>`:''}</div>`:'')+
+   '<div class="hcols"><section><h3 class="gh">الأرصدة</h3><div class="jgroup">'+
+    dkCard('مستحق للموردين',fmt(owe),'إجمالي الأرصدة الدائنة','cr')+
+    dkCard('مستحق لكم',fmt(due),'إجمالي الأرصدة المدينة','dr')+
+    dkCard('الصافي',fmt(Math.abs(net)),sideLabel(net),balKind(net))+
+    dkCard('الموردون',String(sup),'من أصل '+accounts.size+' حساب')+
+   '</div></section><section><h3 class="gh">'+esc(moName)+'</h3><div class="jgroup">'+
+    dkCard('فواتير الشراء',fmt(pm),'دائن على الموردين','cr')+
+    dkCard('السداد والتسويات',fmt(qm),'مدين على الموردين','dr')+
+    dkCard('حركات اليوم',String(tl),tl?'سطر في قيد اليوم':'لم يُفتح قيد اليوم')+
+    dkCard('إجمالي الحركات',L.length.toLocaleString('en-US'),Object.keys(store0().days).length+' قيد يومية')+
+   '</div></section></div>'+
+   '<div class="grid g3"><div class="card span2"><h2>فواتير الشراء والسداد: آخر 6 أشهر</h2>'+dashChart(months.map(m=>MON[+m.slice(5)-1]),months.map(m=>r2n(P[m])),months.map(m=>r2n(Q[m])))+
     '<div class="legend"><span><span style="color:var(--brand)">■</span> فواتير الشراء (دائن)</span><span><span style="color:var(--teal)">●</span> السداد والتسويات (مدين)</span></div></div>'+
-   '<div class="card gauge"><h2 style="align-self:flex-start">نسبة السداد من الفواتير</h2>'+gaugeSvg(pct)+'<div class="legend" style="margin-top:-6px">'+esc(moName)+'</div><div class="gstats"><div><small>الفواتير</small><b>'+fmt(pm)+'</b></div><div><small>السداد</small><b>'+fmt(qm)+'</b></div></div></div></div>'+
-   '<div class="grid g2" style="margin-top:14px"><div class="card"><h2>التنبيهات</h2><div class="row">'+(alerts.join('')||'<span class="pill good">لا توجد تنبيهات</span>')+'</div></div>'+
-   '<div class="card"><h2>أكبر الأرصدة</h2>'+(top.map(x=>`<button class="sup" data-acc="${x.id}"><div class="rowsp"><span>${esc(x.a.name)}</span><span class="num ${cls(x.b)}">${fmt(Math.abs(x.b))} <small>${sideLabel(x.b)}</small></span></div><div class="bar ${x.b<0?'cr':''}"><i style="width:${Math.max(3,Math.abs(x.b)/mx*100).toFixed(1)}%"></i></div></button>`).join('')||'<span class="muted">لا أرصدة بعد</span>')+'</div></div>';
+   '<div class="card gauge"><h2 style="align-self:flex-start">نسبة السداد من الفواتير</h2>'+gaugeSvg(pct)+'<div class="legend">'+esc(moName)+'</div></div></div>';
 }
 const r2n=n=>Math.round((+n||0)*100)/100;
 const store0=()=>window.__ledger.store;
@@ -4658,7 +4767,7 @@ window.__doPrint=()=>{ if(!$('#view-journal').hidden) openPreview('journal'); el
 function syncSkin(){ const s=document.documentElement.dataset.skin||'light'; document.querySelectorAll('[data-skin-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skinSet===s)); }
 document.querySelectorAll('[data-skin-set]').forEach(b=>b.onclick=()=>{ document.documentElement.dataset.skin=b.dataset.skinSet; try{localStorage.setItem('bh.skin',b.dataset.skinSet);}catch(__e){ errLog("silent",__e); } syncSkin(); renderHome(); });
 syncSkin();
-const TITLES={stations:'حسابات المحطات',home:'لوحة التحكم',journal:'قيد اليوم',reader:'قارئ طلبات أرامكو',ledger:'كشوف الحسابات',orders:'مراقبة فواتير الشراء',aging:'أعمار ديون الموردين',tb:'ميزان المراجعة',docs:'الفواتير والسندات',dispatch:'قارئ اليومية',prods:'المنتجات والأسعار',seq:'ترقيم المستندات',balances:'الأرصدة',search:'بحث الحركات',accounts:'الموردون والحسابات',monthly:'جدول شهري',data:'النسخ والتصدير'};
+const TITLES={stations:'حسابات المحطات',home:'الرئيسية',journal:'قيد اليوم',reader:'قارئ طلبات أرامكو',ledger:'كشوف الحسابات',orders:'مراقبة فواتير الشراء',aging:'أعمار ديون الموردين',tb:'ميزان المراجعة',docs:'الفواتير والسندات',dispatch:'قارئ اليومية',prods:'المنتجات والأسعار',seq:'ترقيم المستندات',balances:'الأرصدة',search:'بحث الحركات',accounts:'الموردون والحسابات',monthly:'جدول شهري',data:'النسخ والتصدير'};
 function setTop(v){ const t=$('#top-title'); if(t) t.textContent=(v==='journal'&&curPage)?'صفحة قيود':(TITLES[v]||''); toggleMore(false); syncTabs(v); }
 $('#sidebk').onclick=()=>toggleMore(false);
 
@@ -4748,7 +4857,7 @@ function miniCards(bal){
   const el=$('#mini-bal'); if(!el) return;
   if(!list.length){ el.innerHTML='<div class="empty" style="grid-column:1/-1">لا حسابات نشطة. فعّل الحسابات من شاشة «الأرصدة».</div>'; return; }
   const shown=list.slice(0,12);
-  el.innerHTML=shown.map(({id,a,e})=>{ const k=cls(e.bal); return `<button class="mini" data-acc="${id}"><span class="mn">${esc(a.name)}</span><span class="mv ${k}">${fmt(Math.abs(e.bal))}</span><span class="side-pill ${k}">${sideLabel(e.bal)}</span></button>`; }).join('')+(list.length>12?`<button class="mini more" data-go="balances"><span class="mn">+${list.length-12} حساب آخر</span><span class="mv">عرض الكل</span></button>`:'');
+  el.innerHTML=shown.map(({id,a,e})=>{ return `<button type="button" class="jline" data-acc="${id}">${balInner(a,e)}</button>`; }).join('')+(list.length>12?`<button type="button" class="jline" data-go="balances"><span class="t"><b>عرض كل الحسابات</b><small>${list.length-12} حساب آخر</small></span></button>`:'');
 }
 function revMonths(p){
   const vat=+(p.vat??15), by={};
@@ -4758,7 +4867,7 @@ function revMonths(p){
 function dayBars(m,days){ const [y,mo]=m.split('-').map(Number); const nd=new Date(Date.UTC(y,mo,0)).getUTCDate(); const mx=Math.max(1,...Object.values(days)); const w=5;
   let s=''; for(let d=1;d<=nd;d++){ const v=days[d]||0, h=v?Math.max(2,26*v/mx):1; s+=`<rect x="${(d-1)*w}" y="${28-h}" width="3.4" height="${h}" rx="1" style="fill:${v?'var(--teal)':'var(--line)'}"><title>${d}/${mo}: ${fmt(v)}</title></rect>`; }
   return `<svg viewBox="0 0 ${nd*w} 30" width="${nd*w}" height="30" style="direction:ltr">${s}</svg>`; }
-function actMenu(kind,id,on){ return `<div class="bmenu" hidden><label class="swrow"><input type="checkbox" class="act-sw" data-kind="${kind}" data-id="${id}" ${on?'checked':''}><span>نشط <small>يظهر في لوحة التحكم</small></span></label><button type="button" class="btn sm open-st" data-kind="${kind}" data-id="${id}">فتح الكشف</button></div>`; }
+function actMenu(kind,id,on){ return `<div class="bmenu" hidden><label class="swrow"><input type="checkbox" class="act-sw" data-kind="${kind}" data-id="${id}" ${on?'checked':''}><span>نشط <small>يظهر في الرئيسية</small></span></label><button type="button" class="btn sm open-st" data-kind="${kind}" data-id="${id}">فتح الكشف</button></div>`; }
 function renderBalances(){
   const root=$('#view-balances'); if(!root||root.hidden) return;
   const bal=balances(); const st=$('#bal-st'); if(st.value!==balSt) st.value=balSt;
@@ -4767,17 +4876,13 @@ function renderBalances(){
   let list=[...accounts.entries()].filter(([,a])=>(!q||normName(a.name).includes(q))&&(!homeType||(a.type||'أخرى')===homeType)&&(balSt==='all'||(balSt==='act'?isAct(a):!isAct(a))));
   const by={bal:(a,b)=>Math.abs(bal.get(b[0])?.bal||0)-Math.abs(bal.get(a[0])?.bal||0),name:(a,b)=>a[1].name.localeCompare(b[1].name,'ar'),recent:(a,b)=>(bal.get(b[0])?.last||'').localeCompare(bal.get(a[0])?.last||'')};
   list.sort(by[homeSort]||by.bal);
-  const max=Math.max(1,...list.map(([id])=>Math.abs(bal.get(id)?.bal||0)));
   const g=$('#bal-grid');
   if(!accounts.size) g.innerHTML='<div class="empty" style="grid-column:1/-1"><b>لا حسابات بعد</b>أضف أول مورد من «الموردون والحسابات».</div>';
   else if(!list.length) g.innerHTML='<div class="empty" style="grid-column:1/-1">لا حسابات تطابق البحث أو الفلتر</div>';
-  else g.innerHTML=list.map(([id,a])=>{ const e=bal.get(id)||{bal:0,n:0,last:''}; const c=accColor(id); const k=cls(e.bal); const on=isAct(a);
-    return `<div class="bcard ${on?'':'off'}" data-acc="${id}" tabindex="0">
-      <div class="top"><span class="av" style="--c:${c}">${esc((a.name.replace(/^شركة\s+/,'')||'?').charAt(0))}</span><span class="nm"><b>${esc(a.name)}</b><small>${esc(a.type||'')}${on?'':' · غير نشط'}</small></span><span class="side-pill ${k}">${sideLabel(e.bal)}</span><button type="button" class="bopt" aria-label="خيارات الكشف" title="خيارات">⋯</button></div>
-      ${actMenu('acc',id,on)}
-      <div class="amt"><b class="${k}">${fmt(Math.abs(e.bal))}</b></div>
-      <div class="meter ${k}"><i style="width:${Math.max(2,Math.abs(e.bal)/max*100).toFixed(1)}%"></i></div>
-      <div class="foot"><span>${e.n} حركة</span><span>${e.last?'آخر حركة '+e.last:'بدون حركات'}</span></div></div>`; }).join('');
+  else { const row=([id,a])=>{ const e=bal.get(id)||{bal:0,n:0,last:''}, on=isAct(a);
+      return `<div class="bcard ${on?'':'off'}" data-acc="${id}"><div class="brow"><button type="button" class="jline">${balInner({...a,type:on?'':'غير نشط'},e)}</button><button type="button" class="bopt" aria-label="خيارات ${esc(a.name)}" title="خيارات">⋯</button></div>${actMenu('acc',id,on)}</div>`; };
+    const other=list.filter(([,a])=>!TYPES.includes(a.type)); const groups=TYPES.map(t=>[t,list.filter(([,a])=>a.type===t)]).concat([['أخرى',other]]).filter(([,l])=>l.length);
+    g.innerHTML=groups.map(([t,l])=>`<section><h3 class="gh">${esc(t)} <small>${l.length}</small></h3><div class="jgroup">${l.map(row).join('')}</div></section>`).join(''); }
   // monthly revenues
   const mp=[...pages.entries()].filter(([,p])=>p.kind==='monthly'&&(balSt==='all'||(balSt==='act'?isAct(p):!isAct(p)))&&(!q||normName(p.name).includes(q)));
   const mh=$('#mon-rev'); $('#mon-head').hidden=!pages.size||!([...pages.values()].some(p=>p.kind==='monthly'));
@@ -4794,13 +4899,13 @@ $('#view-balances').addEventListener('click',e=>{
   const rm=e.target.closest('.rm'); if(rm){ const id=rm.closest('[data-pg]').dataset.pg; openMonthly(id); mMonth=rm.dataset.m; renderMonthly(); return; }
   const c=e.target.closest('.bcard[data-acc]'); if(c) openLedger(c.dataset.acc);
 });
-$('#view-balances').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList.contains('bcard')) openLedger(e.target.dataset.acc); });
+
 $('#view-balances').addEventListener('change',async e=>{
   const sw=e.target.closest('.act-sw'); if(!sw) return; const on=sw.checked, id=sw.dataset.id;
   try{
     if(sw.dataset.kind==='acc'){ await db.doc('accounts/'+id).update({active:on}); const a=accounts.get(id); if(a) a.active=on; }
     else { const p=pages.get(id); if(p){ p.active=on; await db.doc('pages/'+id).update({active:on}); } }
-    toast(on?'الكشف نشط ويظهر في لوحة التحكم':'الكشف غير نشط وأُخفي من لوحة التحكم'); renderBalances(); renderHome();
+    toast(on?'الكشف نشط ويظهر في الرئيسية':'الكشف غير نشط وأُخفي من الرئيسية'); renderBalances(); renderHome();
   }catch(err){ toast(writeErr(err)); sw.checked=!on; }
 });
 $('#bal-st').addEventListener('change',e=>{ balSt=e.target.value; renderBalances(); });
@@ -5461,8 +5566,17 @@ function guardDb(){ if(!db||db.__g) return; db.__g=true; const _d=db.doc.bind(db
 function applyRole(){ const r=roleNow(); document.body.dataset.role=r; const hide=ROLE_HIDE[r]||[]; document.querySelectorAll('#nav [data-go]').forEach(b=>{ b.hidden=hide.includes(b.dataset.go)||(b.id==='nav-data'&&false); }); document.querySelectorAll('#tabbar [data-go]').forEach(b=>{ b.hidden=hide.includes(b.dataset.go); }); document.querySelectorAll('#nav .navh').forEach(h=>{ let n=h.nextElementSibling,any=false; while(n&&!n.classList.contains('navh')){ if(!n.hidden) any=true; n=n.nextElementSibling; } h.hidden=!any; });
   window.__bhUser=curUser()?.name||'المالك'; const u=curUser(); let chip=$('#user-chip'); if(!chip){ chip=document.createElement('button'); chip.id='user-chip'; chip.type='button'; chip.className='btn sm'; $('header.top .conn').before(chip); chip.onclick=()=>{ if(!confirm('تسجيل الخروج؟')) return; try{ sessionStorage.removeItem('bh.user'); }catch(__e){ errLog("silent",__e); } userGate(); }; } chip.hidden=!u; if(u) chip.textContent='👤 '+u.name+' · '+ROLES[u.role]; }
 function userGate(){ const has=Object.keys(ERP.users||{}).length; let ov=$('#user-gate'); if(!has||curUser()){ if(ov) ov.remove(); applyRole(); return; } if(ov) return; ov=document.createElement('div'); ov.id='user-gate'; ov.className='emod'; ov.style.zIndex=9500;
-  const act=Object.entries(ERP.users).filter(([,u])=>u.active!==false); ov.innerHTML=`<div class="ebox" style="width:min(400px,100%);margin-top:12vh"><div class="mh"><h2>تسجيل دخول المستخدم</h2></div><div class="mb"><label class="f"><span>المستخدم</span><select id="ug-u">${act.map(([id,u])=>`<option value="${id}">${esc(u.name)} — ${ROLES[u.role]}</option>`).join('')}</select></label><label class="f" style="margin-top:8px"><span>كلمة المرور</span><input type="password" id="ug-p" autocomplete="current-password"></label><div class="hint" id="ug-m" style="color:var(--bad)"></div></div><div class="mf"><button class="btn primary" id="ug-go" type="button">دخول</button></div></div>`; document.body.appendChild(ov);
-  const go=async()=>{ const id=$('#ug-u').value, u=ERP.users[id]; if(!u||await hashPw($('#ug-p').value,u.salt)!==u.hash){ $('#ug-m').textContent='كلمة المرور غير صحيحة'; return; } try{ sessionStorage.setItem('bh.user',id); }catch(__e){ errLog("silent",__e); } ov.remove(); applyRole(); showView('home'); }; $('#ug-go').onclick=go; $('#ug-p').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('#ug-p').focus(); }
+  const act=Object.entries(ERP.users).filter(([,u])=>u.active!==false); ov.innerHTML=`<div class="ebox" style="width:min(400px,100%);margin-top:12vh"><div class="mh"><h2>تسجيل دخول المستخدم</h2></div><div class="mb"><label class="f"><span>المستخدم</span><select id="ug-u">${act.map(([id,u])=>`<option value="${id}">${esc(u.name)} — ${ROLES[u.role]}</option>`).join('')}</select></label><label class="f" style="margin-top:8px"><span>كلمة المرور</span><input type="password" id="ug-p" autocomplete="current-password"></label><div class="hint" id="ug-m" role="status"></div></div><div class="mf"><button class="btn ghost" id="ug-f" type="button">نسيت كلمة مرور المالك؟</button><button class="btn primary" id="ug-go" type="button">دخول</button></div></div>`; document.body.appendChild(ov);
+  const M=(t,ok)=>{ const m=$('#ug-m'); m.textContent=t; m.style.color=ok?'var(--good)':'var(--bad)'; };
+  /* من فتح رابط الاستعادة في بريد الحساب يعيّن كلمة جديدة للمالك */
+  let rec=false; try{ rec=sessionStorage.getItem('cloud:recovered')==='1'; }catch{}
+  const own=()=>ERP.users[$('#ug-u').value]?.role==='owner'; const hint=()=>{ if(rec) M(own()?'تم التحقق من بريدك. اكتب كلمة مرور جديدة للمالك (6 أحرف فأكثر).':'',1); };
+  if(rec){ const o=act.find(([,u])=>u.role==='owner'); if(o) $('#ug-u').value=o[0]; $('#ug-u').onchange=hint; hint(); }
+  $('#ug-f').onclick=async()=>{ const C=window.BuhairaCloud, em=C.getSession()?.user?.email; M('جارٍ الإرسال…',1); try{ await C.recover(em); M('طُلب إرسال الرابط إلى '+em+'. افتحه ثم عيّن كلمة مرور المالك من هنا.',1); }catch(x){ M(C.errText(x)); } };
+  const go=async()=>{ const id=$('#ug-u').value, u=ERP.users[id];
+    if(rec&&u?.role==='owner'){ const p=$('#ug-p').value; if(p.length<6){ M('كلمة المرور 6 أحرف على الأقل'); return; } const old={salt:u.salt,hash:u.hash}; u.salt=Math.random().toString(36).slice(2)+Date.now().toString(36); u.hash=await hashPw(p,u.salt);
+      try{ sessionStorage.setItem('bh.user',id); await db.doc('settings/users').set({items:ERP.users}); sessionStorage.removeItem('cloud:recovered'); }catch(x){ Object.assign(u,old); sessionStorage.removeItem('bh.user'); M(writeErr(x)); return; } }
+    else if(!u||await hashPw($('#ug-p').value,u.salt)!==u.hash){ M('كلمة المرور غير صحيحة'); return; } try{ sessionStorage.setItem('bh.user',id); }catch(__e){ errLog("silent",__e); } ov.remove(); applyRole(); showView('home'); }; $('#ug-go').onclick=go; $('#ug-p').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('#ug-p').focus(); }
 function renderUsr(){ const host=$('#usr-main'); if(!host) return; const U=Object.entries(ERP.users||{}); const me=curUser();
   host.innerHTML=`<div class="card"><p class="hint" style="margin:0 0 8px">${U.length?'تسجيل الدخول مفعّل: يطلب النظام اسم المستخدم وكلمته عند كل جلسة. السجل يحفظ اسم المستخدم في سجل التدقيق.':'لا يوجد مستخدمون بعد، فالنظام يعمل بصلاحية المالك مباشرة. أنشئ أول مستخدم (يجب أن يكون مالكاً) لتفعيل الدخول بالصلاحيات.'}</p>
   <div class="gridwrap"><table class="lt"><thead><tr><th>الاسم</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody>${U.map(([id,u])=>`<tr data-id="${id}"><td><b>${esc(u.name)}</b>${me&&me.id===id?' <span class="pill good">أنت</span>':''}</td><td><select data-f="role" class="sorter">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${u.role===k?'selected':''}>${v}</option>`).join('')}</select></td><td>${u.active===false?'<span class="pill bad">موقوف</span>':'<span class="pill good">نشط</span>'}</td><td class="acts2"><button class="btn sm" data-a="pw" type="button">كلمة مرور</button><button class="btn sm" data-a="tog" type="button">${u.active===false?'تفعيل':'إيقاف'}</button><button class="btn sm bad" data-a="del" type="button">حذف</button></td></tr>`).join('')||'<tr><td colspan="4"><div class="empty">لا مستخدمين</div></td></tr>'}</tbody></table></div>
@@ -5480,6 +5594,7 @@ function renderUsr(){ const host=$('#usr-main'); if(!host) return; const U=Objec
 /* ---------- views ---------- */
 const VIEWS=['stations','home','journal','reader','ledger','balances','orders','aging','tb','docs','dispatch','prods','seq','search','accounts','monthly','data'];
 function showView(v){
+  if(v!=='ledger') stmOpen=false;
   if(v==='monthly'&&!pages.get(curMonthly)) v='home';
   for(const s of VIEWS){ const el=$('#view-'+s); if(el) el.hidden = s!==v; }
   document.querySelectorAll('#nav [data-go]').forEach(b=>{ if(b.dataset.go===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
@@ -5607,67 +5722,32 @@ $('#d-xlsx').onclick=()=>{
 </script>
 <style>
 body{visibility:hidden}body.auth-ready{visibility:visible}
-#desk-auth{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;background:linear-gradient(145deg,#071526,#123150 65%,#0a776c);padding:20px;font-family:var(--f-body)}
-#desk-auth[hidden]{display:none!important}.desk-auth-card{width:min(460px,100%);padding:30px;border-radius:22px;background:var(--surface);box-shadow:0 25px 90px #0007}.desk-auth-card h1{font-size:25px;margin:0 0 6px}.desk-auth-card p{color:var(--muted);margin:0 0 20px}.desk-auth-card label{display:block;margin:12px 0 5px;font-weight:600}.desk-auth-card input,.desk-modal input,.desk-modal select{width:100%;border:1px solid var(--line-strong);padding:11px;border-radius:9px;background:var(--surface)}.desk-auth-card button{width:100%;margin-top:18px}.desk-auth-error{color:var(--credit);min-height:24px;margin-top:8px}.desk-dock{position:fixed;z-index:25;left:14px;bottom:14px;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100vw - 28px);padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 8px 30px #0002}.desk-dock .btn{padding:7px 11px;font-size:13px}.desk-modal{position:fixed;inset:0;z-index:10060;background:#061426a8;display:grid;place-items:center;padding:18px}.desk-modal[hidden]{display:none!important}.desk-modal-card{width:min(850px,100%);max-height:min(85vh,850px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 70px #0005}.desk-modal-card h2{margin:0 0 16px}.desk-modal-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}.desk-modal-head .spacer{flex:1}.desk-table{width:100%;border-collapse:collapse}.desk-table th,.desk-table td{text-align:start;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.desk-table th{background:var(--sunk);position:sticky;top:0}.desk-table-wrap{max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.desk-small{font-size:12px;color:var(--muted)}.desk-modal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin:10px 0 18px}.desk-modal-form label{font-size:13px}.desk-modal-form button{grid-column:1/-1;justify-self:start}.desk-modal .btn{margin-inline-end:5px}.desk-role{font-size:12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);padding:3px 9px}.desk-audit-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.desk-audit-filter input{max-width:290px}.desk-viewer input:not([type=search]):not([type=date]):not([type=month]),.desk-viewer textarea{pointer-events:none;opacity:.76}
-@media print{.desk-dock,#desk-auth,.desk-modal{display:none!important}body{visibility:visible!important;padding-bottom:0!important}}
+.desk-modal input,.desk-modal select{width:100%;border:1px solid var(--line-strong);padding:11px;border-radius:9px;background:var(--surface)}.desk-dock{position:fixed;z-index:25;left:14px;bottom:14px;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100vw - 28px);padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 8px 30px #0002}.desk-dock .btn{padding:7px 11px;font-size:13px}.desk-modal{position:fixed;inset:0;z-index:10060;background:#061426a8;display:grid;place-items:center;padding:18px}.desk-modal[hidden]{display:none!important}.desk-modal-card{width:min(850px,100%);max-height:min(85vh,850px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 70px #0005}.desk-modal-card h2{margin:0 0 16px}.desk-modal-head{display:flex;align-items:center;gap:10px;margin-bottom:15px}.desk-modal-head .spacer{flex:1}.desk-table{width:100%;border-collapse:collapse}.desk-table th,.desk-table td{text-align:start;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.desk-table th{background:var(--sunk);position:sticky;top:0}.desk-table-wrap{max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:10px}.desk-small{font-size:12px;color:var(--muted)}.desk-modal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin:10px 0 18px}.desk-modal-form label{font-size:13px}.desk-modal-form button{grid-column:1/-1;justify-self:start}.desk-modal .btn{margin-inline-end:5px}.desk-role{font-size:12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);padding:3px 9px}.desk-audit-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.desk-audit-filter input{max-width:290px}.desk-viewer input:not([type=search]):not([type=date]):not([type=month]),.desk-viewer textarea{pointer-events:none;opacity:.76}
+@media print{.desk-dock,.desk-modal{display:none!important}body{visibility:visible!important;padding-bottom:0!important}}
 </style>
-<div id="desk-auth" hidden><div class="desk-auth-card"><div style="font-size:13px;color:var(--brand);font-weight:700">دفتر البحيرة · تطبيق محلي</div><h1 id="desk-auth-title"></h1><p id="desk-auth-desc"></p><form id="desk-auth-form"><label for="desk-pass">كلمة المرور</label><input id="desk-pass" type="password" required><div id="desk-pass2-box" hidden><label for="desk-pass2">تأكيد كلمة المرور</label><input id="desk-pass2" type="password" autocomplete="new-password"></div><button class="btn primary" id="desk-submit" type="submit">دخول</button></form><div id="desk-auth-error" class="desk-auth-error" role="alert"></div><button class="btn ghost" id="desk-forgot" type="button" style="margin-top:0">نسيت كلمة المرور؟ استعادة عبر Google</button><div id="desk-g-box" style="margin-top:12px;display:flex;justify-content:center"></div><div class="desk-small" style="margin-top:14px">بياناتك تبقى على هذا الجهاز. Google يُستخدم فقط للتحقق من هويتك عند استعادة كلمة المرور.</div></div></div>
-<div class="desk-dock" id="desk-dock" hidden><span class="chip posted" id="desk-who"></span><button class="btn" id="desk-sec">الأمان</button><button class="btn" id="desk-errlog" title="تنزيل سجل الأخطاء التقني">سجل الأخطاء</button><button class="btn" id="desk-audit">سجل التدقيق</button><button class="btn" id="desk-print">طباعة</button><button class="btn ghost" id="desk-logout">قفل</button></div>
+<div class="desk-dock" id="desk-dock" hidden><span class="chip posted" id="desk-who"></span><button class="btn" id="desk-sec">الحساب وكلمة المرور</button><button class="btn" id="desk-errlog" title="تنزيل سجل الأخطاء التقني">سجل الأخطاء</button><button class="btn" id="desk-audit">سجل التدقيق</button><button class="btn" id="desk-print">طباعة</button></div>
 <div class="desk-modal" id="desk-audit-modal" hidden><div class="desk-modal-card"><div class="desk-modal-head"><h2>سجل التدقيق</h2><span class="spacer"></span><button class="btn" id="desk-audit-export">تنزيل CSV</button><button class="btn" data-close="desk-audit-modal">إغلاق</button></div><div class="desk-audit-filter"><input id="desk-audit-q" type="search" placeholder="بحث"><span class="desk-small" id="desk-audit-count"></span></div><div class="desk-table-wrap"><table class="desk-table"><thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>العملية</th><th>النطاق</th><th>ملخص</th></tr></thead><tbody id="desk-audit-body"></tbody></table></div></div></div>
-<div class="desk-modal" id="desk-sec-modal" hidden><div class="desk-modal-card"><div class="desk-modal-head"><h2>الأمان والدخول</h2><span class="spacer"></span><button class="btn" data-close="desk-sec-modal">إغلاق</button></div>
-<h3>كلمة المرور</h3><label><input type="checkbox" id="sec-enabled" style="width:auto"> اطلب كلمة مرور عند فتح الدفتر</label>
-<div class="desk-modal-form"><label>كلمة مرور جديدة<input id="sec-new" type="password" autocomplete="new-password"></label><label>تأكيدها<input id="sec-new2" type="password" autocomplete="new-password"></label><button class="btn primary" id="sec-savepw" type="button">حفظ كلمة المرور</button></div>
-<h3>القفل التلقائي عند الخمول</h3><select id="sec-lock"><option value="5">5 دقائق</option><option value="20">20 دقيقة</option><option value="60">ساعة</option><option value="0">بدون</option></select>
-<h3>حساب Google لاستعادة كلمة المرور</h3><p class="desk-small" id="sec-g-status"></p><label>Google Client ID<input id="sec-cid" dir="ltr" placeholder="xxxx.apps.googleusercontent.com"></label>
-<div style="margin-top:10px"><button class="btn primary" id="sec-glink" type="button">ربط حساب Google</button><button class="btn" id="sec-gunlink" type="button" hidden>إلغاء الربط</button></div><div id="desk-g-box2" style="margin-top:12px"></div><p id="sec-msg" class="desk-small" role="status"></p></div></div>
+<div class="desk-modal" id="desk-sec-modal" hidden><div class="desk-modal-card"><div class="desk-modal-head"><h2>الحساب وكلمة المرور</h2><span class="spacer"></span><button class="btn" data-close="desk-sec-modal">إغلاق</button></div>
+<p style="margin:0 0 4px">تدخل بحساب: <b id="sec-email" dir="ltr"></b></p>
+<p class="desk-small" style="margin:0 0 14px">لتغيير كلمة المرور نرسل رابطاً إلى هذا البريد. افتح الرابط واكتب الكلمة الجديدة.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn primary" id="sec-reset" type="button">إرسال رابط تغيير كلمة المرور</button><button class="btn" id="sec-out" type="button">تسجيل الخروج</button></div><p id="sec-msg" class="desk-small" role="status"></p></div></div>
 <script>
 (()=>{'use strict';
-const K='bahira-ledger-v1',AK='bahira-desktop-audit-v1',CK='bahira-auth-v2',$=s=>document.querySelector(s);
-const nativeSet=Storage.prototype.setItem;let unlocked=false,timer,mode='login';
+const K='bahira-ledger-v1',AK='bahira-desktop-audit-v1',$=s=>document.querySelector(s);
+const nativeSet=Storage.prototype.setItem;let unlocked=false;
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
 const write=(k,v)=>nativeSet.call(localStorage,k,JSON.stringify(v));
-const cfg=()=>read(CK)||{};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const hex=a=>Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');
-async function hash(p,salt){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return hex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(salt),iterations:210000,hash:'SHA-256'},k,256)))}
-async function setPw(p){const c=cfg(),salt=hex(crypto.getRandomValues(new Uint8Array(16)));c.salt=salt;c.hash=await hash(p,salt);c.enabled=true;c.autoLock??=20;write(CK,c)}
 function audit(a,s,d){const l=read(AK)||[];l.unshift({at:new Date().toISOString(),user:(window.__bhUser||'المالك'),action:a,scope:s,detail:String(d||'').slice(0,220)});write(AK,l.slice(0,1500))}
 function diff(o,n){let a,b;try{a=JSON.parse(o||'{}');b=JSON.parse(n||'{}')}catch{return null}const ch=[];for(const k of ['accounts','days','pages','settings']){const x=a[k]||{},y=b[k]||{};let c=0;for(const id of new Set([...Object.keys(x),...Object.keys(y)]))if(JSON.stringify(x[id])!==JSON.stringify(y[id]))c++;if(c)ch.push(k+': '+c+' تغيير')}return ch.length?ch.join('، '):null}
 Storage.prototype.setItem=function(key,value){if(key===K&&unlocked){const d=diff(this.getItem(key),String(value));if(d)audit('تعديل بيانات','الدفتر',d)}return nativeSet.call(this,key,value)};
-const renew=()=>{clearTimeout(timer);const m=+cfg().autoLock;if(!unlocked||!m||cfg().enabled===false)return;timer=setTimeout(()=>$('#desk-logout').click(),m*6e4)};
-['pointerdown','keydown','touchstart'].forEach(x=>document.addEventListener(x,renew,{passive:true}));
-function showAuth(m,msg=''){mode=m;unlocked=false;const setup=m!=='login';document.body.classList.add('auth-ready');$('#desk-auth').hidden=false;$('#desk-dock').hidden=true;
-$('#desk-auth-title').textContent=m==='setup'?'إعداد كلمة المرور':m==='reset'?'تعيين كلمة مرور جديدة':'تسجيل الدخول';
-$('#desk-auth-desc').textContent=m==='setup'?'اختر كلمة مرور لحماية الدفتر (6 أحرف على الأقل). لا حاجة لاسم مستخدم.':m==='reset'?'تم التحقق من حساب Google. اختر كلمة مرور جديدة.':'أدخل كلمة المرور للمتابعة.';
-$('#desk-pass2-box').hidden=!setup;$('#desk-pass2').required=setup;$('#desk-forgot').hidden=setup;$('#desk-submit').textContent=setup?'حفظ والدخول':'دخول';
-$('#desk-pass').autocomplete=setup?'new-password':'current-password';$('#desk-pass').value=$('#desk-pass2').value='';$('#desk-g-box').innerHTML='';$('#desk-auth-error').textContent=msg;setTimeout(()=>$('#desk-pass').focus(),30)}
-function unlock(){unlocked=true;document.body.classList.add('auth-ready');$('#desk-auth').hidden=true;$('#desk-dock').hidden=false;$('#desk-logout').hidden=cfg().enabled===false;$('#desk-who').textContent=cfg().google?.email||'المالك';audit('تسجيل دخول','الأمان','بدء جلسة');renew()}
-$('#desk-auth-form').addEventListener('submit',async e=>{e.preventDefault();const p=$('#desk-pass').value,er=$('#desk-auth-error');
-if(mode==='login'){const c=cfg();if(await hash(p,c.salt)!==c.hash){er.textContent='كلمة المرور غير صحيحة.';audit('فشل دخول','الأمان','كلمة مرور خاطئة');return}return unlock()}
-if(p.length<6){er.textContent='كلمة المرور يجب ألا تقل عن 6 أحرف.';return}
-if(p!==$('#desk-pass2').value){er.textContent='كلمتا المرور غير متطابقتين.';return}
-await setPw(p);audit(mode==='reset'?'إعادة تعيين كلمة المرور':'إعداد كلمة المرور','الأمان','');unlock()});
-$('#desk-logout').onclick=()=>{if(unlocked)audit('قفل','الأمان','إنهاء الجلسة');showAuth('login')};
-/* ===== Google (Google Identity Services) ===== */
-const gsi=()=>new Promise((res,rej)=>{if(window.google?.accounts?.id)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('تعذّر تحميل Google. تأكد من اتصال الإنترنت.'));document.head.appendChild(s)});
-function jwt(t){try{let p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');p+='='.repeat((4-p.length%4)%4);return JSON.parse(decodeURIComponent(escape(atob(p))))}catch{return null}}
-async function googleAuth(cid,box){if(location.protocol==='file:')throw new Error('Google لا يعمل عند فتح الملف مباشرة من الجهاز. شغّل الدفتر من رابط https أو http://localhost.');if(!cid)throw new Error('أدخل Google Client ID أولاً.');await gsi();
-return new Promise((res,rej)=>{google.accounts.id.initialize({client_id:cid,auto_select:false,callback:r=>{const p=jwt(r.credential);if(!p||p.aud!==cid||!/^(https:\/\/)?accounts\.google\.com$/.test(p.iss)||p.exp*1e3<Date.now()||!p.email_verified)rej(new Error('تعذّر التحقق من حساب Google.'));else res(p)}});box.innerHTML='';google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',locale:'ar'})})}
-$('#desk-forgot').onclick=async()=>{const g=cfg().google,er=$('#desk-auth-error');er.textContent='';
-if(!g){er.textContent='لم يُربط حساب Google بعد، لذلك لا تتوفر الاستعادة على هذا الجهاز.';return}
-er.textContent='اضغط زر Google أدناه للمتابعة.';
-try{const p=await googleAuth(g.clientId,$('#desk-g-box'));if(p.sub!==g.sub)throw new Error('هذا الحساب غير مطابق للحساب المربوط ('+g.email+').');audit('استعادة عبر Google','الأمان',p.email);showAuth('reset')}catch(x){er.textContent=x.message}};
-/* ===== security settings ===== */
+const C=window.BuhairaCloud,mail=()=>C?.getSession()?.user?.email||'';
+function unlock(){unlocked=true;document.body.classList.add('auth-ready');$('#desk-dock').hidden=false;$('#desk-who').textContent=mail()||'المالك';audit('تسجيل دخول','الأمان','')}
+/* ===== الحساب: الدخول بالبريد وكلمة المرور من index.html، والتغيير برابط يصل إلى البريد ===== */
 const msg=t=>$('#sec-msg').textContent=t;
-function secRender(){const c=cfg(),g=c.google;$('#sec-enabled').checked=c.enabled!==false;$('#sec-lock').value=String(c.autoLock??20);$('#sec-cid').value=g?.clientId||c.clientId||'';
-$('#sec-g-status').textContent=g?'مربوط بحساب: '+g.email:'غير مربوط.'+(location.protocol==='file:'?' ملاحظة: ربط Google لا يعمل من ملف محلي، شغّل الدفتر من https أو http://localhost.':'');
-$('#sec-gunlink').hidden=!g;$('#sec-glink').hidden=!!g;$('#sec-cid').disabled=!!g;$('#desk-who').textContent=g?.email||'المالك'}
-$('#desk-sec').onclick=()=>{secRender();msg('');$('#desk-sec-modal').hidden=false};
-$('#sec-savepw').onclick=async()=>{const a=$('#sec-new').value;if(a.length<6)return msg('كلمة المرور يجب ألا تقل عن 6 أحرف.');if(a!==$('#sec-new2').value)return msg('كلمتا المرور غير متطابقتين.');await setPw(a);$('#sec-new').value=$('#sec-new2').value='';audit('تغيير كلمة المرور','الأمان','');secRender();msg('تم حفظ كلمة المرور.')};
-$('#sec-enabled').onchange=e=>{const c=cfg();if(e.target.checked&&!c.hash){e.target.checked=false;return msg('احفظ كلمة مرور أولاً.')}c.enabled=e.target.checked;write(CK,c);audit(c.enabled?'تفعيل كلمة المرور':'إيقاف كلمة المرور','الأمان','');$('#desk-logout').hidden=!c.enabled;msg(c.enabled?'سيُطلب الدخول عند الفتح القادم.':'سيفتح الدفتر مباشرة دون كلمة مرور.')};
-$('#sec-lock').onchange=e=>{const c=cfg();c.autoLock=+e.target.value;write(CK,c);renew();msg('تم الحفظ.')};
-$('#sec-glink').onclick=async()=>{const cid=$('#sec-cid').value.trim();try{msg('اضغط زر Google الذي ظهر أدناه.');const p=await googleAuth(cid,$('#desk-g-box2'));const c=cfg();c.google={sub:p.sub,email:p.email,clientId:cid};write(CK,c);$('#desk-g-box2').innerHTML='';audit('ربط Google','الأمان',p.email);secRender();msg('تم ربط الحساب '+p.email+'. يمكنك الآن استعادة كلمة المرور من شاشة الدخول.')}catch(x){msg(x.message)}};
-$('#sec-gunlink').onclick=()=>{const c=cfg();delete c.google;write(CK,c);audit('إلغاء ربط Google','الأمان','');secRender();msg('أُلغي الربط.')};
+$('#desk-sec').onclick=()=>{$('#sec-email').textContent=mail()||'—';msg('');$('#desk-sec-modal').hidden=false};
+$('#sec-reset').onclick=async e=>{const b=e.target;b.disabled=true;msg('جارٍ الإرسال…');try{await C.recover(mail());msg('طُلب إرسال الرابط إلى '+mail()+'. تحقق من البريد الوارد ومن الرسائل غير المرغوبة.');audit('طلب تغيير كلمة المرور','الأمان','')}catch(x){msg(C.errText(x))}b.disabled=false};
+$('#sec-out').onclick=()=>C.signOut();
 /* ===== print / audit ===== */
 $('#desk-print').onclick=()=>{audit('طباعة','المستند','');window.__doPrint?window.__doPrint():window.print()};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)$('#'+c.dataset.close).hidden=true});
@@ -5675,7 +5755,7 @@ function renderAudit(){const q=($('#desk-audit-q').value||'').trim().toLowerCase
 $('#desk-audit').onclick=()=>{renderAudit();$('#desk-audit-modal').hidden=false};$('#desk-errlog').onclick=()=>{const a=window.errLogGet?errLogGet():[];const b=new Blob([JSON.stringify(a,null,1)],{type:'application/json'});const u=document.createElement('a');u.href=URL.createObjectURL(b);u.download='سجل-الأخطاء-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(u);u.click();setTimeout(()=>{URL.revokeObjectURL(u.href);u.remove()},1000)};$('#desk-audit-q').addEventListener('input',renderAudit);
 $('#desk-audit-export').onclick=()=>{const a=read(AK)||[],rows=[['التاريخ','المستخدم','العملية','النطاق','التفاصيل'],...a.map(x=>[x.at,x.user,x.action,x.scope,x.detail])],csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download='سجل-التدقيق.csv';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 /* ===== start ===== */
-const c0=read(CK);if(!c0||!c0.hash&&c0.enabled!==false)showAuth('setup');else if(c0.enabled===false)unlock();else showAuth('login');
+unlock();
 })();
 </script>
 <script>
