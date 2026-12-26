@@ -82,14 +82,18 @@
 
   /* ---------- الرفع ---------- */
   var pending = jget(K.pending, {}) || {};
-  var savePending = function () { jset(K.pending, pending); };
+  /* قائمة الانتظار مشتركة بين كل التبويبات: ندمجها عند الكتابة ولا نحذف منها إلا ما رُفع فعلاً */
+  var savePending = function (done) { var a = jget(K.pending, {}) || {}; Object.keys(pending).forEach(function (k) { a[k] = 1; }); (done || []).forEach(function (k) { delete a[k]; }); jset(K.pending, a); };
+  /* نافذة داخل البرنامج: الصفحة الأصلية وحدها ترفع إلى السحابة */
+  var host = null; try { if (window.parent !== window && window.parent.BuhairaCloud && window.parent.BuhairaCloud.mark) host = window.parent.BuhairaCloud; } catch (e) {}
   var lastSync = nget(K.last) || '1970-01-01T00:00:00Z';
   var bumpLast = function (t) { if (t && t > lastSync) { lastSync = t; try { nset(K.last, t); } catch (e) {} } };
   var flushT = null, flushing = null, backoff = 2000, status = 'ok', statusMsg = '';
-  function mark(k) { pending[k] = 1; savePending(); schedule(1200); setStatus('dirty'); }
+  function mark(k) { if (host) return host.mark(k); pending[k] = 1; savePending(); schedule(1200); setStatus('dirty'); }
   function schedule(ms) { clearTimeout(flushT); flushT = setTimeout(flush, ms); }
   function flush() {
     if (flushing) return flushing;
+    pending = Object.assign(jget(K.pending, {}) || {}, pending);
     var keys = Object.keys(pending);
     if (!keys.length) { setStatus('ok'); return Promise.resolve(); }
     var s = getSession(); if (!s) { setStatus('auth'); return Promise.resolve(); }
@@ -102,9 +106,9 @@
       .then(function () {}));
     if (dels.length) jobs.push(rest(CFG.table + '?key=in.' + encodeURIComponent('(' + dels.map(function (k) { return '"' + k.replace(/"/g, '\\"') + '"'; }).join(',') + ')'), { method: 'DELETE' }));
     flushing = Promise.all(jobs).then(function () {
-      keys.forEach(function (k) { if (nget(k) === (ups.filter(function (u) { return u.key === k; })[0] || { value: null }).value) delete pending[k]; });
-      dels.forEach(function (k) { if (nget(k) == null) delete pending[k]; });
-      savePending(); backoff = 2000; flushing = null;
+      var done = keys.filter(function (k) { return nget(k) === (ups.filter(function (u) { return u.key === k; })[0] || { value: null }).value; });
+      done.forEach(function (k) { delete pending[k]; });
+      savePending(done); backoff = 2000; flushing = null;
       if (Object.keys(pending).length) schedule(300); else setStatus('ok');
     }, function (e) {
       flushing = null;
@@ -127,7 +131,7 @@
   function prepare() {
     var s = getSession(); if (!s) return Promise.reject(new Error('no session'));
     if (nget(K.owner) !== s.user.id) {
-      localKeys().forEach(nrem); pending = {}; savePending(); lastSync = '1970-01-01T00:00:00Z'; nrem(K.last);
+      localKeys().forEach(nrem); pending = {}; nrem(K.pending); lastSync = '1970-01-01T00:00:00Z'; nrem(K.last);
       nset(K.owner, s.user.id);
     }
     return flush().then(function () {
@@ -192,12 +196,12 @@
     flush().then(function () {
       if (Object.keys(pending).length && !confirm('توجد تغييرات لم تُرفع للسحابة بعد. الخروج سيحذفها من هذا الجهاز. متابعة؟')) return;
       var s = getSession();
-      var done = function () { localKeys().forEach(nrem); pending = {}; savePending(); nrem(K.owner); nrem(K.last); setSession(null); goLogin(); };
+      var done = function () { localKeys().forEach(nrem); pending = {}; nrem(K.pending); nrem(K.owner); nrem(K.last); setSession(null); goLogin(); };
       if (s) token().then(function (t) { return fetch(CFG.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + t } }); }).then(done, done); else done();
     });
   }
 
-  window.BuhairaCloud = { cfg: CFG, getSession: getSession, setSession: setSession, authFetch: authFetch, recover: recover, errText: errText, homeUrl: homeUrl, prepare: prepare, flush: flush, signOut: signOut };
+  window.BuhairaCloud = { mark: mark, cfg: CFG, getSession: getSession, setSession: setSession, authFetch: authFetch, recover: recover, errText: errText, homeUrl: homeUrl, prepare: prepare, flush: flush, signOut: signOut };
 
   /* ---------- وضع البرنامج: التقاط الكتابة في مخزن المتصفح ---------- */
   if (document.documentElement.getAttribute('data-cloud') !== 'app') return;
@@ -209,6 +213,7 @@
   SP.removeItem = function (k) { var had = this === LS && synced(k) && N.get.call(this, k) != null; var r = N.rem.call(this, k); if (had) mark(k); return r; };
   SP.clear = function () { if (this === LS) { localKeys().forEach(function (k) { N.rem.call(LS, k); mark(k); }); return; } return N.clear.call(this); };
 
+  if (host) return;
   document.addEventListener('DOMContentLoaded', ui);
   window.addEventListener('online', function () { schedule(200); });
   document.addEventListener('visibilitychange', function () {
