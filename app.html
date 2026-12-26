@@ -726,15 +726,15 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#side{transition:none}}
 @media print{#tabbar{display:none!important}}
 /* ===== الرئيسية والأرصدة والكشوف بالشكل نفسه ===== */
-#view-home,#view-balances,#view-ledger{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
-:is(#view-balances,#view-ledger) .view-head .badge{display:none}
-:is(#view-balances,#view-ledger) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
-:is(#view-home,#view-balances,#view-ledger) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
-:is(#view-home,#view-balances,#view-ledger) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
-:is(#view-home,#view-balances,#view-ledger) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
-:is(#view-home,#view-balances,#view-ledger) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
-:is(#view-home,#view-balances,#view-ledger) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
-:is(#view-home,#view-balances,#view-ledger) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
+#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
+:is(#view-balances,#view-ledger,#view-accounts,#view-docs) .view-head .badge{display:none}
+:is(#view-balances,#view-ledger,#view-accounts,#view-docs) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
 .jgroup{background:var(--surface);border-radius:28px;padding:4px 18px}
 .jgroup .ja{flex:none;margin:0}
 .jgroup>.jline:last-child,.jgroup>.bcard:last-child .jline{border-bottom:0}
@@ -794,9 +794,9 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
 #view-ledger .lt td{font-family:var(--f-body)}
 @media (max-width:900px){
   #view-home .g3{grid-template-columns:minmax(0,1fr)}#view-home .span2{grid-column:auto}
-  #view-home .dhead,:is(#view-balances,#view-ledger) .view-head{padding-inline-start:6px}
+  #view-home .dhead,:is(#view-balances,#view-ledger,#view-accounts,#view-docs) .view-head{padding-inline-start:6px}
   #view-balances .view-head p{display:none}
-  body:is(.v-home,.v-balances,.v-ledger) .top-title{visibility:hidden}
+  body:is(.v-home,.v-balances,.v-ledger,.v-accounts,.v-docs) .top-title{visibility:hidden}
   #view-home .tiles{display:block;background:var(--surface);border-radius:28px;padding:4px 18px}
   #view-home .tile{width:100%;padding:10px 0;border-radius:0;border-bottom:1px solid var(--j-line);background:none}
   #view-home .tile:last-child{border-bottom:0}
@@ -819,6 +819,85 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
   #stm-list .jline .t small{white-space:normal}
   #stm-list .jline .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px}
   .jline .v small{font-size:13px}
+}
+
+/* ===== زر الأدوات ===== */
+#tool-btn{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--j-line);border-radius:22px;background:var(--j-bar);color:var(--j-ink);cursor:pointer}
+#tool-btn:hover,#tool-btn[aria-expanded="true"]{background:var(--j-on)}
+#tool-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#tool-dot{position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;border:2px solid var(--surface)}
+#toolbox{position:absolute;top:calc(100% + 8px);left:max(16px,2vw);width:300px;padding:10px;border:1px solid var(--j-line);border-radius:28px;background:var(--surface);box-shadow:0 20px 60px rgb(15 15 30 / .25)}
+#toolbox .desk-dock{position:static;max-width:none;flex-direction:column;gap:2px;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+#toolbox .desk-dock .btn{justify-content:flex-start;min-height:46px;padding:0 16px;border:0;border-radius:18px;background:none;box-shadow:none;color:var(--j-ink);font-size:16px;font-weight:500}
+#toolbox .desk-dock .btn:hover{background:var(--j-soft)}
+#toolbox #desk-who{padding:8px 16px;background:none;color:var(--j-mut);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+#toolbox #vPill,#side #vPill{position:static;max-width:none;padding:12px 16px;border:0;border-radius:18px;background:var(--j-soft);color:var(--j-ink);box-shadow:none;font-size:14px;font-weight:500}
+@media (max-width:900px){#tool-btn,#toolbox{display:none}}
+@media print{#tool-btn,#toolbox{display:none!important}}
+/* ===== شبكة قيد اليومية وموضعك فيها ===== */
+:root{--j-grid:#C9CAD4;--j-here:#E8EFFD;--j-cell:#2F6FED}
+:root[data-skin="dark"]{--j-grid:#45454F;--j-here:#232B3D;--j-cell:#8DB4FF}
+#view-journal .gridwrap{padding:0;border:1px solid var(--j-grid)}
+#view-journal .jt td,#view-journal .jt th{border-bottom:1px solid var(--j-grid)}
+#view-journal .jt td+td,#view-journal .jt th+th{border-inline-start:1px solid var(--j-grid)}
+#view-journal .jt td.ln,#view-journal .jt th.ln{background:var(--j-soft)}
+#view-journal .jt th{background:var(--j-soft)}
+#view-journal .jt td{height:46px}
+#view-journal .jt input{height:45px;border-radius:0}
+#view-journal .jt tfoot td{border-bottom:0}
+#view-journal .jt tbody tr:focus-within td,
+#jt[data-col="0"] tbody td:nth-child(2),#jt[data-col="1"] tbody td:nth-child(3),#jt[data-col="2"] tbody td:nth-child(4),#jt[data-col="3"] tbody td:nth-child(5),#jt[data-col="4"] tbody td:nth-child(6),#jt[data-col="5"] tbody td:nth-child(7){background:var(--j-here)}
+#view-journal .jt tbody tr:focus-within td.ln,
+#jt[data-col="0"] th:nth-child(2),#jt[data-col="1"] th:nth-child(3),#jt[data-col="2"] th:nth-child(4),#jt[data-col="3"] th:nth-child(5),#jt[data-col="4"] th:nth-child(6),#jt[data-col="5"] th:nth-child(7){background:var(--j-cell)!important;color:var(--surface)!important}
+#view-journal .jt tbody tr:focus-within td.ln .ja{color:inherit}
+#view-journal .jt input:focus{background:var(--surface);box-shadow:inset 0 0 0 3px var(--j-cell);scroll-margin:110px 60px}
+#jt-body.lk input{cursor:default}#jt-body.lk [data-del]{visibility:hidden}
+/* ===== الموردون والفواتير ===== */
+@media (min-width:901px){.kp{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;column-gap:36px}.kp>.jline{border-bottom:0}#acc-list{display:none}}
+.kp{margin-bottom:16px}
+#view-accounts .addform{padding:14px 18px;border-radius:28px;background:var(--surface)}
+#view-accounts .addform :is(input,select){height:46px;border-radius:23px;padding:0 16px}
+#view-accounts .addform #new-acc-name{flex:1}
+#view-accounts .atable input,#view-accounts .atable select{border-radius:14px}
+:is(#view-accounts,#view-docs) .lt th{background:var(--surface)}
+:is(#view-accounts,#view-docs) .lt td{font-family:var(--f-body)}
+:is(#view-accounts,#view-docs) .lt .btn{min-height:38px;padding:0 14px}
+#view-docs .lt tbody tr[data-no]{cursor:pointer}
+#view-accounts .lt .btn.danger{color:var(--j-bad)}
+#view-accounts .lt td:last-child .btn+.btn{margin-inline-start:6px}
+#view-journal .jt{min-width:900px}
+#view-docs .lfilters{margin-bottom:16px}
+.jline.cx .t b,.jline.cx .v>bdi{text-decoration:line-through;color:var(--j-mut)}
+.jsheet select{height:48px;border-radius:16px;padding:0 12px;font-size:17px}
+.docform{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);border-radius:30px!important;color:var(--j-ink)}
+.docform .btn{border-radius:23px;min-height:44px;padding:0 20px}
+.docform .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
+.docform .fgrid{border:0;padding:0}
+.docform .f :is(input,select){height:46px;border-radius:16px;padding:0 14px;font-size:16px}
+.docform .gridwrap{border-radius:20px}
+@media (max-width:900px){
+  #view-accounts .gridwrap{display:none}
+  #view-accounts .addform>*{flex:1 1 40%;min-width:0!important}
+  #view-accounts .addform #new-acc-name{flex-basis:100%}
+  #view-accounts .addform .btn{justify-content:center}
+  #view-docs .lfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #view-docs .lfilters :is(#df-q,#df-new){grid-column:1/-1}
+  #view-docs .lfilters #df-new{justify-content:center;order:-1}
+  #view-docs .lfilters #df-st{grid-column:1/-1}
+  #view-docs .lfilters label{flex-direction:column;align-items:stretch;gap:2px;min-width:0}
+  #view-docs .lfilters input{width:100%;min-width:0}
+  #view-docs .lfilters .spacer{display:none}
+  .emod:has(.docform){padding:10px}
+  .docform .mf .btn{flex:1 1 40%;justify-content:center}
+  .docform .it,.docform .it tbody{display:block;min-width:0}.docform .it thead{display:none}
+  .docform .it tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 12px;border-bottom:1px solid var(--j-line)}
+  .docform .it td{display:block;padding:0;border:0;min-width:0}
+  .docform .it td:nth-child(-n+2){grid-column:1/-1}
+  .docform .it td:is(:nth-child(6),:nth-child(7),:nth-child(8)){align-self:end}
+  .docform .it td::before{display:block;font-size:13px;color:var(--j-mut);font-family:var(--f-body)}
+  .docform .it td:nth-child(1)::before{content:'المنتج'}.docform .it td:nth-child(2)::before{content:'الوصف'}.docform .it td:nth-child(3)::before{content:'الوحدة'}.docform .it td:nth-child(4)::before{content:'الكمية'}.docform .it td:nth-child(5)::before{content:'السعر'}.docform .it td:nth-child(6)::before{content:'ضريبة %'}.docform .it td:nth-child(7)::before{content:'الإجمالي'}
+  .docform .it :is(input,select){width:100%!important;height:44px;border-radius:14px}
+  .docform .it .lt-tot{min-height:64px}.docform .it .icon-btn{width:44px;height:44px}
 }
 
 </style>
@@ -893,6 +972,8 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
   <span class="pill warn" id="lock-chip" hidden></span>
   <div class="conn"><span class="dot" id="conn-dot"></span><span id="conn-text">جارٍ الاتصال…</span></div>
   <div class="seg" role="group" aria-label="المظهر"><button type="button" data-skin-set="light" aria-pressed="true">فاتح</button><button type="button" data-skin-set="dark" aria-pressed="false">داكن</button></div>
+  <button type="button" id="tool-btn" aria-label="الأدوات والنسخ الاحتياطي" title="الأدوات والنسخ الاحتياطي" aria-expanded="false" aria-controls="toolbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><i id="tool-dot"></i></button>
+  <div id="toolbox" hidden></div>
 </header>
 <div class="bk-banner" id="bk-banner" hidden><span>💾</span><span id="bk-text"></span><span class="spacer"></span><button type="button" class="btn sm primary" id="bk-now">تنزيل نسخة الآن</button><button type="button" class="btn sm ghost" id="bk-hide">لاحقاً</button></div>
 
@@ -980,7 +1061,7 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
             <button class="btn ghost" id="btn-copyday">نسخ القيد</button>
             <button class="btn ghost" id="btn-astable" type="button">عرض الجدول</button>
             <span class="spacer"></span>
-            <p class="hint">الصق من Excel مباشرة: قف على الخانة ثم <kbd>Ctrl</kbd>+<kbd>V</kbd>. ترتيب الأعمدة: الاسم، مدين، دائن، المرجع، البيان، التاريخ. <kbd>Enter</kbd> ينزل للسطر التالي.</p>
+            <p class="hint">الصق من Excel مباشرة: قف على الخانة ثم <kbd>Ctrl</kbd>+<kbd>V</kbd>. ترتيب الأعمدة: الاسم، مدين، دائن، المرجع، البيان، التاريخ. <kbd>Enter</kbd> ينزل للسطر التالي. الأسهم <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> تنقلك بين الخانات، و<kbd>F2</kbd> يحرّك المؤشر داخل النص.</p>
           </div>
         </div>
         <aside class="jside" id="jside">
@@ -1084,7 +1165,7 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
 
   <section id="view-docs" hidden>
     <div class="view-head"><h2><span class="badge" style="background:var(--teal)"><svg class="i"><use href="#i-journal"/></svg></span>الفواتير والسندات</h2><p>فواتير المبيعات والمشتريات وسندات القبض والصرف. كل مستند يُرحَّل تلقائياً كقيد في الدفتر على حسابات العملاء والموردين والصندوق، ويظهر في الكشوف والأرصدة.</p></div>
-    <div class="seg" id="docs-tabs" role="tablist" style="margin-bottom:14px;flex-wrap:wrap"></div>
+    <div class="chips" id="docs-tabs"></div>
     <div id="docs-main"></div>
   </section>
 
@@ -1199,7 +1280,7 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
     <div class="view-head">
       <h2><span class="badge" style="background:var(--teal)"><svg class="i"><use href="#i-accounts"/></svg></span>الموردون والحسابات</h2>
     </div>
-    <div class="kpis" id="acc-kpis"></div>
+    <div class="jgroup kp" id="acc-kpis"></div>
     <form class="addform" id="addform">
       <input id="new-acc-name" placeholder="اسم المورد أو الحساب الجديد" aria-label="اسم الحساب الجديد" required>
       <select id="new-acc-type" class="sorter" aria-label="نوع الحساب"><option>مورد</option><option>عميل</option><option>حساب جانبي</option><option>بنك وصندوق</option></select>
@@ -1210,6 +1291,7 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
       <input type="search" class="search" id="acc2-search" placeholder="بحث في الحسابات…" aria-label="بحث في الحسابات">
     </div>
     <div class="chips" id="acc2-typechips"></div>
+    <div id="acc-list"></div>
     <div class="gridwrap">
       <table class="lt atable">
         <thead><tr><th>اسم الحساب</th><th style="width:140px">النوع</th><th style="width:140px">الجوال</th><th style="width:190px">ملاحظات</th><th style="width:110px">آخر حركة</th><th class="n" style="width:80px">الحركات</th><th class="n" style="width:170px">الرصيد</th><th style="width:160px"></th></tr></thead>
@@ -3896,15 +3978,22 @@ function openLine(i,pre){
 }
 /* الشريط العائم: أعلى الصفحة على الكمبيوتر وأسفلها على الجوال */
 function placeChrome(){ const m=jMobile.matches, top=$('header.top'), side=$('#side'), bar=$('#tabbar'), seg=$('[data-skin-set]').parentElement, dock=$('#desk-dock'), pill=$('#cloud-pill');
-  if(m){ $('.app').appendChild(bar); side.append(seg); if(dock) side.append(dock); }
-  else { $('#top-title').after(bar); top.append(seg); if(dock) document.body.append(dock); }
-  if(pill) top.append(pill); const vp=$('#vPill'); if(vp) (m?side:document.body).append(vp); }
+  if(m){ $('.app').appendChild(bar); side.append(seg); if(dock) side.append(dock); toggleTools(false); }
+  else { $('#top-title').after(bar); top.append(seg); if(dock) $('#toolbox').append(dock); }
+  if(pill) top.append(pill); top.append($('#tool-btn')); const vp=$('#vPill');
+  if(vp){ if(m) side.append(vp); else $('#toolbox').prepend(vp); if(!vp._obs){ vp._obs=new MutationObserver(toolDot); vp._obs.observe(vp,{childList:true}); } toolDot(); } }
+/* الأدوات والنسخ الاحتياطي في زر واحد أعلى الصفحة، ونقطته بلون حالة النسخ */
+function toolDot(){ const i=$('#vPill>i'), t=$('#vPill>span'); if(!i) return; $('#tool-dot').style.background=i.style.background; $('#tool-btn').title='الأدوات · '+(t?t.textContent:''); }
+function toggleTools(on){ $('#toolbox').hidden=!on; $('#tool-btn').setAttribute('aria-expanded',on); }
 function toggleMore(on){ if(on) placeChrome(); $('#side').classList.toggle('open',on); $('#sidebk').classList.toggle('show',on); $('#tab-more').setAttribute('aria-expanded',on); }
-function syncTabs(v){ for(const x of ['home','journal','balances','ledger']) document.body.classList.toggle('v-'+x,v===x); const t={home:'home',journal:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
+function syncTabs(v){ for(const x of ['home','journal','balances','ledger','accounts','docs']) document.body.classList.toggle('v-'+x,v===x); const t={home:'home',journal:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
   document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{ if(b.dataset.tab===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
+$('#tool-btn').onclick=()=>{ if($('#toolbox').hidden) placeChrome(); toggleTools($('#toolbox').hidden); };
+document.addEventListener('click',e=>{ if(!$('#toolbox').hidden&&!e.target.closest('#tool-btn')&&(!e.target.closest('#toolbox')||e.target.closest('button,#vPill'))) toggleTools(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#toolbox').hidden){ toggleTools(false); $('#tool-btn').focus(); } });
 $('#tab-more').onclick=()=>toggleMore(!$('#side').classList.contains('open'));
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#side').classList.contains('open')){ toggleMore(false); $('#tab-more').focus(); } });
-document.addEventListener('DOMContentLoaded',()=>setTimeout(placeChrome,0)); placeChrome();
+document.addEventListener('DOMContentLoaded',()=>{ setTimeout(placeChrome,0); setTimeout(placeChrome,1800); }); placeChrome();
 function renderStatus(){
   $('#jbar-day').hidden=!!curPage; $('#jbar-page').hidden=!curPage; $('#jside').hidden=!!curPage;
   $('#jv-title').textContent = curPage ? 'صفحة قيود' : 'قيد اليوم';
@@ -3964,16 +4053,26 @@ jt.addEventListener('blur',e=>{
 },true);
 jt.addEventListener('focusout',()=>setTimeout(renderJAlert,0));
 function appendRows(from){ const tb=$('#jt-body'); let h=''; for(let i=from;i<draft.length;i++) h+=rowHTML(draft[i],i); tb.insertAdjacentHTML('beforeend',h); }
+/* التنقل مثل Excel: الأسهم تنقلك بين الخانات. F2 أو نقرة ثانية على الخانة لتحريك المؤشر داخل النص، وEsc يرجعك للتنقل */
+let cellEdit=false, cellTyped=false;
+const suggesting=v=>{ v=normName(v); return !!v&&cellTyped&&![...accounts.values()].some(a=>normName(a.name)===v)&&[...accounts.values()].some(a=>normName(a.name).includes(v)); };
+jt.addEventListener('focusin',e=>{ const c=e.target.dataset.c; cellEdit=cellTyped=false; if(c==null) delete $('#jt').dataset.col; else $('#jt').dataset.col=c; });
+jt.addEventListener('focusout',()=>{ delete $('#jt').dataset.col; });
+jt.addEventListener('input',()=>{ cellTyped=true; });
+jt.addEventListener('mousedown',e=>{ if(e.target.dataset.c&&e.target===document.activeElement) cellEdit=true; });
 jt.addEventListener('keydown',e=>{
-  const inp=e.target; if(!inp.dataset.c) return;
-  if(e.key==='Enter'){ e.preventDefault(); const i=+inp.closest('tr').dataset.i; focusCell(i+(e.shiftKey?-1:1), +inp.dataset.c); }
-  else if(e.key==='ArrowDown' && inp.dataset.c!=='0'){ e.preventDefault(); focusCell(+inp.closest('tr').dataset.i+1,+inp.dataset.c); }
-  else if(e.key==='ArrowUp' && inp.dataset.c!=='0'){ e.preventDefault(); focusCell(+inp.closest('tr').dataset.i-1,+inp.dataset.c); }
+  const inp=e.target; if(!inp.dataset.c||e.isComposing) return; const i=+inp.closest('tr').dataset.i, c=+inp.dataset.c;
+  if(e.key==='F2'){ e.preventDefault(); cellEdit=!cellEdit; if(cellEdit){ const n=inp.value.length; inp.setSelectionRange(n,n); } else inp.select(); return; }
+  if(e.key==='Escape'){ cellEdit=false; inp.select(); return; }
+  if(e.key==='Enter'){ e.preventDefault(); focusCell(i+(e.shiftKey?-1:1),c); return; }
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(c===0&&suggesting(inp.value)) return; e.preventDefault(); focusCell(i+(e.key==='ArrowDown'?1:-1),c); }
+  else if(!cellEdit&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){ e.preventDefault(); const n=c+(e.key==='ArrowLeft'?1:-1); if(n>=0&&n<COLS.length) focusCell(i,n); }
 });
-function focusCell(i,c){ if(i<0) return; if(i>=draft.length){ const b=draft.length; for(let k=b;k<=i;k++) draft.push(blankRow()); appendRows(b); } const el=$('#jt-body').querySelector(`tr[data-i="${i}"] input[data-c="${c}"]`); if(el){ el.focus(); el.select?.(); } }
-jt.addEventListener('click',e=>{ const g=e.target.closest('[data-goacc]'); if(g){ const id=findAcc(draft[+g.dataset.goacc].acc); if(id) openLedger(id); return; } const b=e.target.closest('[data-del]'); if(!b) return; draft.splice(+b.dataset.del,1); ensureTail(); markDirty(); renderJournal(); });
+function focusCell(i,c){ if(i<0) return; if(i>=draft.length){ if(jt.classList.contains('lk')) return; const b=draft.length; for(let k=b;k<=i;k++) draft.push(blankRow()); appendRows(b); } const el=$('#jt-body').querySelector(`tr[data-i="${i}"] input[data-c="${c}"]`); if(el){ el.focus({preventScroll:true}); el.select?.(); el.scrollIntoView({block:'nearest',inline:'nearest'}); } }
+jt.addEventListener('click',e=>{ const g=e.target.closest('[data-goacc]'); if(g){ const id=findAcc(draft[+g.dataset.goacc].acc); if(id) openLedger(id); return; } const b=e.target.closest('[data-del]'); if(!b||jt.classList.contains('lk')) return; draft.splice(+b.dataset.del,1); ensureTail(); markDirty(); renderJournal(); });
 jt.addEventListener('paste',e=>{
-  const inp=e.target; if(!inp.dataset||!inp.dataset.c) return;
+  const inp=e.target; if(!inp.dataset||!inp.dataset.c||inp.readOnly) return;
   const txt=(e.clipboardData||window.clipboardData).getData('text/plain'); if(!txt) return;
   if(!txt.includes('\t') && !/\r?\n./.test(txt.trim())) return; // single value: normal paste
   e.preventDefault();
@@ -4086,7 +4185,7 @@ $('#acc-sort').addEventListener('change',e=>{accSort=e.target.value; renderLedge
 $('#acclist').addEventListener('click',e=>{ const b=e.target.closest('[data-acc]'); if(!b) return; ledgerAcc=b.dataset.acc; lf={from:'',to:'',q:'',side:''}; stmOpen=true; stmMax=200; renderLedgerSide(); renderLedger(); if(jMobile.matches) scrollTo({top:0}); });
 /* على الجوال: القائمة أولاً ثم الكشف في شاشة مستقلة مع زر رجوع */
 let stmOpen=false, stmMax=200;
-jMobile.addEventListener('change',()=>{ renderHome(); renderLedger(); });
+jMobile.addEventListener('change',()=>{ renderHome(); renderLedger(); renderAccounts(); if(!$('#view-docs').hidden) renderDocs(); });
 function stmList(rows,open,di){
   const all=[...rows].reverse(), shown=all.slice(0,stmMax);
   return `<div class="jlist-h"><b>الحركات</b><span>${linesN(rows.length)} · الأحدث أولاً</span></div><div class="jgroup" id="stm-list">${shown.map(r=>{ const k=+r.debit?'dr':'cr', inv=(OM.m[ordKey(r.ref)]||{}).inv||'';
@@ -4219,12 +4318,16 @@ let confirmDel=null, acc2Type='';
 function renderAccounts(){
   const bal=balances(); const body=$('#acc-body');
   let owe=0, due=0, sup=0; for(const [id,a] of accounts){ const b=bal.get(id)?.bal||0; if(b<0) owe+=-b; else due+=b; if(a.type==='مورد') sup++; }
-  $('#acc-kpis').innerHTML=`<div class="kpi"><span>أرصدة دائنة (مستحقة عليكم)</span><b class="neg">${fmt(owe)}</b></div><div class="kpi"><span>أرصدة مدينة (مستحقة لكم)</span><b class="pos">${fmt(due)}</b></div><div class="kpi"><span>عدد الحسابات</span><b>${accounts.size}</b> <small style="color:var(--muted)">منها ${sup} مورد</small></div>`;
+  $('#acc-kpis').innerHTML=dkCard('أرصدة دائنة',fmt(owe),'مستحقة عليكم','cr')+dkCard('أرصدة مدينة',fmt(due),'مستحقة لكم','dr')+dkCard('الحسابات',String(accounts.size),'منها '+sup+' مورد');
   typeChips($('#acc2-typechips'), acc2Type, t=>{acc2Type=t; renderAccounts();});
-  if(!accounts.size){ body.innerHTML='<tr><td colspan="8"><div class="empty">لا حسابات بعد. أضف أول مورد أو عميل من الأعلى.</div></td></tr>'; return; }
+  const ml=$('#acc-list'); ml.innerHTML='';
+  if(!accounts.size){ ml.innerHTML='<div class="jgroup"><p class="jempty">لا حسابات بعد. أضف أول مورد أو عميل من الأعلى.</p></div>'; body.innerHTML='<tr><td colspan="8"><div class="empty">لا حسابات بعد. أضف أول مورد أو عميل من الأعلى.</div></td></tr>'; return; }
   const q=normName($('#acc2-search').value);
   const list=[...accounts.entries()].filter(([,a])=>(!q||normName(a.name).includes(q)||normName(a.phone).includes(q)||normName(a.notes).includes(q))&&(!acc2Type||(a.type||'أخرى')===acc2Type));
-  if(!list.length){ body.innerHTML='<tr><td colspan="8"><div class="empty" style="padding:24px">لا حسابات تطابق البحث</div></td></tr>'; return; }
+  if(!list.length){ ml.innerHTML='<div class="jgroup"><p class="jempty">لا حسابات تطابق البحث</p></div>'; body.innerHTML='<tr><td colspan="8"><div class="empty" style="padding:24px">لا حسابات تطابق البحث</div></td></tr>'; return; }
+  if(jMobile.matches){ const g=new Map(); [...list].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ar')).forEach(x=>{ const t=x[1].type||'أخرى'; g.has(t)?g.get(t).push(x):g.set(t,[x]); });
+    const ix=t=>{ const i=TYPES.indexOf(t); return i<0?99:i; };
+    ml.innerHTML=[...g].sort((a,b)=>ix(a[0])-ix(b[0])).map(([t,l])=>`<h3 class="gh">${esc(t)} <small>${l.length}</small></h3><div class="jgroup">${l.map(([id,a])=>`<button type="button" class="jline" data-id="${id}">${balInner({...a,type:a.phone||''},bal.get(id)||{bal:0})}</button>`).join('')}</div>`).join(''); body.innerHTML=''; return; }
   body.innerHTML=list.sort((a,b)=>(TYPES.indexOf(a[1].type)-TYPES.indexOf(b[1].type))||a[1].name.localeCompare(b[1].name,'ar')).map(([id,a])=>{ const e=bal.get(id)||{bal:0,n:0,last:''};
     return `<tr data-id="${id}"><td><input value="${esc(a.name)}" data-f="name" aria-label="اسم الحساب"></td>
       <td><select data-f="type" aria-label="النوع">${TYPES.map(t=>`<option ${t===a.type?'selected':''}>${t}</option>`).join('')}</select></td>
@@ -4235,19 +4338,37 @@ function renderAccounts(){
       <td style="white-space:nowrap">${e.n? `<button class="btn ghost" data-open="${id}">الكشف</button><button class="btn ghost" data-find="${id}">الحركات</button>` : (confirmDel===id?`<button class="btn danger" data-delacc="${id}">تأكيد الحذف</button>`:`<button class="btn ghost danger" data-askdel="${id}">حذف</button>`)}</td></tr>`; }).join('');
 }
 $('#acc2-search').addEventListener('input',()=>renderAccounts());
-$('#acc-body').addEventListener('change',async e=>{
-  const el=e.target; const id=el.closest('tr')?.dataset.id; if(!id||!db) return; const f=el.dataset.f; const v=el.value.trim(); if(!f) return;
-  if(f==='name'&&!v){ el.value=accounts.get(id).name; return; }
-  if(f==='name'){ const other=findAcc(v); if(other&&other!==id&&normName(accounts.get(other).name)===normName(v)){ el.value=accounts.get(id).name; toast('يوجد حساب بنفس الاسم'); return; } }
-  try{ await db.doc('accounts/'+id).update({[f]:v}); accounts.get(id)[f]=v; renderAccOptions(); fillSearchSelects(); renderLedgerSide(); renderLedger(); toast('حُفظ التعديل'); if(f==='name') loadDraftKeep(); }catch(err){ toast(writeErr(err)); }
-});
+async function saveAccField(id,el){
+  if(!id||!db) return false; const f=el.dataset.f; const v=el.value.trim(); if(!f) return false;
+  if(f==='name'&&!v){ el.value=accounts.get(id).name; return false; }
+  if(f==='name'){ const other=findAcc(v); if(other&&other!==id&&normName(accounts.get(other).name)===normName(v)){ el.value=accounts.get(id).name; toast('يوجد حساب بنفس الاسم'); return false; } }
+  try{ await db.doc('accounts/'+id).update({[f]:v}); accounts.get(id)[f]=v; renderAccOptions(); fillSearchSelects(); renderLedgerSide(); renderLedger(); toast('حُفظ التعديل'); if(f==='name') loadDraftKeep(); return true; }catch(err){ toast(writeErr(err)); return false; }
+}
+$('#acc-body').addEventListener('change',e=>saveAccField(e.target.closest('tr')?.dataset.id,e.target));
+async function delAcc(id){ if(!db) return; try{ await db.doc('accounts/'+id).delete(); accounts.delete(id); confirmDel=null; renderAll(); toast('حُذف الحساب'); }catch(err){ toast(writeErr(err)); } }
+/* بطاقة الحساب على الجوال */
+$('#acc-list').addEventListener('click',e=>{ const b=e.target.closest('[data-id]'); if(b) openAcc(b.dataset.id); });
+function openAcc(id){
+  const a=accounts.get(id); if(!a) return; const n=balances().get(id)?.n||0;
+  const box=eModal(`<div class="mh"><h2>${esc(a.name)}</h2><button type="button" class="jx" id="ac-x" aria-label="إغلاق">×</button></div><form novalidate>
+    <label>اسم الحساب<input data-f="name" value="${esc(a.name)}" autocomplete="off"></label>
+    <label>النوع<select data-f="type">${[...new Set([...TYPES,a.type].filter(Boolean))].map(t=>`<option ${t===a.type?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+    <label>الجوال<input data-f="phone" value="${esc(a.phone||'')}" inputmode="tel" autocomplete="off"></label>
+    <label>ملاحظات<input data-f="notes" value="${esc(a.notes||'')}" autocomplete="off"></label>
+    <button type="submit" class="btn primary">حفظ</button>
+    <div class="row">${n?'<button type="button" class="btn" id="ac-led" style="flex:1">كشف الحساب</button><button type="button" class="btn" id="ac-find" style="flex:1">الحركات</button>':'<button type="button" class="btn danger" id="ac-del" style="flex:1">حذف الحساب</button>'}</div></form>`);
+  box.classList.add('jsheet'); const q=x=>box.querySelector(x); q('#ac-x').onclick=closeModal;
+  if(n){ q('#ac-led').onclick=()=>{ closeModal(); openLedger(id); }; q('#ac-find').onclick=()=>{ closeModal(); searchFor({acc:id}); }; }
+  else q('#ac-del').onclick=async e=>{ const b=e.target; if(!b.dataset.ok){ b.dataset.ok=1; b.textContent='تأكيد الحذف'; return; } closeModal(); await delAcc(id); };
+  q('form').onsubmit=async e=>{ e.preventDefault(); for(const el of box.querySelectorAll('[data-f]')){ const f=el.dataset.f; if(el.value.trim()!==String(a[f]||'')&&!await saveAccField(id,el)) return; } closeModal(); renderAccounts(); };
+}
 function loadDraftKeep(){ if(!dirty) loadDraft(); }
 $('#acc-body').addEventListener('click',async e=>{
   const t=e.target;
   if(t.dataset.open){ openLedger(t.dataset.open); return; }
   if(t.dataset.find){ searchFor({acc:t.dataset.find}); return; }
   if(t.dataset.askdel){ confirmDel=t.dataset.askdel; renderAccounts(); return; }
-  if(t.dataset.delacc&&db){ try{ await db.doc('accounts/'+t.dataset.delacc).delete(); accounts.delete(t.dataset.delacc); confirmDel=null; renderAll(); toast('حُذف الحساب'); }catch(err){ toast(writeErr(err)); } }
+  if(t.dataset.delacc) delAcc(t.dataset.delacc);
 });
 $('#addform').addEventListener('submit',async e=>{
   e.preventDefault(); const n=$('#new-acc-name').value.trim(); if(!n) return;
@@ -4936,7 +5057,7 @@ const isLocked=d=>!!(LOCK.until&&d&&d<=LOCK.until);
 function applyLock(d){ LOCK={until:d?.until||''}; lockChip(); lockUI(); if($('#lk-state')) renderLockCard(); }
 function lockChip(){ const c=$('#lock-chip'); if(!c) return; c.hidden=!LOCK.until; c.textContent='🔒 مقفل حتى '+(LOCK.until||''); }
 function lockUI(){ const lk=!curPage&&isLocked(curDay); const b=$('#jt-body'), n=$('#lock-note'), s=$('#btn-save'); if(!b) return;
-  b.inert=lk; if(s) s.disabled=lk; if(n){ n.hidden=!lk; n.textContent='هذا اليوم ضمن فترة مقفلة (حتى '+LOCK.until+'). لا يمكن تعديله أو ترحيله. افتح الفترة من «النسخ والتصدير» إن لزم.'; } }
+  b.classList.toggle('lk',lk); b.querySelectorAll('input').forEach(x=>{ x.readOnly=lk; }); if(s) s.disabled=lk; if(n){ n.hidden=!lk; n.textContent='هذا اليوم ضمن فترة مقفلة (حتى '+LOCK.until+'). لا يمكن تعديله أو ترحيله. افتح الفترة من «النسخ والتصدير» إن لزم.'; } }
 function lockedIn(dates){ const bad=dates.find(isLocked); return bad||null; }
 function saveGate(){
   const ds=new Set(); if(!curPage) ds.add(curDay);
@@ -5071,19 +5192,27 @@ let docTab='sales', docF={q:'',st:'',from:'',to:''}, F=null;
 const stPill=r=>r.status==='cancelled'?'<span class="pill bad">ملغي</span>':'<span class="pill good">مرحّل</span>';
 function docRows(k){ const q=normName(docF.q); return Object.values(ERP[k]).filter(r=>{ if(docF.st==='x'&&r.status!=='cancelled') return false; if(docF.st==='ok'&&r.status==='cancelled') return false; if(docF.from&&r.date<docF.from) return false; if(docF.to&&r.date>docF.to) return false;
     if(q&&!normName([r.no,accName(r.party),r.driver,r.plate,r.extRef,r.desc,r.notes].join(' ')).includes(q)) return false; return true; }).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.no<b.no?1:-1)); }
+let docMax=200;
+/* أثر المستند على حساب الطرف: مدين أو دائن */
+const docSide=k=>['sales','drs','crp','pay'].includes(k)?'dr':'cr';
+function docList(k,list){ const sd=docSide(k), K=KINDS[k];
+  return `<div class="jgroup" id="doc-list">${list.slice(0,docMax).map(r=>{ const x=r.status==='cancelled', open=!x&&INVC(k)?openAmt(k,r):null, more=K.note?r.origNo&&'على '+r.origNo:bk(k)==='sales'?[r.driver,r.plate].filter(Boolean).join(' · '):bk(k)==='purch'?r.extRef&&'فاتورة '+r.extRef:[r.cash&&accName(r.cash),r.method].filter(Boolean).join(' · ');
+    return `<button type="button" class="jline ${x?'cx':''}" data-no="${esc(r.no)}"><span class="ja k-${sd}">${jArrow(sd)}</span><span class="t"><b>${esc(accName(r.party))}</b><small><bdi dir="ltr">${esc(r.no)}</bdi> · ${r.date}</small>${more?`<small>${esc(more)}</small>`:''}</span><span class="v"><bdi dir="ltr">${fmt(docAmount(k,r))}</bdi><small>${x?'<span class="k-bad">ملغي</span>':open===null?'مرحّل':open>0.004?'المتبقي <bdi dir="ltr">'+fmt(open)+'</bdi>':'مسدّدة'}</small></span></button>`; }).join('')||`<p class="jempty">لا ${K.pl}. اضغط «＋ ${K.t} جديد» لإنشاء أول مستند.</p>`}${list.length>docMax?`<button type="button" class="jline" id="doc-more"><span class="t"><b>عرض مستندات أقدم</b><small>المعروض ${docMax} من ${list.length}</small></span></button>`:''}</div>`; }
 function renderDocs(){ const host=$('#docs-main'); if(!host) return; const k=docTab, K=KINDS[k], list=docRows(k); const live=list.filter(r=>r.status!=='cancelled'); const tot=live.reduce((s,r)=>s+docAmount(k,r),0), vat=isInv(k)?live.reduce((s,r)=>s+docTotals(r.items).vat,0):0;
-  $('#docs-tabs').innerHTML=KORDER.map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${KINDS[x].pl} <small>${Object.keys(ERP[x]).length}</small></button>`).join('');
-  host.innerHTML=`<div class="grid g4" style="margin-bottom:12px"><div class="card dk"><span class="ico">≡</span><small>عدد ${K.pl}</small><b>${live.length}</b><i>${list.length-live.length?(list.length-live.length)+' ملغي':'بدون ملغي'}</i></div><div class="card dk good"><span class="ico">$</span><small>الإجمالي</small><b>${fmt(tot)}</b><i>بالفلاتر الحالية</i></div>${isInv(k)?`<div class="card dk"><span class="ico">٪</span><small>إجمالي الضريبة</small><b>${fmt(vat)}</b><i>${bk(k)==='sales'?'مخرجات':'مدخلات'}</i></div>`:''}<div class="card dk"><span class="ico">#</span><small>الرقم التالي</small><b style="font-size:17px">${peekNo(k)}</b><i><button type="button" class="lnk" data-go="seq">تعديل الترقيم</button></i></div></div>
+  $('#docs-tabs').innerHTML=KORDER.map(x=>`<button type="button" class="fchip" data-k="${x}" aria-pressed="${x===k}">${KINDS[x].pl} <small>${Object.keys(ERP[x]).length}</small></button>`).join('');
+  const chips=$('#docs-tabs'), cur=chips.querySelector('[aria-pressed="true"]'); if(jMobile.matches&&cur) chips.scrollLeft+=cur.getBoundingClientRect().left-chips.getBoundingClientRect().left-(chips.clientWidth-cur.offsetWidth)/2;
+  host.innerHTML=`<div class="jgroup kp">${dkCard(K.pl,String(live.length),list.length-live.length?(list.length-live.length)+' ملغي':'بدون ملغي')}${dkCard('الإجمالي',fmt(tot),'بالفلاتر الحالية',docSide(k))}${isInv(k)?dkCard('الضريبة',fmt(vat),bk(k)==='sales'?'مخرجات':'مدخلات'):''}<button type="button" class="jline" data-go="seq"><span class="t"><b>الرقم التالي</b><small>اضغط لتعديل الترقيم</small></span><span class="v"><bdi dir="ltr">${esc(peekNo(k))}</bdi></span></button></div>
    <div class="lfilters"><input type="search" id="df-q" placeholder="بحث بالرقم أو الاسم أو السائق" value="${esc(docF.q)}"><label>من <input type="date" id="df-from" value="${docF.from}"></label><label>إلى <input type="date" id="df-to" value="${docF.to}"></label><select id="df-st" class="sorter"><option value="">الكل</option><option value="ok" ${docF.st==='ok'?'selected':''}>المرحّلة</option><option value="x" ${docF.st==='x'?'selected':''}>الملغاة</option></select><span class="spacer"></span><button class="btn primary" id="df-new" type="button">＋ ${K.t} جديد</button></div>
-   <div class="gridwrap"><table class="lt"><thead><tr><th>الرقم</th><th>التاريخ</th><th>${K.party}</th>${KINDS[k].note?'<th>الفاتورة الأصلية</th>':bk(k)==='sales'?'<th>السائق / اللوحة</th>':bk(k)==='purch'?'<th>فاتورة المورد</th>':'<th>الحساب / الطريقة</th>'}<th class="n">${isInv(k)?'الإجمالي شامل الضريبة':'المبلغ'}</th>${INVC(k)?'<th class="n">المتبقي</th>':''}<th>الحالة</th><th></th></tr></thead><tbody>
+   ${jMobile.matches?docList(k,list):`<div class="gridwrap"><table class="lt"><thead><tr><th>الرقم</th><th>التاريخ</th><th>${K.party}</th>${KINDS[k].note?'<th>الفاتورة الأصلية</th>':bk(k)==='sales'?'<th>السائق / اللوحة</th>':bk(k)==='purch'?'<th>فاتورة المورد</th>':'<th>الحساب / الطريقة</th>'}<th class="n">${isInv(k)?'الإجمالي شامل الضريبة':'المبلغ'}</th>${INVC(k)?'<th class="n">المتبقي</th>':''}<th>الحالة</th><th></th></tr></thead><tbody>
    ${list.length?list.map(r=>`<tr class="${r.status==='cancelled'?'cx':''}" data-no="${esc(r.no)}"><td class="d"><b>${esc(r.no)}</b></td><td class="d">${r.date}</td><td>${esc(accName(r.party))}</td><td>${KINDS[k].note?esc(r.origNo||'—'):bk(k)==='sales'?esc([r.driver,r.plate].filter(Boolean).join(' · ')||'—'):bk(k)==='purch'?esc(r.extRef||'—'):esc((r.cash?accName(r.cash):'')+' · '+(r.method||''))}</td><td class="r">${fmt(docAmount(k,r))}</td>${INVC(k)?`<td class="r">${r.status==='cancelled'?'—':fmt(openAmt(k,r))}</td>`:''}<td>${stPill(r)}</td><td class="acts2"><button class="btn sm" data-a="view" type="button">${r.status==='cancelled'?'عرض':'تعديل'}</button><button class="btn sm" data-a="print" type="button">طباعة</button>${r.status==='cancelled'?'':'<button class="btn sm bad" data-a="cancel" type="button">إلغاء</button>'}</td></tr>`).join(''):`<tr><td colspan="8"><div class="empty" style="padding:26px"><b>لا ${K.pl}</b>اضغط «＋ ${K.t} جديد» لإنشاء أول مستند.</div></td></tr>`}
-   </tbody></table></div>`;
+   </tbody></table></div>`}`;
   $('#df-q').oninput=e=>{ docF.q=e.target.value; clearTimeout(renderDocs.t); renderDocs.t=setTimeout(()=>{ renderDocs(); const s=$('#df-q'); s.focus(); s.setSelectionRange(s.value.length,s.value.length); },250); };
   $('#df-from').onchange=e=>{docF.from=e.target.value;renderDocs();}; $('#df-to').onchange=e=>{docF.to=e.target.value;renderDocs();}; $('#df-st').onchange=e=>{docF.st=e.target.value;renderDocs();};
   $('#df-new').onclick=()=>openDocForm(k);
-  host.querySelector('tbody').onclick=e=>{ const b=e.target.closest('[data-a]'), tr=e.target.closest('tr[data-no]'); if(!tr) return; const no=tr.dataset.no; const a=b?b.dataset.a:'view'; if(a==='view') openDocForm(k,no); else if(a==='print'){ PR.doc={k,no}; openPreview('doc'); } else if(a==='cancel') cancelDoc(k,no); };
+  const dm=$('#doc-more'); if(dm) dm.onclick=()=>{ docMax+=200; renderDocs(); };
+  host.querySelector('tbody,#doc-list').onclick=e=>{ const b=e.target.closest('[data-a]'), tr=e.target.closest('[data-no]'); if(!tr) return; const no=tr.dataset.no; const a=b?b.dataset.a:'view'; if(a==='view') openDocForm(k,no); else if(a==='print'){ PR.doc={k,no}; openPreview('doc'); } else if(a==='cancel') cancelDoc(k,no); };
 }
-$('#docs-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(b){ docTab=b.dataset.k; renderDocs(); } });
+$('#docs-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-k]'); if(b){ docTab=b.dataset.k; docMax=200; renderDocs(); } });
 const newItem=()=>({pid:'',name:'',unit:'',qty:'',price:'',vat:+ERP.cfg.vat||0,auto:true});
 function itemPrice(k,pid,party){ const p=ERP.prod[pid]; if(!p) return ''; return bk(k)==='sales'?((p.prices&&p.prices[party]!=null&&p.prices[party]!=='')?p.prices[party]:p.price):p.cost; }
 function openDocForm(k,no){
@@ -5108,13 +5237,14 @@ function openDocForm(k,no){
       <label class="f"><span>المبلغ</span><input id="f-amount" class="num" inputmode="decimal" value="${esc(rec?.amount||'')}"></label>
       <label class="f"><span>طريقة الدفع</span><select id="f-method">${['نقداً','تحويل بنكي','شيك','مدى / شبكة'].map(m=>`<option ${rec?.method===m?'selected':''}>${m}</option>`).join('')}</select></label>
      </div><label class="f" style="margin-top:10px"><span>البيان</span><input id="f-desc" value="${esc(rec?.desc||'')}" placeholder="مثال: دفعة من الحساب"></label><div class="hint" id="f-words" style="margin-top:8px"></div><div id="f-alloc"></div>`;
-  const box=eModal(`<div class="mh"><h2>${cancelled?'عرض':no?'تعديل':'إنشاء'} ${K.t}${no?' '+esc(no):''}${cancelled?' <span class="pill bad">ملغي</span>':''}</h2><button type="button" class="btn ghost" id="f-x" aria-label="إغلاق">✕</button></div><div class="mb">${hdr}</div><div class="mf"><button type="button" class="btn primary" id="f-save" ${cancelled?'disabled':''}>${no?'حفظ التعديل':'حفظ وترحيل'}</button>${no?'<button type="button" class="btn" id="f-print">طباعة</button>':''}<button type="button" class="btn ghost" id="f-cancel">إغلاق</button></div>`,true);
+  const box=eModal(`<div class="mh"><h2>${cancelled?'عرض':no?'تعديل':'إنشاء'} ${K.t}${no?' '+esc(no):''}${cancelled?' <span class="pill bad">ملغي</span>':''}</h2><button type="button" class="btn ghost" id="f-x" aria-label="إغلاق">✕</button></div><div class="mb">${hdr}</div><div class="mf"><button type="button" class="btn primary" id="f-save" ${cancelled?'disabled':''}>${no?'حفظ التعديل':'حفظ وترحيل'}</button>${no?'<button type="button" class="btn" id="f-print">طباعة</button>':''}${no&&!cancelled?'<button type="button" class="btn danger" id="f-void">إلغاء المستند</button>':''}<button type="button" class="btn ghost" id="f-cancel">إغلاق</button></div>`,true);
   if(cancelled) box.querySelectorAll('input,select').forEach(x=>x.disabled=true);
   const upTot=()=>{ if(!inv){ const a=pn_($('#f-amount').value); $('#f-words').textContent=a>0?'المبلغ كتابةً: '+tafqeet(a):''; return; } const t=docTotals(F.items.map(x=>({qty:pn_(x.qty),price:pn_(x.price),vat:pn_(x.vat)}))); $('#t-net').textContent=fmt(t.net); $('#t-vat').textContent=fmt(t.vat); $('#t-tot').textContent=fmt(t.tot); };
   upTot();
   $('#f-x').onclick=$('#f-cancel').onclick=closeModal;
   const pn=(sid,iid)=>{ $(sid).onchange=()=>{ $(iid).hidden=$(sid).value!=='__new'; if(!$(iid).hidden) $(iid).focus(); }; };
   pn('#f-party','#f-party-new'); if(!inv) pn('#f-cash','#f-cash-new');
+  box.classList.add('docform'); if($('#f-void')) $('#f-void').onclick=()=>cancelDoc(k,no);
   if($('#f-print')) $('#f-print').onclick=()=>{ PR.doc={k,no}; openPreview('doc'); };
   if(inv){
     const repriceAll=()=>{ const party=$('#f-party').value; F.items.forEach(it=>{ if(it.pid&&it.auto){ const p=itemPrice(k,it.pid,party); if(p!=='') it.price=p; } }); $('#f-items').innerHTML=F.rowsHTML(); upTot(); };
