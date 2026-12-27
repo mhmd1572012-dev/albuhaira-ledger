@@ -20,7 +20,29 @@
   var device = nget(K.device);
   if (!device) { device = Math.random().toString(36).slice(2) + Date.now().toString(36); try { nset(K.device, device); } catch (e) {} }
   var synced = function (k) { return typeof k === 'string' && k.indexOf(CFG.prefix) === 0; };
-  var localKeys = function () { var a = []; for (var i = 0; i < LS.length; i++) { var k = N.key.call(LS, i); if (synced(k)) a.push(k); } return a; };
+
+  /* ---------- المنشآت ----------
+     المنشأة الأساسية (المعرّف '') تبقى مفاتيحها كما كانت: clean1:…
+     ولكل منشأة أخرى مفاتيح مستقلة: clean1@المعرّف:…  والبرنامج لا يرى إلا مفاتيح المنشأة المفتوحة.
+     بطاقة كل منشأة (اسمها وحالتها) في cloud-ent:المعرّف */
+  var REG = 'cloud-ent:', E = { cur: 'cloud:ent', has: 'cloud:has:' }, ROWS = 1000;
+  var sget = function (k) { try { return N.get.call(sessionStorage, k); } catch (e) { return null; } };
+  var sset = function (k, v) { try { N.set.call(sessionStorage, k, v); } catch (e) {} };
+  var srem = function (k) { try { N.rem.call(sessionStorage, k); } catch (e) {} };
+  /* نافذة داخل البرنامج: الصفحة الأصلية وحدها ترفع إلى السحابة */
+  var host = null; try { if (window.parent !== window && window.parent.BuhairaCloud && window.parent.BuhairaCloud.mark) host = window.parent.BuhairaCloud; } catch (e) {}
+  var ENT = host ? host.ent() : (sget(E.cur) == null ? (nget(E.cur) || '') : sget(E.cur));
+  var pfx = function (id) { return id ? 'clean1@' + id + ':' : CFG.prefix; };
+  var phys = function (k) { return ENT && synced(k) ? pfx(ENT) + k.slice(CFG.prefix.length) : k; };
+  /* المفتاح كما يعرفه البرنامج، أو '' إن كان لمنشأة غير المفتوحة */
+  var logical = function (k) { k = String(k || ''); if (k.indexOf('clean1') !== 0) return k; var p = pfx(ENT); return k.indexOf(p) === 0 ? CFG.prefix + k.slice(p.length) : ''; };
+  var entOf = function (k) { var m = /^clean1@([a-z0-9]+):/.exec(k); return m ? m[1] : synced(k) ? '' : null; };
+  var lastKey = function (id) { return K.last + (id ? ':' + id : ''); };
+  var allKeys = function (f) { var a = []; for (var i = 0; i < LS.length; i++) { var k = N.key.call(LS, i); if (f(k)) a.push(k); } return a; };
+  var localKeys = function (id) { return allKeys(function (k) { return entOf(k) === (id === undefined ? ENT : id); }); };
+  /* عند تغيّر صاحب الحساب أو الخروج: لا يبقى على الجهاز شيء من أي منشأة */
+  function wipe() { allKeys(function (k) { return entOf(k) !== null || k.indexOf(REG) === 0 || k.indexOf(E.has) === 0 || k.indexOf(K.last) === 0 || k === E.cur || k === K.pending; }).forEach(nrem); pending = {}; lastSync = EPOCH; ENT = ''; srem(E.cur); }
+  var EPOCH = '1970-01-01T00:00:00Z';
 
   /* ---------- الجلسة ---------- */
   function getSession() { return jget(K.session, null); }
@@ -83,13 +105,12 @@
   /* ---------- الرفع ---------- */
   var pending = jget(K.pending, {}) || {};
   /* قائمة الانتظار مشتركة بين كل التبويبات: ندمجها عند الكتابة ولا نحذف منها إلا ما رُفع فعلاً */
-  var savePending = function (done) { var a = jget(K.pending, {}) || {}; Object.keys(pending).forEach(function (k) { a[k] = 1; }); (done || []).forEach(function (k) { delete a[k]; }); jset(K.pending, a); };
-  /* نافذة داخل البرنامج: الصفحة الأصلية وحدها ترفع إلى السحابة */
-  var host = null; try { if (window.parent !== window && window.parent.BuhairaCloud && window.parent.BuhairaCloud.mark) host = window.parent.BuhairaCloud; } catch (e) {}
-  var lastSync = nget(K.last) || '1970-01-01T00:00:00Z';
-  var bumpLast = function (t) { if (t && t > lastSync) { lastSync = t; try { nset(K.last, t); } catch (e) {} } };
+  var savePending = function (done) { var a = jget(K.pending, {}) || {}; Object.keys(pending).forEach(function (k) { a[k] = pending[k]; }); (done || []).forEach(function (k) { delete a[k]; }); jset(K.pending, a); };
+  var lastSync = nget(lastKey(ENT)) || EPOCH;
+  var bumpLast = function (t) { if (t && t > lastSync) { lastSync = t; try { nset(lastKey(ENT), t); } catch (e) {} } };
   var flushT = null, flushing = null, backoff = 2000, status = 'ok', statusMsg = '';
-  function mark(k) { if (host) return host.mark(k); pending[k] = 1; savePending(); schedule(1200); setStatus('dirty'); }
+  /* 1 = كُتب، 'd' = حُذف. لا يُحذف من السحابة إلا ما حذفه البرنامج صراحة، فقد يغيب المفتاح لأن نسخته المحلية أُزيلت */
+  function mark(k, del) { if (host) return host.mark(k, del); pending[k] = del ? 'd' : 1; savePending(); schedule(1200); setStatus('dirty'); }
   function schedule(ms) { clearTimeout(flushT); flushT = setTimeout(flush, ms); }
   function flush() {
     if (flushing) return flushing;
@@ -99,7 +120,7 @@
     var s = getSession(); if (!s) { setStatus('auth'); return Promise.resolve(); }
     setStatus('saving');
     var ups = [], dels = [];
-    keys.forEach(function (k) { var v = nget(k); if (v == null) dels.push(k); else ups.push({ owner: s.user.id, key: k, value: v, device: device }); });
+    keys.forEach(function (k) { var v = nget(k); if (v == null) { if (pending[k] === 'd' && (!entOf(k) || nget(E.has + entOf(k)))) dels.push(k); } else ups.push({ owner: s.user.id, key: k, value: v, device: device }); });
     var jobs = [];
     if (ups.length) jobs.push(rest(CFG.table + '?on_conflict=owner,key', { method: 'POST', body: JSON.stringify(ups),
       headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } })
@@ -135,28 +156,52 @@
   }
 
   /* ---------- التنزيل ---------- */
-  function pullAll() {
-    return rest(CFG.table + '?select=key,value,updated_at').then(function (rows) {
-      var have = {};
-      (rows || []).forEach(function (r) { have[r.key] = r.value; }); stLegacy(have);
-      (rows || []).forEach(function (r) { if (!pending[r.key]) nset(r.key, r.value); bumpLast(r.updated_at); });
-      localKeys().forEach(function (k) { if (have[k] === undefined && !pending[k]) nrem(k); });
-      return (rows || []).length;
+  function rows(q) { var out = []; var next = function (o) { return rest(CFG.table + '?' + q + '&order=key.asc&limit=' + ROWS + '&offset=' + o).then(function (r) { r = r || []; out = out.concat(r); return r.length === ROWS ? next(o + ROWS) : out; }); }; return next(0); }
+  var like = function (p) { return 'select=key,value,updated_at&key=like.' + encodeURIComponent(p + '*'); };
+  var starts = function (p) { return function (r) { return r.key.indexOf(p) === 0; }; };
+  /* القائمة كاملة أولاً ثم قيم المنشأة المفتوحة وحدها، ولا يُحذف شيء محلياً إلا بعد التأكد من وصول كل ما في القائمة */
+  function pullAll(again) {
+    return rows('select=key,updated_at').then(function (list) {
+      if (ENT && !list.some(starts(REG + ENT)) && !pending[REG + ENT] && !list.some(starts(pfx(ENT)))) { ENT = ''; lastSync = nget(lastKey('')) || EPOCH; }
+      var P = pfx(ENT);
+      return Promise.all([rows(like(P)), rows(like(REG))]).then(function (a) {
+        var vals = a[0].filter(starts(P)), reg = a[1].filter(starts(REG)), have = {}, rg = {};
+        vals.forEach(function (r) { have[r.key] = r.value; }); reg.forEach(function (r) { rg[r.key] = r.value; });
+        if (list.some(function (r) { return (r.key.indexOf(P) === 0 && have[r.key] === undefined) || (r.key.indexOf(REG) === 0 && rg[r.key] === undefined); })) { if (!again) return pullAll(true); throw new Error('لم تصل كل البيانات من السحابة. أعد المحاولة'); }
+        if (!ENT) stLegacy(have);
+        vals.forEach(function (r) { if (!pending[r.key]) nset(r.key, r.value); bumpLast(r.updated_at); });
+        localKeys().forEach(function (k) { if (have[k] === undefined && !pending[k]) nrem(k); });
+        saveReg(rg); if (ENT) nset(E.has + ENT, String(Date.now()));
+        return vals.length;
+      });
     });
+  }
+  function saveReg(rg) { Object.keys(rg).forEach(function (k) { if (!pending[k]) nset(k, rg[k]); }); allKeys(function (k) { return k.indexOf(REG) === 0; }).forEach(function (k) { if (rg[k] === undefined && !pending[k]) nrem(k); }); }
+  /* تفريغ مساحة المتصفح من المنشآت غير المفتوحة في أي تبويب، بعد التأكد من رفع كل ما فيها */
+  function evict() {
+    if (!navigator.locks || !navigator.locks.query) return Promise.resolve();
+    return navigator.locks.query().then(function (q) {
+      var open = {}; (q.held || []).concat(q.pending || []).forEach(function (l) { open[l.name] = 1; });
+      var wait = Object.assign({}, jget(K.pending, {}), pending);
+      allKeys(function (k) { return k.indexOf(E.has) === 0; }).forEach(function (h) {
+        var id = h.slice(E.has.length); if (id === ENT || open['bh-ent:' + id] || Date.now() - (+nget(h) || 0) < 120000 || Object.keys(wait).some(function (k) { return entOf(k) === id; })) return;
+        nrem(h); localKeys(id).forEach(nrem); nrem(lastKey(id));
+      });
+    }).catch(function () {});
   }
   /* يُستدعى من صفحة الدخول: يجهّز مخزن المتصفح ببيانات المستخدم ثم يفتح البرنامج */
   function prepare() {
     var s = getSession(); if (!s) return Promise.reject(new Error('no session'));
     if (nget(K.owner) !== s.user.id) {
       var o = nget(K.owner), sv = nget(ST[0]); if (o && !nget(K.st) && stHas(sv)) stKeep(o, sv);
-      localKeys().forEach(nrem); pending = {}; nrem(K.pending); lastSync = '1970-01-01T00:00:00Z'; nrem(K.last);
+      wipe();
       nset(K.owner, s.user.id);
     }
     return flush().then(function () {
       if (Object.keys(pending).length) throw new Error('تعذّر رفع تغييرات محفوظة على هذا الجهاز، تحقق من الاتصال');
-      return pullAll();
-    }).then(function (n) { return flush().then(function () { if (ST.some(function (k) { return pending[k]; })) throw new Error('تعذّر رفع بيانات المحطات، تحقق من الاتصال'); nset(K.st, '1'); return n; });
-    }).then(function (n) { try { sessionStorage.setItem('cloud:ready', s.user.id); } catch (e) {} return n; });
+      return evict().then(function () { return pullAll(); });
+    }).then(function (n) { return flush().then(function () { if (ST.some(function (k) { return pending[k]; })) throw new Error('تعذّر رفع بيانات المحطات، تحقق من الاتصال'); if (!ENT) nset(K.st, '1'); return n; });
+    }).then(function (n) { try { sset('cloud:ready', s.user.id + (ENT ? '|' + ENT : '')); sset(E.cur, ENT); nset(E.cur, ENT); } catch (e) {} return n; });
   }
 
   /* ---------- مراقبة التغييرات من أجهزة أخرى ---------- */
@@ -164,7 +209,7 @@
   function poll() {
     if (!getSession() || remoteChanged || document.hidden) return;
     rest(CFG.table + '?select=key,device,updated_at&updated_at=gt.' + encodeURIComponent(lastSync) + '&device=neq.' + device)
-      .then(function (rows) { if (rows && rows.length) { remoteChanged = true; showBanner(); } }).catch(function () {});
+      .then(function (rows) { if ((rows || []).some(starts(pfx(ENT)))) { remoteChanged = true; showBanner(); } }).catch(function () {});
   }
 
   /* ---------- واجهة: شارة الحالة وشريط التحديث ---------- */
@@ -221,29 +266,52 @@
     flush().then(function () {
       if (Object.keys(pending).length && !confirm('توجد تغييرات لم تُرفع للسحابة بعد. الخروج سيحذفها من هذا الجهاز. متابعة؟')) return;
       var s = getSession();
-      var done = function () { localKeys().forEach(nrem); pending = {}; nrem(K.pending); nrem(K.owner); nrem(K.last); setSession(null); goLogin(); };
+      var done = function () { wipe(); nrem(K.owner); setSession(null); goLogin(); };
       if (s) token().then(function (t) { return fetch(CFG.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + t } }); }).then(done, done); else done();
     });
   }
 
-  window.BuhairaCloud = { mark: mark, cfg: CFG, getSession: getSession, setSession: setSession, authFetch: authFetch, recover: recover, errText: errText, homeUrl: homeUrl, prepare: prepare, flush: flush, signOut: signOut };
+  /* ---------- قائمة المنشآت وإدارتها ---------- */
+  var regKey = function (id) { return REG + (id || 'main'); };
+  function ents() {
+    var a = allKeys(function (k) { return k.indexOf(REG) === 0; }).map(function (k) { var v = jget(k, {}) || {}, id = k.slice(REG.length); return { id: id === 'main' ? '' : id, name: v.name || '', arch: !!v.arch, at: v.at || '' }; });
+    if (!a.some(function (x) { return !x.id; })) a.push({ id: '', name: '', arch: false, at: '' });
+    return a.sort(function (x, y) { return !x.id ? -1 : !y.id ? 1 : x.at < y.at ? -1 : 1; });
+  }
+  function loadEnts() { return rows(like(REG)).then(function (r) { var g = {}; r.filter(starts(REG)).forEach(function (x) { g[x.key] = x.value; }); saveReg(g); return ents(); }); }
+  function putEnt(id, o) { var k = regKey(id), v = Object.assign({ at: new Date().toISOString() }, jget(k, {}), o), t = JSON.stringify(v); if (nget(k) === t) return; nset(k, t); mark(k); }
+  function newEnt(name, files) { var id = 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); putEnt(id, { name: name }); Object.keys(files || {}).forEach(function (k) { if (files[k] == null) return; var f = pfx(id) + k; nset(f, files[k]); mark(f); }); return id; }
+  function openEnt(id) {
+    if (host) return Promise.reject(new Error('غيّر المنشأة من النافذة الرئيسية'));
+    return Promise.resolve(flushing).then(function () { return flush(); }).then(function () { return Object.keys(pending).length ? flush() : null; }).then(function () {
+      if (Object.keys(pending).length) throw new Error('توجد تغييرات لم تُرفع إلى السحابة. تحقق من الاتصال ثم أعد المحاولة');
+      for (var a = [], i = 0; i < sessionStorage.length; i++) { var k = N.key.call(sessionStorage, i); if (synced(k)) a.push(k); } a.forEach(srem);
+      sset(E.cur, id); nset(E.cur, id); srem('cloud:ready'); location.replace('index.html');
+    });
+  }
+
+  window.BuhairaCloud = { ent: function () { return ENT; }, ents: ents, loadEnts: loadEnts, putEnt: putEnt, newEnt: newEnt, openEnt: openEnt, logical: logical, mark: mark, cfg: CFG, getSession: getSession, setSession: setSession, authFetch: authFetch, recover: recover, errText: errText, homeUrl: homeUrl, prepare: prepare, flush: flush, signOut: signOut };
 
   /* ---------- وضع البرنامج: التقاط الكتابة في مخزن المتصفح ---------- */
   if (document.documentElement.getAttribute('data-cloud') !== 'app') return;
   var s0 = getSession(), ready = null;
   try { ready = sessionStorage.getItem('cloud:ready'); } catch (e) {}
-  if (!s0 || ready !== s0.user.id || nget(K.owner) !== s0.user.id || (!host && !nget(K.st))) { goLogin(); document.documentElement.style.display = 'none'; return; }
+  if (!s0 || ready !== s0.user.id + (ENT ? '|' + ENT : '') || nget(K.owner) !== s0.user.id || (!host && !(ENT ? nget(E.has + ENT) : nget(K.st)))) { goLogin(); document.documentElement.style.display = 'none'; return; }
 
   /* يُركَّب على هذه الصفحة وعلى إطار برنامج المحطات، فلكل إطار مخزنه البرمجي الخاص */
   function hook(win) {
     var P = win.Storage.prototype, L = win.localStorage, n = win === window ? N : { get: P.getItem, set: P.setItem, rem: P.removeItem, clear: P.clear };
-    P.setItem = function (k, v) { var r = n.set.call(this, k, v); if (this === L && synced(k)) mark(k); return r; };
-    P.removeItem = function (k) { var had = this === L && synced(k) && n.get.call(this, k) != null; var r = n.rem.call(this, k); if (had) mark(k); return r; };
-    P.clear = function () { if (this === L) { localKeys().forEach(function (k) { n.rem.call(L, k); mark(k); }); return; } return n.clear.call(this); };
+    P.getItem = function (k) { return n.get.call(this, this === L ? phys(k) : k); };
+    P.setItem = function (k, v) { if (this !== L) return n.set.call(this, k, v); var f = phys(k), r = n.set.call(this, f, v); if (synced(k)) mark(f); return r; };
+    P.removeItem = function (k) { if (this !== L) return n.rem.call(this, k); var f = phys(k), had = synced(k) && n.get.call(this, f) != null, r = n.rem.call(this, f); if (had) mark(f, true); return r; };
+    P.clear = function () { if (this === L) { localKeys().forEach(function (k) { n.rem.call(L, k); mark(k, true); }); return; } return n.clear.call(this); };
+    /* النسخ الاحتياطية المحلية ومجلد النسخ مستقلة لكل منشأة أيضاً */
+    if (ENT && win.IDBFactory) { var F = win.IDBFactory.prototype, op = F.open, dl = F.deleteDatabase; F.open = function (d, v) { return v === undefined ? op.call(this, phys(d)) : op.call(this, phys(d), v); }; F.deleteDatabase = function (d) { return dl.call(this, phys(d)); }; }
   }
   hook(window); window.BuhairaCloud.hook = hook;
 
   if (host) return;
+  if (ENT) { nset(E.has + ENT, String(Date.now())); if (navigator.locks) navigator.locks.request('bh-ent:' + ENT, { mode: 'shared' }, function () { return new Promise(function () {}); }).catch(function () {}); }
   document.addEventListener('DOMContentLoaded', ui);
   window.addEventListener('online', function () { schedule(200); });
   document.addEventListener('visibilitychange', function () {

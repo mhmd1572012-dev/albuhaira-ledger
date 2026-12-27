@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-cloud="app">
 <head>
-<script src="cloud.js?v=4"></script>
+<script src="cloud.js?v=5"></script>
 <meta name="robots" content="noindex">
 <script>
 /* ===== V17: سجل الأخطاء التقني ===== */
@@ -942,6 +942,14 @@ body.emb.st-full main.wrap{padding:0!important}body.emb.st-full #stFrame{height:
   #view-tbfs .tfgrid :is(.tfn,.tfcl){grid-column:1/-1}#view-tbfs .tfx{text-align:left}
   #view-tbfs .tfgrid tfoot{display:none}#view-tbfs .lt.fs td{padding-inline:10px}
 }
+/* ===== المنشآت ===== */
+#top-title{display:none!important}
+#ent-btn{display:flex;align-items:center;gap:4px;min-width:0;max-width:240px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--j-soft);color:var(--j-ink);font:inherit;font-weight:700;cursor:pointer}
+#ent-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ent-btn svg{flex:none;width:18px;height:18px}#ent-btn:disabled{cursor:default}#ent-btn:disabled svg{display:none}
+@media (min-width:901px) and (max-width:1180px){#ent-btn{max-width:150px}}
+@media (max-width:899px){#ent-btn{max-width:46vw}}
+.entl{display:grid;gap:8px}.entl>div{display:flex;align-items:center;gap:8px;border-radius:18px;background:var(--j-soft);padding:6px 8px 6px 6px}.entl .eo{flex:1;min-width:0;text-align:right;border:0;background:none;color:var(--j-ink);font:inherit;font-weight:600;padding:10px 12px;cursor:pointer;overflow-wrap:anywhere}.entl .eo:disabled{cursor:default}.entl .pill{flex:none}
+.entn{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.entn input{flex:1;min-width:180px}
 /* ===== لوحة البيانات ===== */
 :root{--s1:#257de0;--s2:#c9541d;--s3:#0f8f6b;--q0:#b9d6f7;--q1:#79b0ee;--q2:#257de0;--q3:#164a86}
 :root[data-skin="dark"]{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--q0:#1c5cab;--q1:#3987e5;--q2:#86b6ef;--q3:#cde2fb}
@@ -1286,6 +1294,7 @@ body.selecting main.wrap{padding-bottom:110px!important}
 <button type="button" id="stBack" data-go="home" aria-label="العودة إلى النظام المحاسبي" title="العودة إلى النظام المحاسبي"><span>↩ العودة إلى النظام المحاسبي</span></button>
 <div class="mainc">
 <header class="top">
+  <button type="button" id="ent-btn" title="المنشأة المفتوحة"><span id="ent-name"></span><svg class="i" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
   <b class="top-title" id="top-title">الرئيسية</b>
   <nav id="tabbar" aria-label="التنقل الرئيسي">
     <button type="button" data-go="home" data-tab="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>الرئيسية</button>
@@ -4047,7 +4056,7 @@ async function atomic(fn){ if(__txDepth>0) return fn(); fresh(); const snap=JSON
   catch(e){ errLog('atomic rollback',e); try{ store=JSON.parse(snap); persist(); ['accounts','days','settings','pages'].forEach(c=>notify(c,false)); }catch(e2){ errLog('rollback failed',e2); } throw e; }
   finally{ __txDepth--; } }
 window.atomic=atomic;
-window.addEventListener('storage',e=>{ if((e.key===KEY||e.key==='clean1:'+KEY)&&localStorage.getItem(KEY)!==lastRaw){ store=load(); lastRaw=localStorage.getItem(KEY); all(); } });
+window.addEventListener('storage',e=>{ const k=BuhairaCloud.logical(e.key); if((k===KEY||k==='clean1:'+KEY)&&localStorage.getItem(KEY)!==lastRaw){ store=load(); lastRaw=localStorage.getItem(KEY); all(); } });
 function saveFile(filename,data,type){ const blob=data instanceof Blob?data:new Blob([data],{type:type||'application/octet-stream'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1000); }
 const db={collection:colRef, doc:docRef};
 const downloads={ save:async({filename,data})=>{ saveFile(filename,data,'text/csv;charset=utf-8'); return {status:'saved'}; } };
@@ -5516,14 +5525,14 @@ if(window.parent===window){ setTimeout(maybeSnap,2500); setInterval(maybeSnap,30
 { const L_=window.__ledger; const _rep=L_.replace; L_.replace=function(s){ snapNow('قبل الاستعادة/التبديل'); return _rep.call(this,s); }; }
 async function renderSnaps(){ const el=$('#snap-list'); if(!el) return; let all=[]; try{ all=(await SN.all()).sort((a,b)=>b.at-a.at); }catch{ el.innerHTML='<div class="hint">المتصفح لا يسمح بالتخزين التلقائي للنسخ هنا.</div>'; return; }
   el.innerHTML=all.length?`<table class="lt"><thead><tr><th>النسخة</th><th>الوقت</th><th class="n">الحسابات</th><th class="n">السطور</th><th></th></tr></thead><tbody>${all.map(r=>`<tr><td>${r.id.startsWith('pre-')?'<span class="pill warn">'+esc(r.label)+'</span>':'<span class="pill good">تلقائية يومية</span>'}</td><td class="d">${new Date(r.at).toLocaleString('en-GB')}</td><td class="r">${r.accounts}</td><td class="r">${r.lines}</td><td><button class="btn sm" data-sdl="${r.id}">تنزيل</button> <button class="btn sm" data-srs="${r.id}">استعادة</button></td></tr>`).join('')}</tbody></table>`:'<div class="hint">لا نسخ بعد، ستُنشأ أول نسخة خلال لحظات من أي تعديل.</div>'; }
-async function downloadBackupNow(){ const L_=window.__ledger; L_.saveFile(`دفتر البحيرة نسخة ${todayISO()}.json`,JSON.stringify({app:'bahira-ledger',version:1,savedAt:new Date().toISOString(),...L_.store}),'application/json'); L_.setMeta({backupAt:Date.now()}); bkBanner(); renderHome(); }
+async function downloadBackupNow(){ const L_=window.__ledger; L_.saveFile(`${window.__entFile()||'دفتر البحيرة'} نسخة ${todayISO()}.json`,JSON.stringify({app:'bahira-ledger',version:1,savedAt:new Date().toISOString(),entity:window.__entName(),...L_.store}),'application/json'); L_.setMeta({backupAt:Date.now()}); bkBanner(); renderHome(); }
 function bkBanner(){ const b=$('#bk-banner'); if(!b) return; let hid=false; try{ hid=sessionStorage.getItem('bk-hide')===todayISO(); }catch(__e){ errLog("silent",__e); } const bk=window.__ledger.meta().backupAt; const age=bk?Math.floor((Date.now()-bk)/864e5):null;
   const n=Object.values(window.__ledger.store.days).length; b.hidden=hid||(age!==null&&age<3)||n===0;
   if(!b.hidden) $('#bk-text').textContent=age===null?'لم تحفظ نسخة احتياطية خارج هذا الجهاز بعد. بياناتك الآن في المتصفح فقط.':'آخر نسخة خارج الجهاز منذ '+age+' يوم.'; }
 $('#bk-now').onclick=downloadBackupNow; $('#bk-hide').onclick=()=>{ try{sessionStorage.setItem('bk-hide',todayISO());}catch(__e){ errLog("silent",__e); } $('#bk-banner').hidden=true; };
 setTimeout(bkBanner,1200);
 $('#snap-list')?.addEventListener('click',async e=>{ const dl=e.target.closest('[data-sdl]'), rs=e.target.closest('[data-srs]'); const all=await SN.all();
-  if(dl){ const r=all.find(x=>x.id===dl.dataset.sdl); if(r) window.__ledger.saveFile(`دفتر البحيرة تلقائية ${new Date(r.at).toISOString().slice(0,16).replace('T',' ')}.json`,r.data,'application/json'); }
+  if(dl){ const r=all.find(x=>x.id===dl.dataset.sdl); if(r) window.__ledger.saveFile(`${window.__entFile()||'دفتر البحيرة'} تلقائية ${new Date(r.at).toISOString().slice(0,16).replace('T',' ')}.json`,r.data,'application/json'); }
   if(rs){ const r=all.find(x=>x.id===rs.dataset.srs); if(!r) return; $('#snap-confirm').hidden=false; $('#snap-info').textContent=`استعادة نسخة ${new Date(r.at).toLocaleString('en-GB')} (${r.accounts} حساب، ${r.lines} سطر). سيُحفظ وضعك الحالي كنسخة «قبل الاستعادة».`; $('#snap-yes').onclick=()=>{ window.__ledger.replace(JSON.parse(r.data)); $('#snap-confirm').hidden=true; toast('تمت الاستعادة'); renderSnaps(); }; $('#snap-no').onclick=()=>{ $('#snap-confirm').hidden=true; }; } });
 $('#lk-set').onclick=()=>{ const d=$('#lk-date').value; if(!d){ toast('اختر تاريخاً'); return; } setLock(d); };
 $('#lk-open').onclick=()=>{ $('#lk-open-confirm').hidden=false; $('#lk-open').hidden=true; };
@@ -5547,7 +5556,7 @@ function takeNo(k){ const n=nextFree(k); ERP.seq[k]={...seqOf(k),next:n+1}; retu
 function lastUsed(k){ const s=seqOf(k); let mx=0; for(const no of Object.keys(ERP[k])){ if(no.startsWith(s.prefix)){ const n=parseInt(no.slice(s.prefix.length),10); if(n>mx) mx=n; } } return mx; }
 const wr=(path,data)=>db.doc(path).set(data).catch(e=>{ toast(writeErr(e)); throw e; });
 const saveDocs=k=>wr('settings/d_'+k,{items:ERP[k]}), saveProd=()=>wr('settings/products',{items:ERP.prod}), saveSeq=()=>wr('settings/seq',{s:ERP.seq}), saveCfg=()=>wr('settings/erp',ERP.cfg);
-function applyERP(docs){ const g=id=>docs.find(x=>x.id===id)?.data(); for(const k of KORDER) ERP[k]={...(g('d_'+k)?.items||{})}; ERP.prod={...(g('products')?.items||{})}; ERP.seq={...(g('seq')?.s||{})}; ERP.cfg={vat:15,...(g('erp')||{})}; ERP.adj={...(g('stockadj')?.items||{})}; ERP.users={...(g('users')?.items||{})}; tfApply(g('tbfs')); if(typeof userGate==='function') userGate(); if(ERP.cfg.co&&ERP.cfg.co.name){ const n=$('#app-name'); if(n) n.textContent=ERP.cfg.co.name; }
+function applyERP(docs){ const g=id=>docs.find(x=>x.id===id)?.data(); for(const k of KORDER) ERP[k]={...(g('d_'+k)?.items||{})}; ERP.prod={...(g('products')?.items||{})}; ERP.seq={...(g('seq')?.s||{})}; ERP.cfg={vat:15,...(g('erp')||{})}; ERP.adj={...(g('stockadj')?.items||{})}; ERP.users={...(g('users')?.items||{})}; tfApply(g('tbfs')); if(typeof userGate==='function') userGate(); if(typeof entChip==='function') entChip();
   for(const [v,fn] of [['docs',()=>renderDocs()],['prods',()=>renderProds()],['seq',()=>renderSeq()],['tb',()=>renderTB()],['fs',()=>renderFS()],['recv',()=>renderRecv()],['inv',()=>renderInv()]]) { const el=$('#view-'+v); if(el&&!el.hidden&&!$('#emod')) fn(); } }
 const SYS={sales:'المبيعات',vatOut:'ضريبة المخرجات (القيمة المضافة)',purch:'المشتريات',vatIn:'ضريبة المدخلات (القيمة المضافة)'};
 async function sysAcc(key){ let id=[...accounts.entries()].find(([,a])=>a.sys===key)?.[0]; if(id) return id; id='s'+key+Date.now().toString(36); const doc={name:SYS[key],type:'حساب جانبي',sys:key,createdAt:new Date().toISOString()}; await db.doc('accounts/'+id).set(doc); accounts.set(id,doc); return id; }
@@ -5891,7 +5900,7 @@ function renderCo(){ const host=$('#co-main'); if(!host) return; const c=CO(), c
   if($('#co-logo-x')) $('#co-logo-x').onclick=()=>{ const o={...CO()}; delete o.logo; ERP.cfg.co=o; saveCfg(); renderCo(); };
   $('#co-save').onclick=()=>{ const vat=$('#co-vat').value.trim(); if(vat&&!/^3\d{13}3$/.test(vat)){ $('#co-msg').textContent='الرقم الضريبي يجب أن يكون 15 رقماً يبدأ وينتهي بالرقم 3.'; return; }
     ERP.cfg={...ERP.cfg,vat:pn_($('#co-vatrate').value),terms:Math.max(0,parseInt($('#co-terms').value,10)||0),bal:$('#co-bal').value,inv:$('#co-inv').value==='1',co:{...CO(),name:$('#co-name').value.trim(),vat,cr:$('#co-cr').value.trim(),phone:$('#co-phone').value.trim(),addr:$('#co-addr').value.trim()}};
-    saveCfg(); const n=$('#app-name'); if(n&&ERP.cfg.co.name) n.textContent=ERP.cfg.co.name; $('#co-msg').textContent=''; toast('حُفظت الإعدادات'); }; }
+    saveCfg(); entChip(); $('#co-msg').textContent=''; toast('حُفظت الإعدادات'); }; }
 /* ---------- دليل الحسابات ---------- */
 let coaF={type:'',q:'',un:false};
 function renderCoa(){ const host=$('#coa-main'); if(!host) return; const q=normName(coaF.q);
@@ -6170,6 +6179,32 @@ document.addEventListener('click',e=>{
 
 VIEWS.push('fs','coa','chk','open','recv','inv','co','usr'); Object.assign(TITLES,{fs:'القوائم المالية والضريبة',coa:'دليل الحسابات',chk:'فحص القيود',open:'الافتتاحي والإقفال',recv:'أعمار الذمم والتحصيل',inv:'المخزون وهامش الربح',co:'المنشأة والإعدادات',usr:'المستخدمون والصلاحيات'});
 { const NV={fs:()=>renderFS(),coa:()=>renderCoa(),chk:()=>renderChk(),open:()=>{ opn.rows=null; renderOpen(); },recv:()=>renderRecv(),inv:()=>renderInv(),co:()=>renderCo(),usr:()=>renderUsr()}; const _sv=showView; showView=function(v){ _sv(v); if(NV[v]) NV[v](); }; }
+/* ===== اختيار المنشأة: لكل منشأة قيودها وحساباتها ومحطاتها المستقلة (الفصل نفسه في cloud.js) ===== */
+const ENTC=window.BuhairaCloud, entMain='دفتر قيود البحيرة';
+const entLabel=x=>x.id===ENTC.ent()?((ERP.cfg.co&&ERP.cfg.co.name)||x.name||entMain):(x.name||(x.id?'منشأة بدون اسم':entMain));
+const entCur=()=>entLabel(ENTC.ents().find(x=>x.id===ENTC.ent())||{id:ENTC.ent(),name:''});
+window.__entName=entCur;
+/* بادئة أسماء الملفات: المنشأة الأساسية تبقى كما كانت */
+window.__entFile=()=>ENTC.ent()?entCur().replace(/[\\/:*?"<>|]/g,' ').trim():'';
+function entChip(){ const b=$('#ent-btn'); if(!b||document.body.classList.contains('emb')) return; const n=entCur(), own=roleNow()==='owner'; $('#ent-name').textContent=n; b.disabled=!own; b.setAttribute('aria-label','المنشأة المفتوحة: '+n+(own?'. اضغط للتبديل':'')); document.title=n+' — السحابي'; const a=$('#app-name'); if(a) a.textContent=n;
+  const me=ENTC.ents().find(x=>x.id===ENTC.ent()); if(own&&me&&ERP.cfg.co&&ERP.cfg.co.name&&me.name!==ERP.cfg.co.name&&(me.id||ENTC.ents().length>1)) ENTC.putEnt(me.id,{name:ERP.cfg.co.name}); }
+function entModal(){ if(roleNow()!=='owner') return; const cur=ENTC.ent(); let busy=false;
+  const draw=(l,note)=>{ const live=l.filter(x=>!x.arch||x.id===cur), arch=l.filter(x=>x.arch&&x.id!==cur);
+    const box=eModal(`<div class="mh"><h2>المنشآت</h2></div><div class="mb"><p class="hint">لكل منشأة قيودها وحساباتها وفواتيرها ومحطاتها المستقلة.</p><div class="entl">${live.map(x=>`<div><button type="button" class="eo" data-open="${x.id}" ${x.id===cur?'disabled':''}>${esc(entLabel(x))}</button>${x.id===cur?'<span class="pill good">مفتوحة</span>':x.id?`<button type="button" class="btn sm ghost" data-arch="${x.id}">أرشفة</button>`:''}</div>`).join('')}</div>
+    <form class="entn" id="ent-new"><input id="ent-nn" maxlength="80" placeholder="اسم المنشأة الجديدة" aria-label="اسم المنشأة الجديدة"><button class="btn primary" type="submit">منشأة جديدة فارغة</button></form>
+    ${arch.length?`<details style="margin-top:14px"><summary>المؤرشفة (${arch.length})</summary><div class="entl" style="margin-top:8px">${arch.map(x=>`<div><span class="eo">${esc(entLabel(x))}</span><button type="button" class="btn sm" data-back="${x.id}">استرجاع</button></div>`).join('')}</div></details>`:''}<p class="hint" id="ent-msg" role="status">${esc(note||'')}</p></div><div class="mf"><button class="btn" type="button" id="ent-co">تعديل اسم المنشأة وبياناتها</button><button class="btn ghost" type="button" id="ent-x">إغلاق</button></div>`);
+    const o=$('#emod'), msg=t=>{ const m=$('#ent-msg'); if(m) m.textContent=t; };
+    const open=async id=>{ if(busy) return; if(stEval(window,'dirty')){ msg('في حسابات المحطات تعديلات لم تُحفظ. احفظها أولاً.'); return; } if(typeof dirty!=='undefined'&&dirty&&!confirm('في القيد المفتوح تعديلات لم تُرحَّل. ستبقى مسودة في هذه المنشأة. هل تريد المتابعة؟')) return; busy=true; msg('جارٍ حفظ عملك وفتح المنشأة…'); tfFlush(); await new Promise(r=>setTimeout(r,700)); try{ await ENTC.openEnt(id); }catch(e){ busy=false; msg(ENTC.errText(e)); } };
+    $('#ent-x').onclick=closeModal; $('#ent-co').onclick=()=>{ closeModal(); showView('co'); };
+    o.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));
+    o.querySelectorAll('[data-arch]').forEach(b=>b.onclick=()=>{ if(busy) return; ENTC.putEnt(b.dataset.arch,{arch:true}); draw(ENTC.ents(),'أُرشفت المنشأة. بياناتها محفوظة ويمكن استرجاعها.'); }); o.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ if(busy) return; ENTC.putEnt(b.dataset.back,{arch:false}); draw(ENTC.ents()); });
+    $('#ent-new').onsubmit=e=>{ e.preventDefault(); if(busy) return; const n=$('#ent-nn').value.trim(); if(!n){ msg('اكتب اسم المنشأة'); $('#ent-nn').focus(); return; } if(ENTC.ents().some(x=>normName(entLabel(x))===normName(n))){ msg('يوجد منشأة بهذا الاسم'); return; }
+      if(!ENTC.ents().find(x=>!x.id).name) ENTC.putEnt('',{name:cur?entMain:entCur()});
+      let id; try{ id=ENTC.newEnt(n,{'bahira-ledger-v1':JSON.stringify({accounts:{},days:{},pages:{},settings:{erp:{vat:15,co:{name:n}}}}),'buhaira_stations_v1':JSON.stringify({v:1,settings:{company:n,logo:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='}}),'bh.skin':localStorage.getItem('bh.skin'),'bh.side':localStorage.getItem('bh.side')}); }catch(x){ errLog('newEnt',x); msg('تعذّر الإنشاء. مساحة المتصفح ممتلئة'); return; } open(id); }; };
+  draw(ENTC.ents()); ENTC.loadEnts().then(l=>{ if(busy||!$('#ent-new')||$('#ent-nn').value) return; draw(l); }).catch(e=>errLog('ents',e)); }
+$('#ent-btn').onclick=entModal;
+{ const _ar=applyRole; applyRole=function(){ _ar(); entChip(); }; }
+
 /* ===== القوائم المالية من ميزان المراجعة: جداول مستقلة لا تقرأ من القيود ولا تكتب فيها ===== */
 const TFC={cash:['نقد وبنوك','A'],ca:['أصول متداولة','A'],inv:['مخزون','A'],fa:['أصول غير متداولة','A'],cl:['التزامات متداولة','L'],nl:['التزامات غير متداولة','L'],eq:['حقوق ملكية','E'],rev:['إيرادات النشاط','P'],cogs:['تكلفة المبيعات','P'],exp:['مصروفات','P'],oth:['إيرادات / مصروفات أخرى','P'],zk:['زكاة وضريبة دخل','P'],skip:['مستبعد (حساب تجميعي)','']};
 const TFG=[[/مجمع.*(ا[هس]ت?[هل]لاك|اهلاك|استهلاك|اطفاء)/,'fa'],[/(تكلفه|كلفه).*(مبيعات|بضاعه|ايراد|نشاط)|مشتريات/,'cogs'],[/(مصروف|مصاريف|ايجار|تامين).*مقدم/,'ca'],[/(مصروف|مصاريف|رواتب|اجور|زكاه|ضريبه|ايجار).*مستحق/,'cl'],[/ايراد.*مستحق/,'ca'],[/ايراد.*مقدم/,'cl'],[/نهايه الخدمه|طويل.*الاجل/,'nl'],
@@ -6458,7 +6493,7 @@ window.__winFlush=async()=>{ document.activeElement?.blur?.(); if(dirty) saveLoc
 function startView(){ const v=URLQ.get('view'); if(!v||!VIEWS.includes(v)) return; const a=URLQ.get('acc'); if(v==='ledger'&&a&&accounts.has(a)) openLedger(a); else if(!(v==='stations'&&!EMB)) showView(v); }
 
 /* المسودة نفسها تظهر في كل النوافذ أولاً بأول، والمظهر كذلك */
-let draftSyncT; window.addEventListener('storage',e=>{ const k=String(e.key||'').replace(/^clean1:/,'');
+let draftSyncT; window.addEventListener('storage',e=>{ const k=BuhairaCloud.logical(e.key).replace(/^clean1:/,'');
   if(k===draftKey()){ clearTimeout(draftSyncT); draftSyncT=setTimeout(()=>{ draftQuiet=true; try{ loadDraft(); }finally{ draftQuiet=false; } },150); }
   if(k==='bh.skin'){ document.documentElement.dataset.skin=localStorage.getItem('bh.skin')||'light'; syncSkin(); stSkin(); renderHome(); } });
 
@@ -6688,9 +6723,9 @@ function render(){
 }
 window.__ledgerSaved=ok=>{ if(!ok){ const t=$('#conn-text'); if(t) t.textContent='تعذّر الحفظ على الجهاز، احفظ نسخة احتياطية'; } if(!$('#view-data').hidden) render(); };
 document.getElementById('nav-data').hidden=false; document.getElementById('nav-data').addEventListener('click',render);
-$('#d-backup').onclick=()=>{ L.saveFile(`دفتر البحيرة نسخة ${stamp()}.json`, JSON.stringify({app:'bahira-ledger',version:1,savedAt:new Date().toISOString(),...L.store}), 'application/json'); L.setMeta({backupAt:Date.now()}); render(); };
+$('#d-backup').onclick=()=>{ L.saveFile(`${window.__entFile()||'دفتر البحيرة'} نسخة ${stamp()}.json`, JSON.stringify({app:'bahira-ledger',version:1,savedAt:new Date().toISOString(),entity:window.__entName(),...L.store}), 'application/json'); L.setMeta({backupAt:Date.now()}); render(); };
 let pending=null;
-$('#d-file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const j=JSON.parse(await f.text()); if(!j.accounts||!j.days) throw 0; pending=j; const n=Object.values(j.days).reduce((t,d)=>t+(d.lines||[]).length,0); $('#d-restore-info').textContent=`النسخة فيها ${Object.keys(j.accounts).length} حساب و${n} سطر${j.savedAt?' · محفوظة '+j.savedAt.slice(0,10):''}.`; $('#d-restore-confirm').hidden=false; }catch{ pending=null; $('#d-restore-confirm').hidden=false; $('#d-restore-info').textContent='هذا الملف ليس نسخة احتياطية من الدفتر.'; } };
+$('#d-file').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const j=JSON.parse(await f.text()); if(!j.accounts||!j.days) throw 0; pending=j; const n=Object.values(j.days).reduce((t,d)=>t+(d.lines||[]).length,0); $('#d-restore-info').textContent=`النسخة فيها ${Object.keys(j.accounts).length} حساب و${n} سطر${j.savedAt?' · محفوظة '+j.savedAt.slice(0,10):''}${j.entity?' · من منشأة «'+j.entity+'»':''}. ستستبدل بيانات «${window.__entName()}».`; $('#d-restore-confirm').hidden=false; }catch{ pending=null; $('#d-restore-confirm').hidden=false; $('#d-restore-info').textContent='هذا الملف ليس نسخة احتياطية من الدفتر.'; } };
 $('#d-restore-yes').onclick=()=>{ if(!pending) return; L.replace(pending); pending=null; $('#d-restore-confirm').hidden=true; $('#d-file').value=''; render(); };
 $('#d-restore-no').onclick=()=>{ pending=null; $('#d-restore-confirm').hidden=true; $('#d-file').value=''; };
 $('#d-reset').onclick=()=>{ $('#d-reset-confirm').hidden=false; };
@@ -6706,7 +6741,7 @@ $('#d-xlsx').onclick=()=>{
     sheets.push({name:p.name||'جدول شهري',widths:[12,11,14,14,14,14,14,16,16,14],rows:[['التاريخ','عدد الردود','الإيجارات','الدعم','ش الدائنة','الإجمالي','القيمة المضافة','الإجمالي شامل','إجمالي الإيرادات','المحوّل'],...ks.map(k=>{ const r=p.rows[k]; const t=(+r.rent||0)+(+r.sup||0)-(+r.cn||0); const v=Math.round(t*vat)/100; pend+=t-(+r.tr||0); return [k,+r.n||'',+r.rent||'',+r.sup||'',+r.cn||'',f2(t),f2(v),f2(t+v),f2(pend),+r.tr||'']; })]}); }
   for(const id of ids){ let run=0; const L2=all.filter(l=>l.acc===id); if(!L2.length) continue;
     sheets.push({name:name(id),widths:[6,9,12,16,46,14,14,16],rows:[['م','القيد','التاريخ','مرجع أرامكو','البيان','مدين','دائن','الرصيد'],...L2.map((l,k)=>{run+=(+l.debit||0)-(+l.credit||0);return [k+1,l.no,l.date,l.ref||'',l.desc||'',+l.debit||'',+l.credit||'',f2(run)];})]}); }
-  L.saveFile(`دفتر البحيرة ${stamp()}.xlsx`, window.__xlsx.build(sheets));
+  L.saveFile(`${window.__entFile()||'دفتر البحيرة'} ${stamp()}.xlsx`, window.__xlsx.build(sheets));
 };
 })();
 </script>
@@ -6766,18 +6801,18 @@ unlock();
   let dir=null,perm='none',lastOk=0,lastSig='',err='',busy=false,timer=null;
   const snap=()=>{const k={};if(LSX)KEYS.forEach(n=>{const v=LSX.getItem(n);if(v!=null)k[n]=v});return k};
   const hasData=k=>!!(k['buhaira_stations_v1']||k['bahira-ledger-v1']);
-  const payload=()=>JSON.stringify({format:'buhaira-vault',v:1,ts:new Date().toISOString(),title:document.title,keys:snap()});
+  const payload=()=>JSON.stringify({format:'buhaira-vault',v:1,ts:new Date().toISOString(),title:document.title,entity:window.__entName(),keys:snap()});
   async function put(name,txt){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(txt);await w.close()}
   async function writeFolder(force){
     if(!dir||busy)return;busy=true;
     try{
       if((await dir.queryPermission({mode:'readwrite'}))!=='granted'){perm='prompt';return}
       perm='granted';const sig=JSON.stringify(snap());if(!force&&sig===lastSig)return;
-      const txt=payload();await put('قاعدة-بيانات-البحيرة-الحالية.json',txt);await put('نسخة-'+today()+'.json',txt);
+      const txt=payload(),en=window.__entFile();await put('قاعدة-بيانات-'+(en||'البحيرة')+'-الحالية.json',txt);await put('نسخة-'+(en?en+'-':'')+today()+'.json',txt);
       lastSig=sig;lastOk=Date.now();err='';cfgSet({lastOk,lastDay:today()});
     }catch(e){err='تعذّر الكتابة في المجلد (ربما حُذف أو نُقل)'}finally{busy=false;draw()}
   }
-  function download(name){const b=new Blob([payload()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name||('نسخة-احتياطية-'+today()+'.json');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+  function download(name){const b=new Blob([payload()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name||('نسخة-احتياطية-'+(window.__entFile()?window.__entFile()+'-':'')+today()+'.json');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
   function autoDownload(){const c=cfg=cfgGet();if(dir||c.dlOff||c.dlDay===today()||!hasData(snap()))return;cfgSet({dlDay:today(),lastDl:Date.now()});download();draw()}
   let cfg={};
   /* ---------- UI ---------- */
@@ -6835,7 +6870,7 @@ unlock();
     if(o&&o.format==='buhaira-vault'&&o.keys&&typeof o.keys==='object')keys=o.keys;
     else if(o&&Array.isArray(o.days)&&Array.isArray(o.stations))keys={buhaira_stations_v1:JSON.stringify(o)};
     if(!keys||!Object.keys(keys).some(k=>KEYS.includes(k))){alert('هذا الملف ليس نسخة احتياطية لبرنامج البحيرة.');return}
-    if(!confirm('سيتم استبدال البيانات الحالية في هذا المتصفح بمحتوى الملف. سيُنزَّل أولاً ملف بنسخة بياناتك الحالية للأمان. هل تتابع؟'))return;
+    if(!confirm('سيتم استبدال بيانات «'+window.__entName()+'» بمحتوى الملف'+(o.entity?' (وهو من منشأة «'+o.entity+'»)':'')+'. سيُنزَّل أولاً ملف بنسخة بياناتك الحالية للأمان. هل تتابع؟'))return;
     download('قبل-الاستعادة-'+today()+'-'+Date.now().toString(36).slice(-4)+'.json');
     await new Promise(r=>setTimeout(r,700));
     Object.keys(keys).forEach(k=>{if(KEYS.includes(k)&&typeof keys[k]==='string')LSX.setItem(k,keys[k])});
