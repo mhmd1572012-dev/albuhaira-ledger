@@ -517,11 +517,11 @@ tr.cx td{opacity:.55;text-decoration:line-through}tr.cx td:last-child,tr.cx td:n
 .ph-r .qr{margin-top:6px;line-height:0}.ph-r .qr svg{width:78px;height:78px;border:1px solid #ccd}
 .plogo{max-height:46px;max-width:120px;margin-inline-end:12px;object-fit:contain}
 .ph-top .cosub{font-size:10px;color:#556;margin-top:1px}
-#view-fs .lt.fs tr.grp td,#view-fs .lt tr.grp td{background:var(--brand-soft);color:var(--brand);font-weight:700}
-#view-fs .lt tr.sub td{background:var(--sunk);font-weight:700}
-#view-fs .lt tr.big td{background:var(--brand-soft);font-size:16px;font-weight:800}
-#view-fs .lt tr.warnrow td{background:#fff1d6;color:#8a4b00;font-weight:700}
-#view-fs .lt tr[data-acc]{cursor:pointer}
+#view-fs .lt.fs tr.grp td,#view-fs .lt tr.grp td,#view-tbfs .lt.fs tr.grp td,#view-tbfs .lt tr.grp td{background:var(--brand-soft);color:var(--brand);font-weight:700}
+#view-fs .lt tr.sub td,#view-tbfs .lt tr.sub td{background:var(--sunk);font-weight:700}
+#view-fs .lt tr.big td,#view-tbfs .lt tr.big td{background:var(--brand-soft);font-size:16px;font-weight:800}
+#view-fs .lt tr.warnrow td,#view-tbfs .lt tr.warnrow td{background:#fff1d6;color:#8a4b00;font-weight:700}
+#view-fs .lt tr[data-acc],#view-tbfs .lt tr[data-acc]{cursor:pointer}
 #view-recv .lt tr.agr{cursor:pointer}#view-recv .lt tr.tot td{background:var(--sunk)}
 #user-chip{margin-inline-end:6px}
 body[data-role="viewer"] #df-new,body[data-role="viewer"] #btn-save{opacity:.45}
@@ -733,15 +733,15 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#side{transition:none}}
 @media print{#tabbar{display:none!important}}
 /* ===== الرئيسية والأرصدة والكشوف بالشكل نفسه ===== */
-#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
-:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head .badge{display:none}
-:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
-:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
-:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
+#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
+:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head .badge{display:none}
+:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
+:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
+:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
 .jgroup{background:var(--surface);border-radius:28px;padding:4px 18px}
 .jgroup .ja{flex:none;margin:0}
 .jgroup>.jline:last-child,.jgroup>.bcard:last-child .jline{border-bottom:0}
@@ -802,9 +802,9 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
 #view-ledger .lt th,#view-ledger .lt tfoot td{background:var(--surface)}
 #view-ledger .lt td{font-family:var(--f-body)}
 @media (max-width:900px){
-  #view-home .dhead,:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head{padding-inline-start:6px}
+  #view-home .dhead,:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head{padding-inline-start:6px}
   #view-balances .view-head p{display:none}
-  body:is(.v-home,.v-balances,.v-ledger,.v-accounts,.v-docs,.v-reader,.v-tb,.v-fs,.v-aging,.v-recv,.v-orders,.v-dispatch,.v-prods,.v-inv,.v-coa,.v-chk,.v-open,.v-co,.v-usr,.v-seq,.v-data,.v-search,.v-monthly) .top-title{visibility:hidden}
+  body:is(.v-home,.v-balances,.v-ledger,.v-accounts,.v-docs,.v-reader,.v-tb,.v-fs,.v-tbfs,.v-aging,.v-recv,.v-orders,.v-dispatch,.v-prods,.v-inv,.v-coa,.v-chk,.v-open,.v-co,.v-usr,.v-seq,.v-data,.v-search,.v-monthly) .top-title{visibility:hidden}
   #view-home .tiles{gap:7px}#view-home .sec-head{gap:8px}#view-home .sec-head :is(#tile-new,#home-data){padding:0 12px;font-size:13.5px}#view-home .sec-head:has(#tile-new) h3{margin-inline:6px 0!important}
   #view-home .tile{padding:12px 10px;border-radius:20px;min-height:118px;gap:8px}
   #view-home .tile .th{flex-direction:column;align-items:flex-start;gap:6px}
@@ -922,6 +922,26 @@ body.emb.st-full main.wrap{padding:0!important}body.emb.st-full #stFrame{height:
 .kbt td :is(input:not([type=checkbox]),select,textarea):focus{outline:0;background:var(--surface);box-shadow:0 0 0 3px var(--j-cell);scroll-margin:110px 60px}.kbt td input[type=checkbox]:focus{outline:3px solid var(--j-cell);outline-offset:2px}}
 .jline:focus-visible,#nav button:focus-visible{outline:3px solid var(--j-cell);outline-offset:-3px}
 #jbooks{margin:0 0 14px;padding-inline:0}
+/* ===== القوائم من ميزان المراجعة ===== */
+#view-tbfs .tfin textarea{width:100%;margin:10px 0;font:inherit}
+#view-tbfs .row{flex-wrap:wrap}
+#view-tbfs .tfchk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#view-tbfs .tfc{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--j-soft)}
+#view-tbfs .tfc.good{color:var(--good)}#view-tbfs .tfc.bad{color:var(--bad)}#view-tbfs .tfc.warn{background:var(--warn-soft);color:var(--warn)}
+#view-tbfs .tfmap{margin-bottom:14px}#view-tbfs .tfmap .gridwrap{margin-top:10px;overflow-x:auto}#view-tbfs .tfmap th select{width:auto;min-width:120px}
+#view-tbfs .tfact{margin-bottom:12px;align-items:center}#view-tbfs .tfact .chips{margin:0}#view-tbfs .tfact .spacer{flex:1}
+#view-tbfs :is(.tfgrid,.tfmap,.tfin) :is(input,select,textarea){border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--j-ink);padding:8px 10px;min-height:40px;font:inherit}#view-tbfs .tfgrid td{vertical-align:middle}#view-tbfs .tfgrid :is(input,select){width:100%;min-width:0}#view-tbfs .tfgrid .num{min-width:96px;text-align:left;direction:ltr}#view-tbfs .tfn{min-width:190px}#view-tbfs .tfn small{color:var(--j-mut)}#view-tbfs .tfcl{min-width:185px}
+#view-tbfs .tfgrid select.x{border-color:var(--bad);color:var(--bad)}#view-tbfs .tfgrid select.g{border-color:var(--warn);color:var(--warn)}#view-tbfs .tfgrid input.bad{border-color:var(--bad)}
+#view-tbfs .tfskip{opacity:.55}#view-tbfs .tff{white-space:nowrap}#view-tbfs .tff small{color:var(--j-mut)}
+#view-tbfs .iconbtn{border:0;background:none;color:var(--j-mut);font-size:20px;min-width:36px;min-height:36px;cursor:pointer}
+@media (max-width:899px){
+  #view-tbfs .tfinfo label:first-child,#view-tbfs .tfinfo label:last-child,#view-tbfs .tfbar .one{grid-column:1/-1}
+  #view-tbfs .tfgrid thead{display:none}#view-tbfs .tfgrid :is(table,tbody,tfoot){display:block}
+  #view-tbfs .tfgrid tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;border-bottom:1px solid var(--line)}
+  #view-tbfs .tfgrid tbody td{display:block;padding:0;border:0;min-width:0}#view-tbfs .tfgrid td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--j-mut);margin-bottom:3px}
+  #view-tbfs .tfgrid :is(.tfn,.tfcl){grid-column:1/-1}#view-tbfs .tfx{text-align:left}
+  #view-tbfs .tfgrid tfoot{display:none}#view-tbfs .lt.fs td{padding-inline:10px}
+}
 /* ===== لوحة البيانات ===== */
 :root{--s1:#257de0;--s2:#c9541d;--s3:#0f8f6b;--q0:#b9d6f7;--q1:#79b0ee;--q2:#257de0;--q3:#164a86}
 :root[data-skin="dark"]{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--q0:#1c5cab;--q1:#3987e5;--q2:#86b6ef;--q3:#cde2fb}
@@ -1009,9 +1029,9 @@ body.selecting main.wrap{padding-bottom:110px!important}
 #view-accounts .addform :is(input,select){height:46px;border-radius:23px;padding:0 16px}
 #view-accounts .addform #new-acc-name{flex:1}
 #view-accounts .atable input,#view-accounts .atable select{border-radius:14px}
-:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt th{background:var(--surface)}
-:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt td{font-family:var(--f-body)}
-:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt .btn{min-height:38px;padding:0 14px}
+:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt th{background:var(--surface)}
+:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt td{font-family:var(--f-body)}
+:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt .btn{min-height:38px;padding:0 14px}
 #view-docs .lt tbody tr[data-no]{cursor:pointer}
 #view-accounts .lt .btn.danger{color:var(--j-bad)}
 #view-accounts .lt td:last-child .btn+.btn{margin-inline-start:6px}
@@ -1051,14 +1071,14 @@ body.selecting main.wrap{padding-bottom:110px!important}
 }
 
 /* ===== قارئ الطلبات والتقارير ===== */
-:is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters{margin-bottom:16px}
-:is(#view-tb,#view-aging,#view-recv,#view-fs) .chips{margin-bottom:14px}
-:is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters .chips{margin-bottom:0}
-:is(#view-tb,#view-aging,#view-recv,#view-fs) .lt tr:is(.grp,.tot,.sub,.big) td{background:var(--j-soft);color:var(--j-ink)}
-:is(#view-tb,#view-fs) .gridwrap .lt tr.grp td{background:var(--surface);color:var(--j-mut);font-weight:600;padding-top:20px}
-:is(#view-tb,#view-fs) .lt tr:is(.grand,.big) td{background:var(--j-on);font-weight:700}
-#view-fs .lt tr.warnrow td{background:var(--warn-soft);color:var(--warn)}
-:is(#view-tb,#view-aging,#view-recv,#view-fs) .lt td .muted{color:var(--j-mut)}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters{margin-bottom:16px}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .chips{margin-bottom:14px}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .chips{margin-bottom:0}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lt tr:is(.grp,.tot,.sub,.big) td{background:var(--j-soft);color:var(--j-ink)}
+:is(#view-tb,#view-fs,#view-tbfs) .gridwrap .lt tr.grp td{background:var(--surface);color:var(--j-mut);font-weight:600;padding-top:20px}
+:is(#view-tb,#view-fs,#view-tbfs) .lt tr:is(.grand,.big) td{background:var(--j-on);font-weight:700}
+#view-fs .lt tr.warnrow td,#view-tbfs .lt tr.warnrow td{background:var(--warn-soft);color:var(--warn)}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lt td .muted{color:var(--j-mut)}
 :is(#view-aging,#view-recv) .lt td.bad{color:var(--j-bad)}
 .jgroup.sum{margin-top:16px}
 .k-late{color:var(--j-bad)}
@@ -1077,17 +1097,17 @@ body.selecting main.wrap{padding-bottom:110px!important}
 #view-reader .potable tr.ask td{background:var(--warn-soft)}
 #view-reader .pricetable td{vertical-align:middle}
 @media (min-width:901px){#view-reader .potable td:nth-child(3){min-width:165px}#view-reader .potable td:nth-child(4){min-width:132px}#view-reader .potable td:nth-child(8){min-width:190px}}
-#view-fs .bk-banner{border:0;border-radius:24px}
+#view-fs .bk-banner,#view-tbfs .bk-banner{border:0;border-radius:24px}
 #view-reader .qask .btn{min-height:40px;padding:0 14px}
 @media (max-width:900px){
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters>:is(.chips,input[type=search],.hint,.one){grid-column:1/-1;min-width:0}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters label:not(.ck){flex-direction:column;align-items:stretch;gap:2px;min-width:0}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters label.ck{min-height:44px;padding-inline-start:6px}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters .ck input{width:20px;height:20px}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters :is(input[type=date],input[type=search]){width:100%;min-width:0}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters .spacer{display:none}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs) .lfilters .btn{justify-content:center;padding:0 10px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters>:is(.chips,input[type=search],.hint,.one){grid-column:1/-1;min-width:0}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters label:not(.ck){flex-direction:column;align-items:stretch;gap:2px;min-width:0}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters label.ck{min-height:44px;padding-inline-start:6px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .ck input{width:20px;height:20px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters :is(input[type=date],input[type=search]){width:100%;min-width:0}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .spacer{display:none}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .btn{justify-content:center;padding:0 10px}
   .rlist .jline .t b{white-space:normal}.rlist .jline .t small{white-space:normal}
   :is(#view-reader,#view-dispatch) .drop{min-height:0;padding:24px 22px}
   #view-reader .ropts label{flex-direction:column;align-items:stretch;gap:4px;color:var(--j-mut)}
@@ -1253,6 +1273,7 @@ body.selecting main.wrap{padding-bottom:110px!important}
     <button data-go="tb"><svg class="i"><use href="#i-ledger"/></svg>ميزان المراجعة</button>
     <div class="navh">التقارير</div>
     <button data-go="fs"><svg class="i"><use href="#i-ledger"/></svg>القوائم المالية والضريبة</button>
+    <button data-go="tbfs"><svg class="i"><use href="#i-ledger"/></svg>القوائم من ميزان المراجعة</button>
     <button data-go="aging"><svg class="i"><use href="#i-data"/></svg>أعمار ديون الموردين</button>
     <button data-go="search"><svg class="i"><use href="#i-search"/></svg>البحث</button>
     <div class="navh">النظام</div>
@@ -1496,6 +1517,11 @@ body.selecting main.wrap{padding-bottom:110px!important}
   <section id="view-fs" hidden>
     <div class="view-head"><h2><span class="badge" style="background:var(--brand)"><svg class="i"><use href="#i-ledger"/></svg></span>القوائم المالية والضريبة</h2><p>قائمة الدخل والميزانية والتدفقات النقدية وإقرار ضريبة القيمة المضافة، كلها من القيود والمستندات مع الطباعة وPDF.</p></div>
     <div id="fs-main"></div>
+  </section>
+
+  <section id="view-tbfs" hidden>
+    <div class="view-head"><h2><span class="badge" style="background:var(--brand)"><svg class="i"><use href="#i-ledger"/></svg></span>القوائم من ميزان المراجعة</h2><p>ضع جدول الأرصدة الافتتاحية والحركات لأي منشأة، فتخرج قائمة الدخل والمركز المالي والتدفقات النقدية. مستقلة تماماً عن قيود الدفتر.</p></div>
+    <div id="tf-main"></div>
   </section>
 
   <section id="view-coa" hidden>
@@ -5167,11 +5193,11 @@ function paginate(sp){
   for(const r of sp.rows){ const h=rowH(r.c); if(cur.used+h>cur.cap&&cur.rows.length){ pgs.push(cur); cur={rows:[],used:0,cap:capRest}; } cur.rows.push(r); cur.used+=h; }
   if(cur.used+totH+sigH+12>cur.cap&&(totH||sigH)){ pgs.push(cur); cur={rows:[],used:0,cap:capRest}; }
   pgs.push(cur);
-  const n=pgs.length, co=coName();
+  const n=pgs.length, co=sp.co||coName();
   const html=pgs.map((pg,idx)=>{
     const last=idx===n-1;
     const head=idx===0
-      ? `<div class="ph"><div class="ph-top"><div><div class="co">${typeof CO==='function'&&CO().logo?`<img class="plogo" src="${CO().logo}">`:''}${esc(co)}</div>${typeof coLine==='function'&&coLine()?`<div class="cosub">${esc(coLine())}</div>`:''}<div class="doc">${esc(sp.title)}</div>${sp.sub?`<div class="sub">${esc(sp.sub)}</div>`:''}</div><div class="ph-r">${sp.status?`<span class="stamp ${sp.draft?'draft':''}">${esc(sp.status)}</span>`:''}<div class="pdt">طُبع: ${nowStamp()}</div>${sp.qr?`<div class="qr">${sp.qr}</div>`:''}</div></div><div class="meta">${sp.meta.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div></div>`
+      ? `<div class="ph"><div class="ph-top"><div><div class="co">${!sp.co&&typeof CO==='function'&&CO().logo?`<img class="plogo" src="${CO().logo}">`:''}${esc(co)}</div>${!sp.co&&typeof coLine==='function'&&coLine()?`<div class="cosub">${esc(coLine())}</div>`:''}<div class="doc">${esc(sp.title)}</div>${sp.sub?`<div class="sub">${esc(sp.sub)}</div>`:''}</div><div class="ph-r">${sp.status?`<span class="stamp ${sp.draft?'draft':''}">${esc(sp.status)}</span>`:''}<div class="pdt">طُبع: ${nowStamp()}</div>${sp.qr?`<div class="qr">${sp.qr}</div>`:''}</div></div><div class="meta">${sp.meta.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div></div>`
       : `<div class="ph2"><span>${esc(co)} — ${esc(sp.title)}</span><span>${esc(sp.sub||'')}</span></div>`;
     const body=pg.rows.map(r=>`<tr class="${r.cls||''}">${r.c.map((v,i)=>`<td class="${cols[i].k}">${esc(v)}</td>`).join('')}</tr>`).join('');
     const foot_=last&&sp.totals?`<tfoot><tr><td colspan="${sp.totals.span}">${esc(sp.totals.label)}</td>${sp.totals.cells.map(v=>`<td class="n">${esc(v)}</td>`).join('')}${sp.totals.rest?`<td colspan="${sp.totals.rest}"></td>`:''}</tr></tfoot>`:'';
@@ -5521,7 +5547,7 @@ function takeNo(k){ const n=nextFree(k); ERP.seq[k]={...seqOf(k),next:n+1}; retu
 function lastUsed(k){ const s=seqOf(k); let mx=0; for(const no of Object.keys(ERP[k])){ if(no.startsWith(s.prefix)){ const n=parseInt(no.slice(s.prefix.length),10); if(n>mx) mx=n; } } return mx; }
 const wr=(path,data)=>db.doc(path).set(data).catch(e=>{ toast(writeErr(e)); throw e; });
 const saveDocs=k=>wr('settings/d_'+k,{items:ERP[k]}), saveProd=()=>wr('settings/products',{items:ERP.prod}), saveSeq=()=>wr('settings/seq',{s:ERP.seq}), saveCfg=()=>wr('settings/erp',ERP.cfg);
-function applyERP(docs){ const g=id=>docs.find(x=>x.id===id)?.data(); for(const k of KORDER) ERP[k]={...(g('d_'+k)?.items||{})}; ERP.prod={...(g('products')?.items||{})}; ERP.seq={...(g('seq')?.s||{})}; ERP.cfg={vat:15,...(g('erp')||{})}; ERP.adj={...(g('stockadj')?.items||{})}; ERP.users={...(g('users')?.items||{})}; if(typeof userGate==='function') userGate(); if(ERP.cfg.co&&ERP.cfg.co.name){ const n=$('#app-name'); if(n) n.textContent=ERP.cfg.co.name; }
+function applyERP(docs){ const g=id=>docs.find(x=>x.id===id)?.data(); for(const k of KORDER) ERP[k]={...(g('d_'+k)?.items||{})}; ERP.prod={...(g('products')?.items||{})}; ERP.seq={...(g('seq')?.s||{})}; ERP.cfg={vat:15,...(g('erp')||{})}; ERP.adj={...(g('stockadj')?.items||{})}; ERP.users={...(g('users')?.items||{})}; tfApply(g('tbfs')); if(typeof userGate==='function') userGate(); if(ERP.cfg.co&&ERP.cfg.co.name){ const n=$('#app-name'); if(n) n.textContent=ERP.cfg.co.name; }
   for(const [v,fn] of [['docs',()=>renderDocs()],['prods',()=>renderProds()],['seq',()=>renderSeq()],['tb',()=>renderTB()],['fs',()=>renderFS()],['recv',()=>renderRecv()],['inv',()=>renderInv()]]) { const el=$('#view-'+v); if(el&&!el.hidden&&!$('#emod')) fn(); } }
 const SYS={sales:'المبيعات',vatOut:'ضريبة المخرجات (القيمة المضافة)',purch:'المشتريات',vatIn:'ضريبة المدخلات (القيمة المضافة)'};
 async function sysAcc(key){ let id=[...accounts.entries()].find(([,a])=>a.sys===key)?.[0]; if(id) return id; id='s'+key+Date.now().toString(36); const doc={name:SYS[key],type:'حساب جانبي',sys:key,createdAt:new Date().toISOString()}; await db.doc('accounts/'+id).set(doc); accounts.set(id,doc); return id; }
@@ -6073,7 +6099,7 @@ function renderInv(){ const host=$('#inv-main'); if(!host) return; if(!invAsOf) 
 
 /* ===== erp7: المستخدمون والصلاحيات، تجهيز الخادم ===== */
 const ROLES={owner:'مالك (كل الصلاحيات)',accountant:'محاسب',entry:'مدخل بيانات',viewer:'مشاهدة فقط'};
-const ROLE_HIDE={entry:['fs','coa','chk','open','co','usr','tb','recv','inv','data','balances'],viewer:['co','usr','open'],accountant:['usr']};
+const ROLE_HIDE={entry:['fs','tbfs','coa','chk','open','co','usr','tb','recv','inv','data','balances'],viewer:['co','usr','open'],accountant:['usr']};
 const hashPw=async(p,s)=>{ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+'|'+p)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); };
 const curUser=()=>{ try{ const id=sessionStorage.getItem('bh.user'); return id&&ERP.users[id]?{id,...ERP.users[id]}:null; }catch{ return null; } };
 const roleNow=()=>Object.keys(ERP.users||{}).length?(curUser()?.role||'viewer'):'owner';
@@ -6144,6 +6170,130 @@ document.addEventListener('click',e=>{
 
 VIEWS.push('fs','coa','chk','open','recv','inv','co','usr'); Object.assign(TITLES,{fs:'القوائم المالية والضريبة',coa:'دليل الحسابات',chk:'فحص القيود',open:'الافتتاحي والإقفال',recv:'أعمار الذمم والتحصيل',inv:'المخزون وهامش الربح',co:'المنشأة والإعدادات',usr:'المستخدمون والصلاحيات'});
 { const NV={fs:()=>renderFS(),coa:()=>renderCoa(),chk:()=>renderChk(),open:()=>{ opn.rows=null; renderOpen(); },recv:()=>renderRecv(),inv:()=>renderInv(),co:()=>renderCo(),usr:()=>renderUsr()}; const _sv=showView; showView=function(v){ _sv(v); if(NV[v]) NV[v](); }; }
+/* ===== القوائم المالية من ميزان المراجعة: جداول مستقلة لا تقرأ من القيود ولا تكتب فيها ===== */
+const TFC={cash:['نقد وبنوك','A'],ca:['أصول متداولة','A'],inv:['مخزون','A'],fa:['أصول غير متداولة','A'],cl:['التزامات متداولة','L'],nl:['التزامات غير متداولة','L'],eq:['حقوق ملكية','E'],rev:['إيرادات النشاط','P'],cogs:['تكلفة المبيعات','P'],exp:['مصروفات','P'],oth:['إيرادات / مصروفات أخرى','P'],zk:['زكاة وضريبة دخل','P'],skip:['مستبعد (حساب تجميعي)','']};
+const TFG=[[/مجمع.*(ا[هس]ت?[هل]لاك|اهلاك|استهلاك|اطفاء)/,'fa'],[/(تكلفه|كلفه).*(مبيعات|بضاعه|ايراد|نشاط)|مشتريات/,'cogs'],[/(مصروف|مصاريف|ايجار|تامين).*مقدم/,'ca'],[/(مصروف|مصاريف|رواتب|اجور|زكاه|ضريبه|ايجار).*مستحق/,'cl'],[/ايراد.*مستحق/,'ca'],[/ايراد.*مقدم/,'cl'],[/نهايه الخدمه|طويل.*الاجل/,'nl'],
+ [/(ارباح|خسائر).*(راسمالي|بيع اصول|استبعاد)|ايرادات? (اخري|متنوع|عرضي)/,'oth'],[/مدخلات/,'ca'],[/مخرجات|ضريبه القيمه|هيئه الزكاه/,'cl'],[/مخصص.*(ديون|مشكوك)/,'ca'],[/مخصص/,'cl'],[/زكاه|ضريبه الدخل/,'zk'],[/راس ?المال|جاري (ال)?(مالك|شريك|شركاء)|حساب جاري|ارباح|احتياطي|مسحوبات|حقوق ملكيه|خسائر مرحل/,'eq'],[/ايراد|مبيعات|خصم مسموح/,'rev'],[/خصم مكتسب/,'cogs'],
+ [/ذمم مدين|مدينون|مدينين|عملاء/,'ca'],[/دائنون|دائنين|ذمم دائن|موردون|موردين/,'cl'],[/مصروف|مصاريف|رواتب|اجور|صيانه|ايجار|عمول|رسوم|كهرباء|مياه|هاتف|اتصالات|انترنت|تامينات اجتماعيه|تامين طبي|اهلاك|استهلاك|اطفاء|ضيافه|قرطاسيه|مطبوعات|دعايه|تسويق|نظافه|فوائد|غرامات|بدلات|سفر/,'exp'],[/قرض|قروض|تسهيلات|مرابحه|تمويل/,'cl'],[/صندوق|نقد|بنك|مصرف|خزينه|كاش/,'cash'],[/مخزون|بضاعه/,'inv'],
+ [/اراضي|ارض|مباني|سيار|معدات|الات|اثاث|اجهزه|مضخات|خزانات|اصول ثابت|ممتلكات|تحسينات|شهره|برامج|حاسب/,'fa'],[/عهد|سلف|تامينات|دفعات مقدم|مدين|شيكات تحت/,'ca'],[/دائن|مستحق|امانات|دفعات من/,'cl']];
+let TF={t:{},m:{},cur:''}, tfTab='tb', tfFlt='', tfRaw=null, tfTm=0, tfNote=[];
+const tfCur=()=>TF.t[TF.cur], tfN=n=>n<0?'('+fmt(-n)+')':fmt(n), tfZ=n=>Math.abs(n)<0.005, tfSum=(a,f)=>r2n(a.reduce((s,x)=>s+f(x),0));
+const tfOp=r=>r2n(r.od-r.oc), tfMv=r=>r2n(r.md-r.mc), tfCl=r=>r2n(tfOp(r)+tfMv(r)), tfUsed=T=>T.rows.filter(r=>r.c!=='skip');
+const tfDoc=()=>JSON.parse(JSON.stringify(TF));
+function tfFlush(){ if(!tfTm) return; clearTimeout(tfTm); tfTm=0; wr('settings/tbfs',tfDoc()).catch(e=>errLog('tbfs',e)); }
+function tfSave(){ clearTimeout(tfTm); tfTm=setTimeout(tfFlush,350); }
+window.addEventListener('pagehide',tfFlush);
+function tfApply(d){ if(tfTm) return; const n={t:{...(d?.t||{})},m:{...(d?.m||{})},cur:d?.cur||''}; if(!n.t[n.cur]) n.cur=Object.keys(n.t)[0]||''; if(JSON.stringify(n)===JSON.stringify(TF)) return; TF=JSON.parse(JSON.stringify(n)); if(!$('#view-tbfs').hidden) renderTF(); }
+function tfGuess(r){ const n=normName(r.n); if(TF.m[n]) return [TF.m[n],0]; const raw=normDigits(r.n).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي'); for(const [re,c] of TFG) if(re.test(raw)) return [c,1]; const d=String(r.k||'')[0]; const c={1:'ca',2:'cl',3:'eq'}[d]; return [c||'',c?1:0]; }
+/* ---- قراءة الجدول والتعرّف على الأعمدة ---- */
+const TFK={'':'— تجاهل —',n:'اسم الحساب',k:'رقم الحساب',od:'افتتاحي مدين',oc:'افتتاحي دائن',on:'افتتاحي (صافي)',md:'حركة مدينة',mc:'حركة دائنة',mn:'الحركة (صافي)',fd:'نهائي مدين',fc:'نهائي دائن',fn:'نهائي (صافي)'};
+const tfV=c=>{ if(typeof c==='number') return c; let s=String(c??'').trim(); if(!s||/^[-–—]+$/.test(s)) return 0; let sg=1; if(/دائن/.test(s)) sg=-1; s=s.replace(/مدين|دائن/g,'').trim(); const v=parseNum(s); return isNaN(v)?NaN:sg*v; };
+const tfIsNum=c=>{ if(typeof c==='number') return true; const s=String(c??'').trim(); return /\d|[٠-٩]/.test(s)&&!isNaN(tfV(s)); };
+function tfDetect(rows){ const W=Math.max(...rows.map(r=>r.length)), tx=c=>String(c??'').trim().toLowerCase(), D=/مدين|debit|\bdr\b/, C=/دائن|credit|\bcr\b/, NM=/حساب|بيان|account|name/;
+  let h=-1; rows.slice(0,20).forEach((r,i)=>{ if(r.filter(c=>typeof c!=='number'&&(D.test(tx(c))||C.test(tx(c)))&&!/\d/.test(tx(c))).length>=2||(!r.some(tfIsNum)&&r.some(c=>NM.test(tx(c)))&&r.filter(c=>/رصيد|حرك|balance|movement/.test(tx(c))).length)) h=i; });
+  const map=Array(W).fill(''); let start=h+1, sure=true;
+  if(h>=0){ const up=h>0&&rows[h-1].filter(c=>tx(c)).length>=2&&!rows[h-1].some(tfIsNum)?rows[h-1]:[]; let last=''; const H=Array.from({length:W},(_,i)=>{ if(tx(up[i])) last=tx(up[i]); return ((up.length?last:'')+' '+tx(rows[h][i])).trim(); });
+    const free=[]; H.forEach((t,i)=>{ if(!t) return; const own=tx(rows[h][i])||tx(up[i]); const g=/افتتاح|اول|أول|سابق|بداي|opening/.test(t)?'o':/حرك|خلال|movement|period/.test(t)?'m':/ختام|نهائي|نهاي|اخر|آخر|رصيد|أرصد|ارصد|closing|balance/.test(t)?'f':''; const s=D.test(own)?'d':C.test(own)?'c':'';
+      if(!s&&!g){ if(/رقم|رمز|كود|code|\bno\b/.test(own)){ if(!map.includes('k')) map[i]='k'; } else if(NM.test(own)&&!/نوع|تصنيف|طبيع/.test(own)&&!map.includes('n')) map[i]='n'; return; }
+      if(!s){ if(!map.includes(g+'n')) map[i]=g+'n'; return; } if(g&&!map.includes(g+s)) map[i]=g+s; else free.push([i,s]); });
+    const ord=['o','m','f'].filter(g=>!map.includes(g+'d')&&!map.includes(g+'c')&&!map.includes(g+'n')), n=Math.ceil(free.length/2), use=n===1&&ord.includes('m')?['m']:ord; free.forEach(([i,s],j)=>{ const g=use[j>>1]; if(g) map[i]=g+s; else sure=false; });
+  } else start=Math.max(0,rows.findIndex(r=>r.some(tfIsNum)&&r.some(c=>tx(c)&&!tfIsNum(c))));
+  const body=rows.slice(start,start+200);
+  if(!map.includes('n')){ let b=-1,bn=0; for(let i=0;i<W;i++) if(!map[i]){ const q=body.filter(r=>tx(r[i])&&!tfIsNum(r[i])).length; if(q>bn){ bn=q; b=i; } } if(b>=0) map[b]='n'; else sure=false; }
+  if(h<0){ const ni=map.indexOf('n'), num=[]; for(let i=0;i<W;i++) if(i!==ni&&body.some(r=>tfIsNum(r[i]))&&!body.some(r=>tx(r[i])&&isNaN(tfV(r[i])))){ if(i<ni){ if(!map.includes('k')) map[i]='k'; } else num.push(i); }
+    const L={1:['fn'],2:['md','mc'],4:['od','oc','md','mc'],6:['od','oc','md','mc','fd','fc']}[num.length]; if(L) num.forEach((c,j)=>map[c]=L[j]); else sure=false; }
+  if(!map.some(k=>/^[omf]/.test(k))) sure=false; return {map,start,sure}; }
+function tfBuildRows(rows,map,start){ const ix=k=>map.indexOf(k), at=(r,k)=>ix(k)<0?'':r[ix(k)], has=g=>map.some(k=>k&&k[0]===g&&k!=='n'&&k!=='k'), note=[], bad=[], out=[], totals=[]; let miss=0;
+  const pair=(r,g)=>{ let d=tfV(at(r,g+'d')),c=tfV(at(r,g+'c')),n=tfV(at(r,g+'n')); if([d,c,n].some(isNaN)){ bad.push(String(at(r,'n')).trim()); d=d||0; c=c||0; n=n||0; } if(ix(g+'c')>=0&&c<0&&/دائن/.test(String(at(r,g+'c')))) c=-c; if(d<0){ c-=d; d=0; } if(c<0){ d-=c; c=0; } if(n>0) d+=n; else c-=n; return [r2n(d),r2n(c)]; };
+  for(const r of rows.slice(start)){ const n=String(at(r,'n')??'').trim(), k=String(at(r,'k')??'').trim(); const [od,oc]=pair(r,'o'); let [md,mc]=pair(r,'m'); const [fd,fc]=pair(r,'f'); if(!(od||oc||md||mc||fd||fc)) continue;
+    if(!has('m')&&has('f')){ const v=r2n(fd-fc-od+oc); md=v>0?v:0; mc=v<0?-v:0; } const x={n,k,od,oc,md,mc,c:'',g:0};
+    if(!n||/^(ال)?(اجمالي|إجمالي|مجموع|total|sum)/i.test(n)){ totals.push(x); if(!n&&k) { totals.pop(); x.n='حساب '+k; } else continue; }
+    if(has('m')&&has('f')&&!tfZ(tfCl(x)-(fd-fc))) miss++; out.push(x); }
+  const kd=out.filter(x=>x.k), kids=p=>kd.filter(x=>x!==p&&x.k.length>p.k.length&&x.k.startsWith(p.k)), leaf=new Map(kd.map(x=>[x,!kids(x).length])); let sk=0;
+  for(const p of kd) if(!leaf.get(p)){ const q=kids(p).filter(x=>leaf.get(x)); if(['od','oc','md','mc'].every(f=>Math.abs(tfSum(q,x=>x[f])-p[f])<0.02)||(tfZ(tfSum(q,tfOp)-tfOp(p))&&tfZ(tfSum(q,tfMv)-tfMv(p)))){ p.c='skip'; sk++; } }
+  for(const x of out) if(!x.c) [x.c,x.g]=tfGuess(x);
+  if(sk) note.push(`استُبعد ${sk} حساب تجميعي لأن مبلغه يساوي مجموع حساباته الفرعية. راجعها في الجدول إن لزم.`);
+  if(bad.length) note.push(`قيم غير مفهومة حُسبت صفراً في: ${[...new Set(bad)].slice(0,5).join('، ')}`);
+  if(miss) note.push(`الرصيد النهائي في الملف لا يطابق (الافتتاحي + الحركة) في ${miss} حساب. اعتُمد ما حسبه البرنامج.`);
+  const T=totals[totals.length-1], u=out.filter(x=>x.c!=='skip'); if(T&&has('m')&&['od','oc','md','mc'].some(f=>Math.abs(tfSum(u,x=>x[f])-T[f])>=0.02)) note.push('مجموع الحسابات لا يطابق سطر الإجمالي في الملف. تأكد من عدم وجود حسابات ناقصة أو مكررة.');
+  return {rows:out,note}; }
+function tfLoad(rows,o={}){ rows=rows.map(r=>Array.from(r,c=>typeof c==='number'?c:String(c??'').replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g,'').trim())).filter(r=>r.some(c=>c!=='')); if(!rows.length) return toast('الجدول فارغ');
+  const d=tfDetect(rows); tfRaw={rows,...d,sheets:o.sheets,sheet:o.sheet,wb:o.wb}; tfUseRaw(true); }
+function tfNew(){ const id='t'+Date.now().toString(36), y=todayISO().slice(0,4); TF.t[id]={co:'',from:y+'-01-01',to:y+'-12-31',inv:'',rows:[]}; TF.cur=id; tfTab='tb'; tfFlt=''; tfNote=[]; return TF.t[id]; }
+function tfUseRaw(first){ const b=tfBuildRows(tfRaw.rows,tfRaw.map,tfRaw.start); if(first&&(!tfCur()||tfCur().rows.length)&&!tfRaw.keep) tfNew(); if(!b.rows.length&&first) toast('لم أتعرف على الأعمدة. حدّدها من «ربط الأعمدة»'); tfCur().rows=b.rows; tfNote=b.note; tfTab='tb'; tfFlt=''; tfSave(); renderTF(); if(b.rows.length) toast('قُرئ '+b.rows.length+' حساب'); }
+function tfSheet(name){ const g=XLSX.utils.sheet_to_json(tfRaw.wb.Sheets[name],{header:1,raw:true,defval:''}); const keep=tfRaw; tfRaw=null; const f=g.filter(r=>r.some(c=>c!=='')); if(!f.length){ tfRaw=keep; return toast('الورقة فارغة'); } const d=tfDetect(f); tfRaw={...keep,rows:f,...d,sheet:name}; tfUseRaw(false); }
+async function tfFile(f){ const ext=f.name.split('.').pop().toLowerCase(); try{ if(ext==='xlsx'||ext==='xls'){ toast('جارٍ قراءة الملف…'); await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'); const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}); const get=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}), sheet=wb.SheetNames.find(n=>get(n).length>1)||wb.SheetNames[0]; tfLoad(get(sheet),{wb,sheets:wb.SheetNames,sheet}); } else tfLoad(parseDelim(await f.text())); }
+  catch(e){ errLog('tbfs file',e); toast('تعذّرت قراءة الملف. انسخ الجدول من Excel والصقه هنا'); } }
+/* ---- الحساب ---- */
+function tfCalc(T){ const U=tfUsed(T), by=c=>U.filter(r=>r.c===c), unc=U.filter(r=>!r.c&&!(tfZ(tfOp(r))&&tfZ(tfMv(r)))), PL=U.filter(r=>TFC[r.c]?.[1]==='P');
+  const invB=tfSum(by('inv'),tfCl), adj=T.inv===''||T.inv==null?0:r2n(invB-T.inv), hasO=PL.some(r=>!tfZ(tfOp(r)));
+  const L=(c,s)=>by(c).map(r=>({n:r.n,p:r2n(s*tfMv(r)),y:r2n(s*tfCl(r))})).filter(x=>!tfZ(x.p)||!tfZ(x.y)); const S=a=>({p:tfSum(a,x=>x.p),y:tfSum(a,x=>x.y)}), sub=(a,b)=>({p:r2n(a.p-b.p),y:r2n(a.y-b.y)});
+  const rev=L('rev',-1), cogs=L('cogs',1), exp=L('exp',1), oth=L('oth',-1), zk=L('zk',1); if(!tfZ(adj)) cogs.push({n:'رصيد المخزون في الجدول',p:invB,y:invB},{n:'يُطرح: مخزون آخر المدة',p:-T.inv,y:-T.inv});
+  const R=S(rev), C=S(cogs), G=sub(R,C), E=S(exp), O=sub(G,E), X=S(oth), B={p:r2n(O.p+X.p),y:r2n(O.y+X.y)}, Z=S(zk), N=sub(B,Z);
+  const prior=r2n(-tfSum(PL,tfOp)), sec={ca:[],fa:[],cl:[],nl:[],eq:[]}, fix=/مخصص|مجمع/;
+  const put=(s,n,f,o)=>{ if(!tfZ(f)||!tfZ(o)) sec[s].push({n,f:r2n(f),o:r2n(o)}); };
+  for(const c of ['cash','ca','inv','fa','cl','nl','eq']) for(const r of by(c)){ const f=tfCl(r), o=tfOp(r); if(c==='inv') put('ca',r.n,f,o); else if(c==='fa') put('fa',r.n,f,o); else if(c==='nl'||c==='eq') put(c,r.n,-f,-o); else if(fix.test(r.n)) c==='cl'?put('cl',r.n,-f,-o):put('ca',r.n,f,o); else { const a=x=>x>0?x:0, l=x=>x<0?-x:0; put('ca',r.n+(c==='cl'?' (رصيد مدين)':''),a(f),a(o)); put('cl',r.n+(c!=='cl'?' (رصيد دائن)':''),l(f),l(o)); } }
+  if(!tfZ(adj)) put('ca','تسوية المخزون إلى رصيد آخر المدة',-adj,0); put('eq','أرباح / (خسائر) سابقة غير مقفلة',prior,prior); put('eq','صافي ربح / (خسارة) الفترة',N.p,0);
+  const st=k=>{ const s=x=>tfSum(sec[x],r=>r[k]); const A=r2n(s('ca')+s('fa')), Lb=r2n(s('cl')+s('nl')), Q=s('eq'); return {ca:s('ca'),fa:s('fa'),cl:s('cl'),nl:s('nl'),A,L:Lb,E:Q,diff:r2n(A-Lb-Q)}; };
+  const loan=/قرض|قروض|تمويل|مرابح|تسهيلات/, dep=/مجمع/, mv=(a)=>a.map(r=>({n:r.n,v:r2n(-tfMv(r))})).filter(x=>!tfZ(x.v)); const wc=mv(U.filter(r=>['ca','inv'].includes(r.c)||(['cl','nl'].includes(r.c)&&!loan.test(r.n)))); if(!tfZ(adj)) wc.push({n:'تسوية المخزون إلى رصيد آخر المدة',v:adj});
+  const cf={dep:mv(U.filter(r=>r.c==='fa'&&dep.test(r.n))),wc,inv:mv(U.filter(r=>r.c==='fa'&&!dep.test(r.n))),fin:mv(U.filter(r=>r.c==='eq'||(['cl','nl'].includes(r.c)&&loan.test(r.n)))),open:tfSum(by('cash'),tfOp),close:tfSum(by('cash'),tfCl)}; const v=a=>tfSum(a,x=>x.v); cf.op=r2n(N.p+v(cf.dep)+v(cf.wc)); cf.iv=v(cf.inv); cf.fn=v(cf.fin); cf.flow=r2n(cf.op+cf.iv+cf.fn); cf.diff=r2n(cf.close-cf.open-cf.flow);
+  const tot=Object.fromEntries(['od','oc','md','mc'].map(k=>[k,tfSum(U,r=>r[k])])); tot.fd=tfSum(U,r=>Math.max(0,tfCl(r))); tot.fc=tfSum(U,r=>Math.max(0,-tfCl(r)));
+  return {U,unc,guess:U.filter(r=>r.g&&r.c).length,tot,dO:r2n(tot.od-tot.oc),dM:r2n(tot.md-tot.mc),hasO,rev,cogs,exp,oth,zk,R,C,G,E,O,X,B,Z,N,adj,sec,f:st('f'),o:st('o'),cf,noOpen:!U.some(r=>r.od||r.oc)}; }
+const tfOK=D=>!D.unc.length&&tfZ(D.dO)&&tfZ(D.dM);
+function tfRep(k,T,D){ const rows=[], g=(t,n)=>rows.push({cls:'grp',c:[t,...Array(n).fill('')]}), per='من '+T.from+' إلى '+T.to;
+  if(k==='is'){ const two=D.hasO, n=two?2:1, v=x=>two?[tfN(x.p),tfN(x.y)]:[tfN(x.p)], ln=a=>a.forEach(x=>rows.push({c:['   '+x.n,...v(x)]})), sb=(t,x,c='sub')=>rows.push({cls:c,c:[t,...v(x)]});
+    g('الإيرادات',n); ln(D.rev); sb('إجمالي الإيرادات',D.R); if(D.cogs.length){ g('تكلفة المبيعات',n); ln(D.cogs); sb('إجمالي تكلفة المبيعات',D.C); } sb('مجمل الربح / (الخسارة)',D.G,'big'); g('المصروفات',n); ln(D.exp); sb('إجمالي المصروفات',D.E); if(D.oth.length){ sb('ربح / (خسارة) التشغيل',D.O); g('إيرادات / (مصروفات) أخرى',n); ln(D.oth); } if(D.zk.length){ sb('الربح قبل الزكاة والضريبة',D.B); ln(D.zk); } sb('صافي ربح / (خسارة) الفترة',D.N,'big');
+    return {title:'قائمة الدخل',sub:per,cols:two?['البند','الفترة','من بداية السنة']:['البند','المبلغ'],rows}; }
+  if(k==='bs'){ const v=x=>[tfN(x.f),tfN(x.o)], S=(t,s,l)=>{ if(!D.sec[s].length) return; g(t,2); D.sec[s].forEach(x=>rows.push({c:['   '+x.n,...v(x)]})); rows.push({cls:'sub',c:[l,tfN(s==='eq'?D.f.E:D.f[s]),tfN(s==='eq'?D.o.E:D.o[s])]}); };
+    S('الأصول المتداولة','ca','إجمالي الأصول المتداولة'); S('الأصول غير المتداولة','fa','إجمالي الأصول غير المتداولة'); rows.push({cls:'big',c:['إجمالي الأصول',tfN(D.f.A),tfN(D.o.A)]}); S('الالتزامات المتداولة','cl','إجمالي الالتزامات المتداولة'); S('الالتزامات غير المتداولة','nl','إجمالي الالتزامات غير المتداولة'); rows.push({cls:'sub',c:['إجمالي الالتزامات',tfN(D.f.L),tfN(D.o.L)]}); S('حقوق الملكية','eq','إجمالي حقوق الملكية');
+    rows.push({cls:'big',c:['إجمالي الالتزامات وحقوق الملكية',tfN(r2n(D.f.L+D.f.E)),tfN(r2n(D.o.L+D.o.E))]}); if(!tfZ(D.f.diff)||!tfZ(D.o.diff)) rows.push({cls:'warnrow',c:['فرق غير موزون',tfN(D.f.diff),tfN(D.o.diff)]});
+    return {title:'قائمة المركز المالي',sub:'كما في '+T.to,cols:['البند','آخر الفترة','أول الفترة'],rows}; }
+  if(k==='cf'){ const F=D.cf, ln=a=>a.forEach(x=>rows.push({c:['   '+x.n,tfN(x.v)]})), sb=(t,x,c='sub')=>rows.push({cls:c,c:[t,tfN(x)]});
+    g('الأنشطة التشغيلية',1); ln([{n:'صافي ربح / (خسارة) الفترة',v:D.N.p}]); if(F.dep.length) ln(F.dep); ln(F.wc); sb('صافي النقد من الأنشطة التشغيلية',F.op); if(F.inv.length){ g('الأنشطة الاستثمارية',1); ln(F.inv); sb('صافي النقد من الأنشطة الاستثمارية',F.iv); } if(F.fin.length){ g('الأنشطة التمويلية',1); ln(F.fin); sb('صافي النقد من الأنشطة التمويلية',F.fn); } sb('صافي التغير في النقد',F.flow); sb('النقد أول الفترة',F.open); if(!tfZ(F.diff)) rows.push({cls:'warnrow',c:['فرق غير موزون',tfN(F.diff)]}); sb('النقد آخر الفترة',F.close,'big');
+    return {title:'قائمة التدفقات النقدية (الطريقة غير المباشرة)',sub:per,cols:['البند','المبلغ'],rows}; }
+  const z=x=>x?fmt(x):''; return {title:'ميزان المراجعة',sub:per,cols:['الحساب','افتتاحي مدين','افتتاحي دائن','حركة مدينة','حركة دائنة','نهائي مدين','نهائي دائن'],rows:D.U.map(r=>{ const f=tfCl(r); return {c:[r.n,z(r.od),z(r.oc),z(r.md),z(r.mc),f>0?fmt(f):'',f<0?fmt(-f):'']}; }).concat({cls:'big',c:['الإجمالي',...['od','oc','md','mc','fd','fc'].map(k=>fmt(D.tot[k]))]})}; }
+const TFT={tb:'الجدول والتصنيف',is:'قائمة الدخل',bs:'المركز المالي',cf:'التدفقات النقدية'};
+const tfName=T=>T.co||'منشأة بدون اسم';
+function tfSpec(k){ const T=tfCur(), D=tfCalc(T), R=tfRep(k,T,D), n=R.cols.length; return {co:tfName(T),orient:PR.orient,title:R.title,sub:R.sub,status:!tfOK(D)?'غير مكتملة':D.guess?'تصنيف غير معتمد':'',draft:true,meta:[['الفترة',T.from+' → '+T.to],['صافي الربح',tfN(D.N.p)],['إجمالي الأصول',tfN(D.f.A)],['النقد آخر الفترة',tfN(D.cf.close)]],cols:R.cols.map((h,i)=>({h,w:n===7?(i?12:28):n===3?(i?21:58):(i?30:70),k:i?'n':'t'})),rows:R.rows,sign:true,headH:132,file:R.title}; }
+function tfExcel(){ const T=tfCur(), D=tfCalc(T), num=v=>{ const s=String(v).replace(/,/g,''); return /^\(?\d+(\.\d+)?\)?$/.test(s)?(s[0]==='('?-+s.slice(1,-1):+s):v; }; window.__ledger.saveFile(`قوائم ${tfName(T)} ${T.to}.xlsx`,window.__xlsx.build(['tb','is','bs','cf'].map(k=>{ const R=tfRep(k,T,D); return {name:k==='cf'?'التدفقات النقدية':R.title,widths:R.cols.map((_,i)=>i?18:44),rows:[[tfName(T)],[R.title+' — '+R.sub],R.cols,...R.rows.map(r=>r.c.map((v,i)=>i?num(v):v.trim()))]}; }))); }
+function tfTemplate(){ const N=['الصندوق','البنك','العملاء','المخزون','مصروفات مدفوعة مقدماً','ضريبة المدخلات','المضخات والمعدات','مجمع إهلاك المضخات والمعدات','الموردون','ضريبة المخرجات','رواتب مستحقة','قرض طويل الأجل','رأس المال','جاري المالك','أرباح مبقاة','المبيعات','المشتريات','الرواتب','الإيجار','الكهرباء','الصيانة','مصروف الإهلاك']; window.__ledger.saveFile('نموذج ميزان المراجعة.xlsx',window.__xlsx.build([{name:'ميزان المراجعة',widths:[36,16,16,16,16],rows:[['الحساب','افتتاحي مدين','افتتاحي دائن','حركة مدينة','حركة دائنة'],...N.map(n=>[n,'','','',''])]}])); }
+/* ---- الشاشة ---- */
+function tfChecks(D){ const c=(ok,a,b)=>`<span class="tfc ${ok?'good':'bad'}">${ok?'✓':'!'} ${ok?a:b}</span>`; return c(tfZ(D.dO),'الافتتاحي متوازن','فرق الافتتاحي '+bd(D.dO))+c(tfZ(D.dM),'الحركة متوازنة','فرق الحركة '+bd(D.dM))+c(!D.unc.length,'كل الحسابات مصنّفة',D.unc.length+' بلا تصنيف')+(D.guess?`<span class="tfc warn">${D.guess} تصنيف مقترح للمراجعة</span>`:''); }
+const tfOpt=c=>`<option value="">اختر التصنيف</option>`+Object.entries(TFC).map(([k,v])=>`<option value="${k}" ${k===c?'selected':''}>${v[0]}</option>`).join('');
+function tfRow(r,i){ const f=tfCl(r), inp=(k,l)=>`<td data-l="${l}"><input class="num" inputmode="decimal" data-f="${k}" aria-label="${l}" value="${r[k]?fmtIn(r[k]):''}"></td>`; return `<tr data-i="${i}" class="${r.c==='skip'?'tfskip':''}"><td class="tfn"><input data-f="n" aria-label="اسم الحساب" value="${esc(r.n)}">${r.k?`<small><bdi dir="ltr">${esc(r.k)}</bdi></small>`:''}</td><td class="tfcl"><select data-f="c" aria-label="التصنيف" class="${r.c?(r.g?'g':''):'x'}">${tfOpt(r.c)}</select></td>${inp('od','افتتاحي مدين')}${inp('oc','افتتاحي دائن')}${inp('md','حركة مدينة')}${inp('mc','حركة دائنة')}<td class="r tff" data-l="الرصيد النهائي">${tfFin(f)}</td><td class="tfx"><button type="button" class="iconbtn" data-del aria-label="حذف السطر">×</button></td></tr>`; }
+const tfFin=f=>tfZ(f)?'0.00':`${fmt(Math.abs(f))} <small>${f>0?'مدين':'دائن'}</small>`;
+function tfFoot(D){ return `<tr class="tot"><td>الإجمالي</td><td></td>${['od','oc','md','mc'].map(k=>`<td class="r">${fmt(D.tot[k])}</td>`).join('')}<td class="r">${fmt(D.tot.fd)} / ${fmt(D.tot.fc)}</td><td></td></tr>`; }
+function tfRefresh(){ const D=tfCalc(tfCur()); $('#tf-chk').innerHTML=tfChecks(D); const f=$('#tf-foot'); if(f) f.innerHTML=tfFoot(D); const a=$('#tf-ok'); if(a) a.hidden=!D.guess; tfSave(); }
+function renderTF(){ const host=$('#tf-main'); if(!host) return; const T=tfCur(), ids=Object.keys(TF.t), ro=!canWrite('settings/tbfs','set'); if(!T||!T.rows.length) tfTab='tb'; const D=T&&tfCalc(T);
+  const input=`<div class="card tfin"><h3 class="sect" style="margin-top:0">أدخل ميزان المراجعة</h3><p class="hint">انسخ الجدول من Excel مع عناوينه والصقه هنا، أو اختر الملف. الأعمدة: اسم الحساب، والأرصدة الافتتاحية (مدين ودائن)، والحركات (مدينة ودائنة).</p><textarea id="tf-paste" rows="6" aria-label="لصق الجدول" placeholder="الصق الجدول هنا"></textarea><div class="row"><button type="button" class="btn primary" id="tf-read">قراءة الجدول</button><label class="btn">ملف Excel أو CSV<input type="file" id="tf-file" accept=".xlsx,.xls,.csv,.txt" hidden></label><button type="button" class="btn" id="tf-tpl">تنزيل نموذج فارغ</button><button type="button" class="btn" id="tf-man">إدخال يدوي</button></div></div>`;
+  const bar=ids.length?`<div class="lfilters tfbar"><label class="one">الجدول <select id="tf-sel" class="sorter">${ids.map(i=>`<option value="${i}" ${i===TF.cur?'selected':''}>${esc(tfName(TF.t[i]))} — ${TF.t[i].from.slice(0,7)} / ${TF.t[i].to.slice(0,7)}</option>`).join('')}</select></label><span class="spacer"></span><button type="button" class="btn" id="tf-new">منشأة أو فترة جديدة</button><button type="button" class="btn" id="tf-drop">حذف الجدول</button></div>`:'';
+  const map=tfRaw&&T?`<details class="card tfmap" ${tfRaw.sure&&T.rows.length?'':'open'}><summary><b>ربط الأعمدة</b> <span class="hint">افتحها إذا قُرئ عمود في غير مكانه</span></summary>${tfRaw.sheets&&tfRaw.sheets.length>1?`<label>ورقة Excel <select id="tf-sheet">${tfRaw.sheets.map(s=>`<option ${s===tfRaw.sheet?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`:''}<div class="gridwrap"><table class="lt"><thead><tr>${tfRaw.map.map((k,i)=>`<th><select data-col="${i}" aria-label="العمود ${i+1}">${Object.entries(TFK).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select></th>`).join('')}</tr></thead><tbody>${tfRaw.rows.slice(Math.max(0,tfRaw.start-2),tfRaw.start+3).map(r=>`<tr>${tfRaw.map.map((_,i)=>`<td>${esc(typeof r[i]==='number'?fmtIn(r[i])||'0':r[i]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:'';
+  if(!T){ host.innerHTML=input; } else { const fl=T.rows.map((r,i)=>[r,i]).filter(([r])=>!tfFlt||(tfFlt==='x'?!r.c:r.g));
+    const info=`<div class="lfilters tfinfo"><label>اسم المنشأة <input id="tf-co" value="${esc(T.co)}" placeholder="يظهر في رأس القوائم"></label><label>من <input type="date" id="tf-from" value="${T.from}"></label><label>إلى <input type="date" id="tf-to" value="${T.to}"></label><label>مخزون آخر المدة (اختياري) <input id="tf-inv" class="num" inputmode="decimal" value="${T.inv===''?'':T.inv===0?'0':fmtIn(+T.inv)}" placeholder="بالجرد"></label></div>`;
+    const tabs=`<div class="chips" id="tf-tabs">${Object.entries(TFT).map(([k,v])=>`<button type="button" class="fchip" data-t="${k}" aria-pressed="${k===tfTab}">${v}</button>`).join('')}</div>`;
+    let body=''; if(tfTab==='tb') body=`<div class="row tfact"><div class="chips" id="tf-flt">${[['','الكل'],['x','بلا تصنيف'],['g','مقترح']].map(([k,l])=>`<button type="button" class="fchip" data-k="${k}" aria-pressed="${k===tfFlt}">${l}</button>`).join('')}</div><span class="spacer"></span><button type="button" class="btn" id="tf-ok" ${D.guess?'':'hidden'}>اعتماد التصنيفات المقترحة</button><button type="button" class="btn" id="tf-add">إضافة حساب</button></div><div class="gridwrap tfgrid"><table class="lt"><thead><tr><th>الحساب</th><th>التصنيف</th><th class="n">افتتاحي مدين</th><th class="n">افتتاحي دائن</th><th class="n">حركة مدينة</th><th class="n">حركة دائنة</th><th class="n">الرصيد النهائي</th><th></th></tr></thead><tbody id="tf-body">${fl.map(([r,i])=>tfRow(r,i)).join('')||'<tr><td colspan="8" class="hint">لا توجد حسابات في هذه القائمة</td></tr>'}</tbody><tfoot id="tf-foot">${tfFoot(D)}</tfoot></table></div>`;
+    else { const R=tfRep(tfTab,T,D), w=[]; if(!tfOK(D)) w.push('القوائم غير مكتملة: '+[!tfZ(D.dO)&&'الأرصدة الافتتاحية غير متوازنة',!tfZ(D.dM)&&'الحركات غير متوازنة',D.unc.length&&('حسابات بلا تصنيف: '+D.unc.slice(0,5).map(r=>r.n).join('، ')+(D.unc.length>5?'…':''))].filter(Boolean).join('، ')); if(D.guess) w.push(`${D.guess} حساب بتصنيف مقترح من الاسم. راجعه في «الجدول والتصنيف» قبل اعتماد القوائم.`); if(tfTab==='cf'&&D.noOpen) w.push('الجدول بلا أرصدة افتتاحية، فتظهر الأرصدة كلها كحركة للفترة. لا تعتمد على هذه القائمة إلا إذا كانت المنشأة جديدة.');
+      body=w.map(x=>`<div class="bk-banner" style="margin:8px 0"><span>⚠</span><span>${esc(x)}</span></div>`).join('')+`<div class="row tfact"><span class="spacer"></span><button type="button" class="btn" id="tf-p1">طباعة هذه القائمة</button><button type="button" class="btn primary" id="tf-pa">طباعة الكل / PDF</button><button type="button" class="btn" id="tf-xl">Excel</button></div><div class="gridwrap"><table class="lt fs"><thead><tr>${R.cols.map((c,i)=>`<th class="${i?'n':''}">${c}</th>`).join('')}</tr></thead><tbody>${R.rows.map(r=>`<tr class="${r.cls||''}">${r.c.map((v,i)=>`<td class="${i?'r':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+    host.innerHTML=bar+info+(T.rows.length?`<div class="tfchk" id="tf-chk">${tfChecks(D)}</div>`+tfNote.map(x=>`<div class="bk-banner" style="margin:8px 0"><span>⚠</span><span>${esc(x)}</span></div>`).join('')+map+tabs+body:map+input); }
+  const on=(s,e,f)=>{ const x=$(s); if(x) x[e]=f; };
+  on('#tf-read','onclick',()=>{ const t=$('#tf-paste').value; if(!t.trim()) return toast('الصق الجدول أولاً'); tfLoad(t.includes('\t')?t.replace(/\r\n?/g,'\n').split('\n').map(r=>r.split('\t')):parseDelim(t)); }); on('#tf-file','onchange',e=>{ if(e.target.files[0]) tfFile(e.target.files[0]); }); on('#tf-tpl','onclick',tfTemplate);
+  const blank=()=>({n:'',k:'',od:0,oc:0,md:0,mc:0,c:'',g:0}); on('#tf-man','onclick',()=>{ const t=tfCur()||tfNew(); tfRaw=null; t.rows=Array.from({length:8},blank); tfSave(); renderTF(); $('#tf-body input').focus(); });
+  on('#tf-sel','onchange',e=>{ TF.cur=e.target.value; tfRaw=null; tfNote=[]; tfFlt=''; tfSave(); renderTF(); }); on('#tf-new','onclick',()=>{ tfNew(); tfRaw=null; tfSave(); renderTF(); });
+  on('#tf-drop','onclick',()=>{ if(!confirm(`حذف جدول «${tfName(T)}»؟ لا يؤثر الحذف على القيود.`)) return; delete TF.t[TF.cur]; TF.cur=Object.keys(TF.t)[0]||''; tfRaw=null; tfNote=[]; tfSave(); renderTF(); });
+  on('#tf-sheet','onchange',e=>tfSheet(e.target.value)); host.querySelectorAll('[data-col]').forEach(s=>s.onchange=()=>{ const i=+s.dataset.col; if(s.value) tfRaw.map=tfRaw.map.map((k,j)=>j!==i&&k===s.value?'':k); tfRaw.map[i]=s.value; tfRaw.sure=false; tfUseRaw(false); });
+  on('#tf-co','onchange',e=>{ T.co=e.target.value.trim(); tfSave(); const o=$('#tf-sel').selectedOptions[0]; o.textContent=o.textContent.replace(/^.*(?= — )/,()=>tfName(T)); }); const dt=k=>e=>{ if(!e.target.value) return e.target.value=T[k]; T[k]=e.target.value; if(T.from>T.to) toast('تاريخ البداية بعد النهاية'); tfSave(); renderTF(); }; on('#tf-from','onchange',dt('from')); on('#tf-to','onchange',dt('to'));
+  on('#tf-inv','onchange',e=>{ const s=e.target.value.trim(), v=parseNum(s); if(s&&(isNaN(v)||v<0)){ toast('اكتب قيمة المخزون رقماً'); e.target.value=T.inv===''?'':fmtIn(+T.inv); return; } T.inv=s?r2n(v):''; tfSave(); renderTF(); });
+  on('#tf-tabs','onclick',e=>{ const b=e.target.closest('[data-t]'); if(b){ tfTab=b.dataset.t; renderTF(); } }); on('#tf-flt','onclick',e=>{ const b=e.target.closest('[data-k]'); if(b){ tfFlt=b.dataset.k; renderTF(); } }); if($('#tf-tabs')) midChip('#tf-tabs');
+  on('#tf-ok','onclick',()=>{ T.rows.forEach(r=>{ if(r.g&&r.c){ r.g=0; if(r.c!=='skip') TF.m[normName(r.n)]=r.c; } }); tfFlt=''; tfSave(); renderTF(); toast('اعتُمدت التصنيفات وستُستخدم في الجداول القادمة'); }); on('#tf-add','onclick',()=>{ tfFlt=''; T.rows.push(blank()); tfSave(); renderTF(); const a=host.querySelectorAll('#tf-body [data-f=n]'); a[a.length-1].focus(); });
+  on('#tf-body','oninput',e=>{ const i=e.target, tr=i.closest('tr'), f=i.dataset.f; if(!f) return; const r=T.rows[+tr.dataset.i]; if(f==='c'){ r.c=i.value; r.g=0; i.className=r.c?'':'x'; tr.classList.toggle('tfskip',r.c==='skip'); if(r.c&&r.c!=='skip'&&r.n) TF.m[normName(r.n)]=r.c; } else if(f==='n'){ r.n=i.value; } else { const v=parseNum(i.value); i.classList.toggle('bad',isNaN(v)||v<0); r[f]=isNaN(v)||v<0?0:r2n(v); tr.querySelector('.tff').innerHTML=tfFin(tfCl(r)); } tfRefresh(); });
+  on('#tf-body','onchange',e=>{ const i=e.target, tr=i.closest('tr'); if(i.dataset.f!=='n') return; const r=T.rows[+tr.dataset.i]; r.n=r.n.trim(); if(!r.c||r.g){ [r.c,r.g]=tfGuess(r); const s=tr.querySelector('select'); s.value=r.c; s.className=r.c?(r.g?'g':''):'x'; tfRefresh(); } });
+  on('#tf-body','onclick',e=>{ if(!e.target.closest('[data-del]')) return; const i=+e.target.closest('tr').dataset.i, r=T.rows[i]; if((r.n||r.od||r.oc||r.md||r.mc)&&!confirm(`حذف «${r.n||'السطر'}» من الجدول؟`)) return; T.rows.splice(i,1); tfSave(); renderTF(); });
+  on('#tf-p1','onclick',()=>{ const k=tfTab; printMany(TFT[k],TFT[k]+'-'+tfName(T),()=>[tfSpec(k)]); }); on('#tf-pa','onclick',()=>printMany('القوائم المالية','القوائم-المالية-'+tfName(T),()=>['is','bs','cf','tb'].map(tfSpec))); on('#tf-xl','onclick',tfExcel);
+  if(ro) host.querySelectorAll('input,textarea,select:not(#tf-sel),#tf-new,#tf-drop,#tf-man,#tf-read,#tf-ok,#tf-add,[data-del]').forEach(x=>x.disabled=true); }
+jMobile.addEventListener('change',()=>{ if(!$('#view-tbfs').hidden) renderTF(); });
+VIEWS.push('tbfs'); TITLES.tbfs='القوائم من ميزان المراجعة';
+{ const _sv=showView; showView=function(v){ _sv(v); if(v==='tbfs') renderTF(); else tfFlush(); }; }
+
 try{ applyRole(); }catch(e){ errLog("silent",e); }
 function renderAll(){ if(!$('#view-orders').hidden&&!(document.activeElement&&document.activeElement.classList.contains('om-inv'))) renderOrders(); if(!$('#view-reader').hidden){ renderPrices(); renderPo(); } renderAccOptions(); fillSearchSelects(); renderStatus(); renderDayList(); renderUnknown(); renderLedgerSide(); renderLedger(); renderAccounts(); renderSearch(); renderHome(); }
 
