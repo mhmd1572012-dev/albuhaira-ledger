@@ -5,20 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دفتر قيود البحيرة — تسجيل الدخول</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#F2F2F7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر البحيرة">
 <script src="cloud.js?v=5"></script>
 <style>
-:root{--g:#0f5c4a;--g2:#13785f;--bg:#f3f6f5;--line:#d9e3df;--txt:#1d2b27;--mut:#62736d;--red:#b42318}
+:root{--g:#1a62cf;--g2:#2f7de6;--bg:#f2f2f7;--line:#dfe3ec;--txt:#0b0b0f;--mut:#5f5f68;--red:#b42318}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(1200px 600px at 80% -10%,#d9efe7 0,transparent 60%),var(--bg);font:15px/1.6 "Segoe UI",Tahoma,system-ui,sans-serif;color:var(--txt);padding:20px}
-.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;box-shadow:0 10px 40px rgba(15,92,74,.10)}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);font:15px/1.6 "Segoe UI",Tahoma,system-ui,sans-serif;color:var(--txt);padding:20px}
+.card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px 26px;box-shadow:0 10px 40px rgba(20,33,61,.08)}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--g2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
 h1{font-size:20px;margin:0}
 .sub{color:var(--mut);font-size:13px;margin:0 0 18px}
 h2{font-size:16px;margin:16px 0 12px}
 label{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
-input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;direction:ltr;text-align:left;background:#fbfdfc}
-input:focus{outline:2px solid #9fd3c2;border-color:var(--g2)}
+input{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;direction:ltr;text-align:left;background:#fff}
+input:focus{outline:2px solid #a9c8f5;border-color:var(--g2)}
 button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--g);color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer;margin-top:4px}
 button:disabled{opacity:.6;cursor:wait}
 .links{display:flex;justify-content:space-between;margin-top:14px;font-size:13px}
@@ -26,17 +33,19 @@ button:disabled{opacity:.6;cursor:wait}
 .msg{min-height:22px;font-size:13px;margin-top:12px}
 .msg.err{color:var(--red)}.msg.ok{color:var(--g)}
 .busy{text-align:center;padding:30px 0;color:var(--mut)}
-.spin{width:34px;height:34px;border:3px solid #d5e8e1;border-top-color:var(--g);border-radius:50%;margin:0 auto 12px;animation:s 1s linear infinite}
+.spin{width:34px;height:34px;border:3px solid #d9e4f6;border-top-color:var(--g);border-radius:50%;margin:0 auto 12px;animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main class="card">
-  <div class="brand"><div class="logo">ب</div><div><h1>دفتر قيود البحيرة</h1></div></div>
+  <div class="brand"><img class="logo" src="icons/icon-192.png" alt=""><div><h1>دفتر قيود البحيرة</h1></div></div>
   <p class="sub">النسخة السحابية — بياناتك محفوظة في قاعدة بيانات آمنة وتظهر على أي جهاز تدخل منه.</p>
 
   <section id="v-busy" class="busy"><div class="spin"></div><div id="busy-t">جارٍ التحميل…</div></section>
+
+  <section id="v-off" class="busy" hidden><p>لا يوجد اتصال بالإنترنت. بياناتك محفوظة، وسيفتح البرنامج عند عودة الاتصال.</p><button type="button" id="off-b">إعادة المحاولة</button></section>
 
   <form id="v-login" hidden>
     <h2>تسجيل الدخول</h2>
@@ -75,7 +84,7 @@ button:disabled{opacity:.6;cursor:wait}
 (function(){
 'use strict';
 var C=window.BuhairaCloud, $=function(s){return document.getElementById(s)};
-var views=['v-busy','v-login','v-signup','v-forgot','v-newpass'];
+var views=['v-busy','v-off','v-login','v-signup','v-forgot','v-newpass'];
 function show(v,keepMsg){views.forEach(function(x){$(x).hidden=x!==v}); if(!keepMsg) msg('');}
 function msg(t,ok){var m=$('msg');m.textContent=t||'';m.className='msg '+(ok?'ok':'err');}
 function busy(t){$('busy-t').textContent=t;show('v-busy',true);}
@@ -85,14 +94,17 @@ var here=C.homeUrl();
 
 function enter(){
   busy('جارٍ تنزيل بياناتك من السحابة…');
-  return C.prepare().then(function(){ location.replace('app.html'); })
-    .catch(function(e){ if(/no session/.test(e.message)||e.auth){show('v-login');return;} show('v-login',true); msg('تعذّر تحميل البيانات: '+err(e)); });
+  return C.prepare().then(function(){ var v=/^[a-z]+$/.exec(new URLSearchParams(location.search).get('view')||''); location.replace('app.html'+(v?'?view='+v[0]:'')); })
+    .catch(function(e){ if(/no session/.test(e.message)||e.auth){show('v-login');return;} if(/Failed to fetch|Load failed|NetworkError|تحقق من الاتصال/i.test(e.message)){show('v-off');return;} show('v-login',true); msg('تعذّر تحميل البيانات: '+err(e)); });
 }
 function withToken(access,refresh,expires_in){
   C.setSession({access_token:access,refresh_token:refresh,expires_in:+expires_in||3600});
   return fetch(C.cfg.url+'/auth/v1/user',{headers:{apikey:C.cfg.key,Authorization:'Bearer '+access}}).then(function(r){if(!r.ok) throw new Error('رابط غير صالح أو منتهي');return r.json()})
     .then(function(u){C.setSession({access_token:access,refresh_token:refresh,expires_in:+expires_in||3600,user:u});});
 }
+
+$('off-b').onclick=enter; window.addEventListener('online',function(){ if(!$('v-off').hidden) enter(); });
+if('serviceWorker' in navigator&&window.parent===window) window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
 
 $('v-login').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;msg('');
   C.authFetch('token?grant_type=password',{email:$('l-email').value.trim(),password:$('l-pass').value})

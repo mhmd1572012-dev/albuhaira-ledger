@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "دفتر قيود البحيرة",
+  "short_name": "دفتر البحيرة",
+  "description": "القيود والحسابات والمحطات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "قيد اليوم", "url": "./index.html?view=journal" },
+    { "name": "الموردون والحسابات", "url": "./index.html?view=accounts" },
+    { "name": "الأرصدة", "url": "./index.html?view=balances" }
+  ]
+}

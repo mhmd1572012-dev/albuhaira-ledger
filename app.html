@@ -22,6 +22,16 @@ try{var F=IDBFactory.prototype,o=F.open,d=F.deleteDatabase;F.open=function(n,v){
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{document.documentElement.dataset.skin=localStorage.getItem("bh.skin")||"light"}catch(e){ errLog("silent",e); }</script>
 <style id="pgsz"></style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" id="tc" content="#F2F2F7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دفتر البحيرة">
+<script>if(document.documentElement.dataset.skin==='dark')document.getElementById('tc').content='#0E0E11';
+var instEvt=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEvt=e});
+if('serviceWorker' in navigator&&window.parent===window)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){errLog('sw',e)})});</script>
 <title>دفتر قيود البحيرة — السحابي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1231,6 +1241,25 @@ body.selecting main.wrap{padding-bottom:110px!important}
   :is(#view-coa,#view-open) .stk td:nth-child(2)::before{display:none}
   #view-monthly .view-head{flex-wrap:wrap}#view-monthly .mbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#view-monthly .mbar>*{min-width:0}#view-monthly #m-copy{grid-column:1/-1}#view-monthly #m-chip{justify-self:start}#view-monthly .mbar label{flex-direction:column;align-items:stretch;gap:2px}#view-monthly .mbar :is(input){width:100%!important}#view-monthly .mbar .spacer{display:none}#view-monthly .mbar .btn{justify-content:center}
 }
+/* تسجيل الحسابات والتثبيت */
+#acc-bar{gap:8px;margin-bottom:14px}
+.jsheet .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jsheet .f2[hidden]{display:none}.jsheet .f2.vt{grid-template-columns:3fr 2fr}.jsheet .vt [data-f=vat]{font-size:15px;padding-inline:12px}.jline .nb{white-space:nowrap}.jsheet .f2>*{min-width:0}
+.jsheet select{height:48px;border-radius:16px;padding-inline:14px;font-size:16px;width:100%;min-width:0}.jsheet input{width:100%;min-width:0}
+.jsheet input[dir=ltr]{text-align:right}.jsheet .nt{margin:-6px 0 0;font-size:14px;color:var(--j-mut);line-height:1.6}
+.numl{max-height:46vh;overflow:auto}.numl>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--j-line)}.numl>div:last-child{border:0}
+.inst{padding:4px 22px 24px;font-size:16px;line-height:1.9}.inst ol{margin:0 0 14px;padding-inline-start:22px}.inst .nt{margin:0}
+#coa-main tr.grp td{padding:12px 14px;background:var(--j-soft)}
+#side #inst-btn[hidden]{display:none}
+@media (max-width:900px){
+  #acc-bar .btn{flex:1;justify-content:center;min-height:48px}
+  .jline .t b,.jline .t small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+  #side .nav .wopen{width:32px}#side .nav button{padding:8px 6px}
+  #view-coa #coa-main .lfilters .btn{flex:1 1 40%;justify-content:center}
+  #view-open #op-body tr{grid-template-columns:1fr 1fr;gap:8px 12px}
+  #view-open #op-body tr td:nth-child(1){grid-column:1/-1!important}#view-open #op-body tr td:nth-child(2){display:none!important}
+  #view-open #op-body tr td:nth-child(n+3){grid-column:auto!important;flex-flow:column!important;align-items:stretch!important;gap:2px!important}
+  #view-open #op-body tr td input{max-width:none!important;width:100%!important;flex:none!important}
+}
 </style>
 
 </head>
@@ -1258,36 +1287,38 @@ body.selecting main.wrap{padding-bottom:110px!important}
   <nav class="nav" id="nav" aria-label="الشاشات">
     <div class="navh">الرئيسية</div>
     <button data-go="home"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
+    <div class="navh">الحسابات</div>
+    <button data-go="accounts"><svg class="i"><use href="#i-accounts"/></svg>الموردون والحسابات</button>
+    <button data-go="coa"><svg class="i"><use href="#i-accounts"/></svg>دليل الحسابات</button>
+    <button data-go="open"><svg class="i"><use href="#i-journal"/></svg>الافتتاحي والإقفال</button>
+    <button data-go="balances"><svg class="i"><use href="#i-accounts"/></svg>الأرصدة</button>
+    <button data-go="ledger"><svg class="i"><use href="#i-ledger"/></svg>كشوف الحسابات</button>
+    <div class="navh">القيود</div>
     <button data-go="journal"><svg class="i"><use href="#i-journal"/></svg>قيد اليوم</button>
     <button data-go="custody"><svg class="i"><use href="#i-journal"/></svg>قيود العهد</button>
     <button data-go="reader"><svg class="i"><use href="#i-reader"/></svg>قارئ الطلبات</button>
     <button data-go="dispatch"><svg class="i"><use href="#i-reader"/></svg>قارئ اليومية</button>
+    <button data-go="search"><svg class="i"><use href="#i-search"/></svg>بحث الحركات</button>
+    <button data-go="chk"><svg class="i"><use href="#i-ledger"/></svg>فحص القيود</button>
     <div class="navh">المبيعات والمشتريات</div>
     <button data-go="docs"><svg class="i"><use href="#i-journal"/></svg>الفواتير والسندات</button>
-    <button data-go="recv"><svg class="i"><use href="#i-data"/></svg>أعمار الذمم والتحصيل</button>
+    <button data-go="orders"><svg class="i"><use href="#i-reader"/></svg>مراقبة الفواتير</button>
     <button data-go="prods"><svg class="i"><use href="#i-pump"/></svg>المنتجات والأسعار</button>
     <button data-go="inv"><svg class="i"><use href="#i-pump"/></svg>المخزون وهامش الربح</button>
-    <button data-go="orders"><svg class="i"><use href="#i-reader"/></svg>مراقبة الفواتير</button>
-    <button data-go="seq"><svg class="i"><use href="#i-data"/></svg>ترقيم المستندات</button>
+    <button data-go="recv"><svg class="i"><use href="#i-data"/></svg>أعمار الذمم والتحصيل</button>
+    <button data-go="aging"><svg class="i"><use href="#i-data"/></svg>أعمار ديون الموردين</button>
     <div class="navh">المحطات</div>
     <button data-go="stations"><svg class="i"><use href="#i-pump"/></svg>حسابات المحطات</button>
-    <div class="navh">الحسابات</div>
-    <button data-go="ledger"><svg class="i"><use href="#i-ledger"/></svg>كشوف الحسابات</button>
-    <button data-go="balances"><svg class="i"><use href="#i-accounts"/></svg>الأرصدة</button>
-    <button data-go="accounts"><svg class="i"><use href="#i-accounts"/></svg>الموردون</button>
-    <button data-go="coa"><svg class="i"><use href="#i-accounts"/></svg>دليل الحسابات</button>
-    <button data-go="open"><svg class="i"><use href="#i-journal"/></svg>الافتتاحي والإقفال</button>
-    <button data-go="chk"><svg class="i"><use href="#i-ledger"/></svg>فحص القيود</button>
-    <button data-go="tb"><svg class="i"><use href="#i-ledger"/></svg>ميزان المراجعة</button>
     <div class="navh">التقارير</div>
+    <button data-go="tb"><svg class="i"><use href="#i-ledger"/></svg>ميزان المراجعة</button>
     <button data-go="fs"><svg class="i"><use href="#i-ledger"/></svg>القوائم المالية والضريبة</button>
     <button data-go="tbfs"><svg class="i"><use href="#i-ledger"/></svg>القوائم من ميزان المراجعة</button>
-    <button data-go="aging"><svg class="i"><use href="#i-data"/></svg>أعمار ديون الموردين</button>
-    <button data-go="search"><svg class="i"><use href="#i-search"/></svg>البحث</button>
     <div class="navh">النظام</div>
     <button data-go="co"><svg class="i"><use href="#i-data"/></svg>المنشأة والإعدادات</button>
     <button data-go="usr"><svg class="i"><use href="#i-accounts"/></svg>المستخدمون</button>
+    <button data-go="seq"><svg class="i"><use href="#i-data"/></svg>ترقيم المستندات</button>
     <button data-go="data" id="nav-data" hidden><svg class="i"><use href="#i-data"/></svg>النسخ والتصدير</button>
+    <button type="button" id="inst-btn"><svg class="i"><use href="#i-data"/></svg>تثبيت كتطبيق</button>
   </nav>
 </aside>
 <div class="sidebk" id="sidebk"></div>
@@ -1623,12 +1654,7 @@ body.selecting main.wrap{padding-bottom:110px!important}
       <h2><span class="badge" style="background:var(--teal)"><svg class="i"><use href="#i-accounts"/></svg></span>الموردون والحسابات</h2>
     </div>
     <div class="jgroup kp" id="acc-kpis"></div>
-    <form class="addform" id="addform">
-      <input id="new-acc-name" placeholder="اسم المورد أو الحساب الجديد" aria-label="اسم الحساب الجديد" required>
-      <select id="new-acc-type" class="sorter" aria-label="نوع الحساب"><option>مورد</option><option>عميل</option><option>حساب جانبي</option><option>بنك وصندوق</option></select>
-      <input id="new-acc-phone" placeholder="الجوال (اختياري)" aria-label="الجوال" style="min-width:150px" inputmode="tel">
-      <button class="btn primary" type="submit">إضافة</button>
-    </form>
+    <div class="row" id="acc-bar"><button class="btn primary" type="button" id="acc-new">＋ حساب جديد</button><button class="btn" type="button" id="acc-num">ترقيم الحسابات</button></div>
     <div class="sidebar-tools" style="margin-bottom:10px">
       <input type="search" class="search" id="acc2-search" placeholder="بحث في الحسابات…" aria-label="بحث في الحسابات">
     </div>
@@ -1636,7 +1662,7 @@ body.selecting main.wrap{padding-bottom:110px!important}
     <div id="acc-list"></div>
     <div class="gridwrap">
       <table class="lt atable">
-        <thead><tr><th>اسم الحساب</th><th style="width:140px">النوع</th><th style="width:140px">الجوال</th><th style="width:190px">ملاحظات</th><th style="width:110px">آخر حركة</th><th class="n" style="width:80px">الحركات</th><th class="n" style="width:170px">الرصيد</th><th style="width:160px"></th></tr></thead>
+        <thead><tr><th style="width:72px">الرقم</th><th>اسم الحساب</th><th style="width:146px">النوع</th><th style="width:116px">الجوال</th><th style="width:130px">ملاحظات</th><th style="width:104px">آخر حركة</th><th class="n" style="width:70px">الحركات</th><th class="n" style="width:150px">الرصيد</th><th style="width:160px"></th></tr></thead>
         <tbody id="acc-body"></tbody>
       </table>
     </div>
@@ -4545,7 +4571,7 @@ $('#acc-sort').addEventListener('change',e=>{accSort=e.target.value; renderLedge
 $('#acclist').addEventListener('click',e=>{ const b=e.target.closest('[data-acc]'); if(!b) return; ledgerAcc=b.dataset.acc; lf={from:'',to:'',q:'',side:''}; stmOpen=true; stmMax=200; renderLedgerSide(); renderLedger(); if(jMobile.matches) scrollTo({top:0}); });
 /* على الجوال: القائمة أولاً ثم الكشف في شاشة مستقلة مع زر رجوع */
 let stmOpen=false, stmMax=200;
-jMobile.addEventListener('change',()=>{ renderHome(); renderLedger(); renderAccounts(); if(!$('#view-docs').hidden) renderDocs(); });
+jMobile.addEventListener('change',()=>{ renderHome(); renderLedger(); renderAccounts(); if(!$('#view-docs').hidden) renderDocs(); if(!$('#view-coa').hidden) renderCoa(); });
 function stmList(rows,open,di){
   const all=[...rows].reverse(), shown=all.slice(0,stmMax);
   return `<div class="jlist-h"><b>الحركات</b><span>${linesN(rows.length)} · الأحدث أولاً</span></div><div class="jgroup" id="stm-list">${shown.map(r=>{ const k=+r.debit?'dr':'cr', inv=(OM.m[ordKey(r.ref)]||{}).inv||'';
@@ -4686,27 +4712,29 @@ function searchFor(patch){ showView('search'); $('#sform').reset(); sAccs=patch.
 
 /* ---------- accounts ---------- */
 let confirmDel=null, acc2Type='';
+/* ترتيب واحد للحسابات في كل الشاشات: النوع، ثم الرقم إن وُجد، ثم الاسم */
+const accCmp=([,a],[,b])=>(TYPES.indexOf(a.type)-TYPES.indexOf(b.type))||(!!b.code-!!a.code)||(a.code&&b.code?+a.code-+b.code:0)||a.name.localeCompare(b.name,'ar');
 function renderAccounts(){
   const bal=balances(); const body=$('#acc-body');
-  let owe=0, due=0, sup=0; for(const [id,a] of accounts){ const b=bal.get(id)?.bal||0; if(b<0) owe+=-b; else due+=b; if(a.type==='مورد') sup++; }
-  $('#acc-kpis').innerHTML=dkCard('أرصدة دائنة',fmt(owe),'مستحقة عليكم','cr')+dkCard('أرصدة مدينة',fmt(due),'مستحقة لكم','dr')+dkCard('الحسابات',String(accounts.size),'منها '+sup+' مورد');
+  let owe=0, due=0, sup=0; for(const [id,a] of accounts){ const b=bal.get(id)?.bal||0; if(a.type==='مورد'){ sup++; if(b<0) owe-=b; } if(a.type==='عميل'&&b>0) due+=b; }
+  $('#acc-kpis').innerHTML=dkCard('مستحق للموردين',fmt(owe),'عليكم','cr')+dkCard('مستحق على العملاء',fmt(due),'لكم','dr')+dkCard('الحسابات',String(accounts.size),'منها '+sup+' مورد');
   typeChips($('#acc2-typechips'), acc2Type, t=>{acc2Type=t; renderAccounts();});
   const ml=$('#acc-list'); ml.innerHTML='';
-  if(!accounts.size){ ml.innerHTML='<div class="jgroup"><p class="jempty">لا حسابات بعد. أضف أول مورد أو عميل من الأعلى.</p></div>'; body.innerHTML='<tr><td colspan="8"><div class="empty">لا حسابات بعد. أضف أول مورد أو عميل من الأعلى.</div></td></tr>'; return; }
+  if(!accounts.size){ ml.innerHTML='<div class="jgroup"><p class="jempty">لا حسابات بعد. اضغط «حساب جديد» في الأعلى.</p></div>'; body.innerHTML='<tr><td colspan="9"><div class="empty">لا حسابات بعد. اضغط «حساب جديد» في الأعلى.</div></td></tr>'; return; }
   const q=normName($('#acc2-search').value);
-  const list=[...accounts.entries()].filter(([,a])=>(!q||normName(a.name).includes(q)||normName(a.phone).includes(q)||normName(a.notes).includes(q))&&(!acc2Type||(a.type||'أخرى')===acc2Type));
-  if(!list.length){ ml.innerHTML='<div class="jgroup"><p class="jempty">لا حسابات تطابق البحث</p></div>'; body.innerHTML='<tr><td colspan="8"><div class="empty" style="padding:24px">لا حسابات تطابق البحث</div></td></tr>'; return; }
-  if(jMobile.matches){ const g=new Map(); [...list].sort((a,b)=>a[1].name.localeCompare(b[1].name,'ar')).forEach(x=>{ const t=x[1].type||'أخرى'; g.has(t)?g.get(t).push(x):g.set(t,[x]); });
+  const list=[...accounts.entries()].filter(([,a])=>(!q||normName(a.name).includes(q)||normName(a.phone).includes(q)||normName(a.notes).includes(q)||String(a.code||'').startsWith(q))&&(!acc2Type||(a.type||'أخرى')===acc2Type));
+  if(!list.length){ ml.innerHTML='<div class="jgroup"><p class="jempty">لا حسابات تطابق البحث</p></div>'; body.innerHTML='<tr><td colspan="9"><div class="empty" style="padding:24px">لا حسابات تطابق البحث</div></td></tr>'; return; }
+  if(jMobile.matches){ const g=new Map(); [...list].sort(accCmp).forEach(x=>{ const t=x[1].type||'أخرى'; g.has(t)?g.get(t).push(x):g.set(t,[x]); });
     const ix=t=>{ const i=TYPES.indexOf(t); return i<0?99:i; };
-    ml.innerHTML=[...g].sort((a,b)=>ix(a[0])-ix(b[0])).map(([t,l])=>`<h3 class="gh">${esc(t)} <small>${l.length}</small></h3><div class="jgroup">${l.map(([id,a])=>`<button type="button" class="jline" data-id="${id}">${balInner({...a,type:a.phone||''},bal.get(id)||{bal:0})}</button>`).join('')}</div>`).join(''); body.innerHTML=''; return; }
-  body.innerHTML=list.sort((a,b)=>(TYPES.indexOf(a[1].type)-TYPES.indexOf(b[1].type))||a[1].name.localeCompare(b[1].name,'ar')).map(([id,a])=>{ const e=bal.get(id)||{bal:0,n:0,last:''};
-    return `<tr data-id="${id}"><td><input value="${esc(a.name)}" data-f="name" aria-label="اسم الحساب"></td>
+    ml.innerHTML=[...g].sort((a,b)=>ix(a[0])-ix(b[0])).map(([t,l])=>`<h3 class="gh">${esc(t)} <small>${l.length}</small></h3><div class="jgroup">${l.map(([id,a])=>`<button type="button" class="jline" data-id="${id}">${balInner({...a,type:[a.code,a.phone].filter(Boolean).join(' · ')},bal.get(id)||{bal:0})}</button>`).join('')}</div>`).join(''); body.innerHTML=''; return; }
+  body.innerHTML=list.sort(accCmp).map(([id,a])=>{ const e=bal.get(id)||{bal:0,n:0,last:''};
+    return `<tr data-id="${id}"><td class="num">${esc(a.code||'—')}</td><td><input value="${esc(a.name)}" data-f="name" aria-label="اسم الحساب"></td>
       <td><select data-f="type" aria-label="النوع">${TYPES.map(t=>`<option ${t===a.type?'selected':''}>${t}</option>`).join('')}</select></td>
       <td><input value="${esc(a.phone||'')}" data-f="phone" class="num" style="text-align:right" placeholder="—" aria-label="الجوال" inputmode="tel"></td>
       <td><input value="${esc(a.notes||'')}" data-f="notes" placeholder="—" aria-label="ملاحظات"></td>
       <td class="d">${e.last||'—'}</td>
       <td class="r num">${e.n}</td><td class="r num ${cls(e.bal)}">${fmt(Math.abs(e.bal))} <small>${sideLabel(e.bal)}</small></td>
-      <td style="white-space:nowrap">${e.n? `<button class="btn ghost" data-open="${id}">الكشف</button><button class="btn ghost" data-find="${id}">الحركات</button>` : (confirmDel===id?`<button class="btn danger" data-delacc="${id}">تأكيد الحذف</button>`:`<button class="btn ghost danger" data-askdel="${id}">حذف</button>`)}</td></tr>`; }).join('');
+      <td style="white-space:nowrap"><button class="btn ghost" data-edit="${id}">تعديل</button>${e.n? `<button class="btn ghost" data-open="${id}">الكشف</button>` : (confirmDel===id?`<button class="btn danger" data-delacc="${id}">تأكيد الحذف</button>`:`<button class="btn ghost danger" data-askdel="${id}">حذف</button>`)}</td></tr>`; }).join('');
 }
 $('#acc2-search').addEventListener('input',()=>renderAccounts());
 async function saveAccField(id,el){
@@ -4719,32 +4747,83 @@ $('#acc-body').addEventListener('change',e=>saveAccField(e.target.closest('tr')?
 async function delAcc(id){ if(!db) return; try{ await db.doc('accounts/'+id).delete(); accounts.delete(id); confirmDel=null; renderAll(); toast('حُذف الحساب'); }catch(err){ toast(writeErr(err)); } }
 /* بطاقة الحساب على الجوال */
 $('#acc-list').addEventListener('click',e=>{ const b=e.target.closest('[data-id]'); if(b) openAcc(b.dataset.id); });
-function openAcc(id){
-  const a=accounts.get(id); if(!a) return; const n=balances().get(id)?.n||0;
-  const box=eModal(`<div class="mh"><h2>${esc(a.name)}</h2><button type="button" class="jx" id="ac-x" aria-label="إغلاق">×</button></div><form novalidate>
-    <label>اسم الحساب<input data-f="name" value="${esc(a.name)}" autocomplete="off"></label>
+/* أرقام الحسابات: أول خانتين للمجموعة ثم تسلسل من ثلاث خانات */
+const CODET={'بنك وصندوق':'11','عميل':'12','مورد':'21'}, CODEC={asset:'13',liab:'22',equity:'31',rev:'41',cogs:'51',exp:'61'};
+const codePre=a=>CODET[a.type]&&clsOf({type:a.type,cls:a.cls})===TYPECLS[a.type]?CODET[a.type]:CODEC[clsOf(a)]||'91';
+function nextCode(a,skip){ const p=codePre(a), re=new RegExp('^'+p+'\\d{3,}$'); let m=0; for(const [id,x] of accounts) if(id!==skip&&re.test(x.code||'')) m=Math.max(m,+x.code.slice(2)); return p+String(m+1).padStart(3,'0'); }
+const toDig=v=>String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+function codeErr(v,id){ if(!v) return ''; if(!/^\d{1,12}$/.test(v)) return 'رقم الحساب أرقام فقط'; const x=[...accounts].find(([k,a])=>k!==id&&a.code===v); return x?'الرقم مستخدم في حساب «'+x[1].name+'»':''; }
+/* الرصيد الافتتاحي لحساب واحد: يعدّل سطره وسطر المقابل في القيد الافتتاحي ولا يمس بقية الأسطر */
+const opnDays=id=>[...days].filter(([,d])=>(d.lines||[]).some(l=>l.ref==='OPENING'&&l.acc===id)).map(x=>x[0]);
+const opnDay=id=>opnDays(id)[0]||opnExisting().date||yearStart();
+async function setOpening(id,net){ const d=opnDay(id), left=[]; let old=0;
+  for(const l of days.get(d)?.lines||[]) if(l.ref==='OPENING'&&l.acc===id) old+=(+l.debit||0)-(+l.credit||0); else left.push(l);
+  const dl=r2n(net-old); if(!dl) return; const sid=await sysAcc('opening'), i=left.findIndex(l=>l.ref==='OPENING'&&l.acc===sid), at=i<0?left.length:i;
+  const c=r2n((i<0?0:(+left[i].debit||0)-(+left[i].credit||0))-dl), add=[];
+  if(net) add.push({acc:id,debit:net>0?net:0,credit:net<0?-net:0,ref:'OPENING',desc:'رصيد افتتاحي'});
+  if(c) add.push({...(i<0?{ref:'OPENING',desc:'مقابل الأرصدة الافتتاحية'}:left[i]),acc:sid,debit:c>0?c:0,credit:c<0?-c:0});
+  left.splice(at,i<0?0:1,...add);
+  if(left.length){ await db.doc('days/'+d).set({date:d,lines:left,updatedAt:new Date().toISOString()}); days.set(d,{date:d,lines:left}); } else { await db.doc('days/'+d).delete(); days.delete(d); }
+  if(opn.rows) opn.rows[id]={dr:net>0?net:'',cr:net<0?-net:''}; }
+/* بطاقة الحساب: إضافة وتعديل بترتيب واحد */
+function openAcc(id,type){
+  const isNew=!id, a=isNew?{type:type||'مورد'}:accounts.get(id); if(!a) return; const n=isNew?0:balances().get(id)?.n||0;
+  const od=isNew?[]:opnDays(id), oe=isNew?null:opnExisting().m.get(id), o0=oe?r2n(oe.dr-oe.cr):0, oday=opnDay(id), noOpen=a.sys==='opening'||(ROLE_HIDE[roleNow()]||[]).includes('open'), oLock=isLocked(oday)||od.length>1;
+  const F=(f,l,x='')=>`<label>${l}<input data-f="${f}" value="${esc(a[f]||'')}" autocomplete="off" ${x}></label>`;
+  const box=eModal(`<div class="mh"><h2>${isNew?'حساب جديد':esc(a.name)}</h2><button type="button" class="jx" id="ac-x" aria-label="إغلاق">×</button></div><form novalidate>
     <label>النوع<select data-f="type">${[...new Set([...TYPES,a.type].filter(Boolean))].map(t=>`<option ${t===a.type?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
-    <label>الجوال<input data-f="phone" value="${esc(a.phone||'')}" inputmode="tel" autocomplete="off"></label>
-    <label>ملاحظات<input data-f="notes" value="${esc(a.notes||'')}" autocomplete="off"></label>
-    <button type="submit" class="btn primary">حفظ</button>
-    <div class="row">${n?'<button type="button" class="btn" id="ac-led" style="flex:1">كشف الحساب</button><button type="button" class="btn" id="ac-find" style="flex:1">الحركات</button>':'<button type="button" class="btn danger" id="ac-del" style="flex:1">حذف الحساب</button>'}</div></form>`);
-  box.classList.add('jsheet'); const q=x=>box.querySelector(x); q('#ac-x').onclick=closeModal;
+    ${F('name','اسم الحساب')}
+    <div class="f2"><label>التصنيف المحاسبي<select data-f="cls"></select></label>${F('code','رقم الحساب','inputmode="numeric" dir="ltr"')}</div>
+    ${noOpen?'':`<div class="f2"><label>الرصيد الافتتاحي<input data-o="amt" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0.00" value="${o0?fmtIn(Math.abs(o0)):''}" ${oLock?'disabled':''}></label><label>الجهة<select data-o="side" ${oLock?'disabled':''}><option value="1">مدين (لنا)</option><option value="-1">دائن (علينا)</option></select></label></div><p class="nt">${oLock?'يُعدّل من شاشة «الافتتاحي والإقفال»':'يُسجَّل في القيد الافتتاحي بتاريخ <bdi dir="ltr">'+oday+'</bdi>'}</p>`}
+    ${F('phone','الجوال','inputmode="tel" dir="ltr"')}
+    <div class="f2 vt">${F('vat','الرقم الضريبي','inputmode="numeric" maxlength="15" dir="ltr"')}${F('addr','العنوان')}</div>
+    ${F('notes','ملاحظات')}
+    <p class="er" role="alert"></p>
+    <div class="row"><button type="submit" class="btn primary" style="flex:1">حفظ</button>${isNew?'<button type="button" class="btn" id="ac-more" style="flex:1">حفظ وإضافة آخر</button>':''}</div>
+    ${isNew?'':`<div class="row">${n?'<button type="button" class="btn" id="ac-led" style="flex:1">كشف الحساب</button><button type="button" class="btn" id="ac-find" style="flex:1">الحركات</button>':'<button type="button" class="btn danger" id="ac-del" style="flex:1">حذف الحساب</button>'}</div>`}</form>`);
+  box.classList.add('jsheet'); const q=x=>box.querySelector(x), f=k=>q(`[data-f=${k}]`), er=t=>{ q('.er').textContent=t; return false; }; q('#ac-x').onclick=closeModal;
+  let clsT=!!a.cls, codeT=!isNew, sideT=!!o0; const cur=()=>({type:f('type').value,cls:f('cls').value,sys:a.sys});
+  /* الحقول التابعة للنوع: التصنيف والرقم وجهة الرصيد تُقترح إلى أن تُعدَّل باليد */
+  const sync=()=>{ const t=f('type').value, au=SYSCLS[a.sys]||TYPECLS[t]||'', el=f('cls'); let v=clsT?(el.value||a.cls||''):(au?'':(isNew?guessCls({name:f('name').value}):'')); if(v===au) v='';
+    el.innerHTML=`<option value="">${au?CLS[au]+' (تلقائي)':'— غير مصنّف —'}</option>`+Object.entries(CLS).filter(([k])=>k!==au).map(([k,l])=>`<option value="${k}">${l}</option>`).join(''); el.value=v;
+    if(!codeT) f('code').value=nextCode(cur()); q('.vt').hidden=!['عميل','مورد'].includes(t)&&!a.vat&&!a.addr;
+    if(!noOpen&&!sideT) q('[data-o=side]').value=['liab','equity','rev'].includes(clsOf(cur()))?'-1':'1'; };
+  if(a.cls){ f('cls').innerHTML=`<option value="${a.cls}"></option>`; } sync(); if(o0) q('[data-o=side]').value=o0<0?'-1':'1';
+  f('type').onchange=sync; f('cls').onchange=()=>{ clsT=true; if(!codeT) f('code').value=nextCode(cur()); if(!noOpen&&!sideT) sync(); }; f('code').oninput=()=>codeT=true; if(!noOpen) q('[data-o=side]').onchange=()=>sideT=true;
+  f('name').oninput=()=>{ if(isNew&&!clsT) sync(); }; box.addEventListener('input',()=>er(''));
   if(n){ q('#ac-led').onclick=()=>{ closeModal(); openLedger(id); }; q('#ac-find').onclick=()=>{ closeModal(); searchFor({acc:id}); }; }
-  else q('#ac-del').onclick=async e=>{ const b=e.target; if(!b.dataset.ok){ b.dataset.ok=1; b.textContent='تأكيد الحذف'; return; } closeModal(); await delAcc(id); };
-  q('form').onsubmit=async e=>{ e.preventDefault(); for(const el of box.querySelectorAll('[data-f]')){ const f=el.dataset.f; if(el.value.trim()!==String(a[f]||'')&&!await saveAccField(id,el)) return; } closeModal(); renderAccounts(); };
+  else if(!isNew) q('#ac-del').onclick=async e=>{ const b=e.target; if(!b.dataset.ok){ b.dataset.ok=1; b.textContent='تأكيد الحذف'; return; } closeModal(); await delAcc(id); renderCoa(); };
+  let saving=false;
+  const save=async()=>{ if(!db||saving) return false; const p={}; for(const k of ['name','type','cls','code','phone','vat','addr','notes']){ let v=f(k).value.trim(); if(['code','vat','phone'].includes(k)) v=toDig(v); if(v!==String(a[k]||'')) p[k]=v; }
+    const nm=f('name').value.trim(); if(!nm){ f('name').focus(); return er('اكتب اسم الحساب'); }
+    const ot=findAcc(nm); if(ot&&ot!==id&&normName(accounts.get(ot).name)===normName(nm)){ f('name').focus(); return er('يوجد حساب بنفس الاسم'); }
+    const ce=codeErr(toDig(f('code').value),id); if(ce&&p.code!==undefined){ f('code').focus(); return er(ce); }
+    if(p.vat&&!/^3\d{13}3$/.test(p.vat)){ f('vat').focus(); return er('الرقم الضريبي 15 رقماً يبدأ وينتهي بـ 3'); }
+    let net=o0; if(!noOpen&&!oLock){ const t=q('[data-o=amt]').value.trim(), x=t?parseNum(t):0; if(isNaN(x)||x<0){ q('[data-o=amt]').focus(); return er('الرصيد الافتتاحي غير صحيح'); } net=r2n(x*+q('[data-o=side]').value); }
+    if(!Object.keys(p).length&&net===o0) return true;
+    saving=true; const nid=id||'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    try{ await atomic(async()=>{ if(isNew){ const doc={...Object.fromEntries(Object.entries({...p,name:nm,type:f('type').value}).filter(([,v])=>v)),createdAt:new Date().toISOString()}; await db.doc('accounts/'+nid).set(doc); accounts.set(nid,doc); } else if(Object.keys(p).length){ await db.doc('accounts/'+nid).update(p); Object.assign(accounts.get(nid),p); } if(net!==o0) await setOpening(nid,net); });
+    }catch(err){ saving=false; return er(writeErr(err)); }
+    saving=false; renderAccOptions(); fillSearchSelects(); afterPost(); if(!$('#view-coa').hidden) renderCoa(); if(!$('#view-open').hidden) renderOpen(); toast(isNew?'أُضيف الحساب':'حُفظ التعديل'); return true; };
+  q('form').onsubmit=async e=>{ e.preventDefault(); if(await save()) closeModal(); };
+  if(isNew){ q('#ac-more').onclick=async()=>{ if(await save()) openAcc(null,f('type').value); }; f('name').focus(); }
 }
+/* ترقيم الحسابات التي لا رقم لها. لا يغيّر رقماً موجوداً */
+function numAccs(){ const L=[...accounts].filter(([,a])=>!a.code).sort(accCmp); if(!L.length) return toast('كل الحسابات مرقّمة');
+  const m={}, plan=L.map(([id,a])=>{ const p=codePre(a); m[p]=m[p]===undefined?+nextCode(a).slice(2):m[p]+1; return [id,a,p+String(m[p]).padStart(3,'0')]; });
+  const box=eModal(`<div class="mh"><h2>ترقيم الحسابات</h2><button type="button" class="jx" aria-label="إغلاق">×</button></div><form><p class="nt" style="margin:0">سيُعطى رقم لكل حساب بلا رقم (${plan.length}). الأسماء والأرصدة والقيود لا تتغير، ويمكنك تعديل أي رقم لاحقاً.</p><div class="numl">${plan.map(([,a,c])=>`<div><b>${esc(a.name)}</b><span class="num">${c}</span></div>`).join('')}</div><button type="submit" class="btn primary">ترقيم</button></form>`);
+  box.classList.add('jsheet'); box.querySelector('.jx').onclick=closeModal;
+  box.querySelector('form').onsubmit=async e=>{ e.preventDefault(); try{ await atomic(async()=>{ for(const [id,,c] of plan) await db.doc('accounts/'+id).update({code:c}); }); for(const [id,,c] of plan) accounts.get(id).code=c; closeModal(); renderAccounts(); if(!$('#view-coa').hidden) renderCoa(); toast('رُقّمت الحسابات'); }catch(err){ toast(writeErr(err)); } }; }
+$('#acc-new').onclick=()=>openAcc(null,acc2Type&&TYPES.includes(acc2Type)?acc2Type:'');
+$('#acc-num').onclick=numAccs;
 function loadDraftKeep(){ if(!dirty) loadDraft(); }
 $('#acc-body').addEventListener('click',async e=>{
   const t=e.target;
   if(t.dataset.open){ openLedger(t.dataset.open); return; }
   if(t.dataset.find){ searchFor({acc:t.dataset.find}); return; }
+  if(t.dataset.edit){ openAcc(t.dataset.edit); return; }
   if(t.dataset.askdel){ confirmDel=t.dataset.askdel; renderAccounts(); return; }
   if(t.dataset.delacc) delAcc(t.dataset.delacc);
-});
-$('#addform').addEventListener('submit',async e=>{
-  e.preventDefault(); const n=$('#new-acc-name').value.trim(); if(!n) return;
-  const ex=findAcc(n); if(ex&&normName(accounts.get(ex).name)===normName(n)){ toast('الحساب موجود مسبقاً'); return; }
-  await createAccounts([n],$('#new-acc-type').value,{phone:$('#new-acc-phone').value.trim()}); $('#new-acc-name').value=''; $('#new-acc-phone').value=''; renderAccounts(); renderLedgerSide();
 });
 
 /* ===== Aramco purchase-order reader ===== */
@@ -5092,7 +5171,7 @@ const sk=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'k':String(Ma
 function dkCard(t,v,sub,k){ return `<div class="jline st">${k?`<span class="ja k-${k}">${jArrow(k)}</span>`:''}<span class="t"><b>${t}</b><small>${sub||''}</small></span><span class="v"><bdi dir="ltr">${v}</bdi></span></div>`; }
 /* سطر حساب موحّد: السهم للجهة، والاسم، والرصيد */
 const balKind=b=>b>0.005?'dr':b<-0.005?'cr':'';
-function balInner(a,e){ const k=balKind(e.bal); return `<span class="ja k-${k||'cr'}">${k?jArrow(k):''}</span><span class="t"><b>${esc(a.name)}</b><small>${[a.type,linesN(e.n||0),e.last?'آخرها '+e.last:''].filter(Boolean).map(esc).join(' · ')}</small></span><span class="v"><bdi dir="ltr">${fmt(Math.abs(e.bal))}</bdi><small class="k-${k||'cr'}">${sideLabel(e.bal)}</small></span>`; }
+function balInner(a,e){ const k=balKind(e.bal); return `<span class="ja k-${k||'cr'}">${k?jArrow(k):''}</span><span class="t"><b>${esc(a.name)}</b><small>${[a.type,linesN(e.n||0),e.last?'آخرها '+e.last:''].filter(Boolean).map(x=>`<span class="nb">${esc(x)}</span>`).join(' · ')}</small></span><span class="v"><bdi dir="ltr">${fmt(Math.abs(e.bal))}</bdi><small class="k-${k||'cr'}">${sideLabel(e.bal)}</small></span>`; }
 const linesN=n=>n===0?'بدون حركات':n===1?'حركة واحدة':n===2?'حركتان':n%100>=3&&n%100<=10?n+' حركات':n+' حركة';
 const r2n=n=>Math.round((+n||0)*100)/100;
 const store0=()=>window.__ledger.store;
@@ -5293,7 +5372,7 @@ $('#btn-print').onclick=()=>openPreview('journal');
 window.__doPrint=()=>{ if(!$('#view-journal').hidden) openPreview('journal'); else if(!$('#view-ledger').hidden&&ledgerAcc) openPreview('ledger'); else window.print(); };
 
 /* ---------- skin + sidebar ---------- */
-function syncSkin(){ const s=document.documentElement.dataset.skin||'light'; document.querySelectorAll('[data-skin-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skinSet===s)); }
+function syncSkin(){ const s=document.documentElement.dataset.skin||'light'; $('#tc').content=s==='dark'?'#0E0E11':'#F2F2F7'; document.querySelectorAll('[data-skin-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skinSet===s)); }
 document.querySelectorAll('[data-skin-set]').forEach(b=>b.onclick=()=>{ document.documentElement.dataset.skin=b.dataset.skinSet; try{localStorage.setItem('bh.skin',b.dataset.skinSet);}catch(__e){ errLog("silent",__e); } syncSkin(); stSkin(); renderHome(); });
 syncSkin();
 const TITLES={stations:'حسابات المحطات',home:'الرئيسية',journal:'قيد اليوم',custody:'قيود العهد',reader:'قارئ طلبات أرامكو',ledger:'كشوف الحسابات',orders:'مراقبة فواتير الشراء',aging:'أعمار ديون الموردين',tb:'ميزان المراجعة',docs:'الفواتير والسندات',dispatch:'قارئ اليومية',prods:'المنتجات والأسعار',seq:'ترقيم المستندات',balances:'الأرصدة',search:'بحث الحركات',accounts:'الموردون والحسابات',monthly:'جدول شهري',data:'النسخ والتصدير'};
@@ -5406,7 +5485,7 @@ function renderBalances(){
   const by={bal:(a,b)=>Math.abs(bal.get(b[0])?.bal||0)-Math.abs(bal.get(a[0])?.bal||0),name:(a,b)=>a[1].name.localeCompare(b[1].name,'ar'),recent:(a,b)=>(bal.get(b[0])?.last||'').localeCompare(bal.get(a[0])?.last||'')};
   list.sort(by[homeSort]||by.bal);
   const g=$('#bal-grid');
-  if(!accounts.size) g.innerHTML='<div class="empty" style="grid-column:1/-1"><b>لا حسابات بعد</b>أضف أول مورد من «الموردون والحسابات».</div>';
+  if(!accounts.size) g.innerHTML='<div class="empty" style="grid-column:1/-1"><b>لا حسابات بعد</b>اضغط «حساب جديد» في شاشة «الموردون والحسابات».</div>';
   else if(!list.length) g.innerHTML='<div class="empty" style="grid-column:1/-1">لا حسابات تطابق البحث أو الفلتر</div>';
   else { const row=([id,a])=>{ const e=bal.get(id)||{bal:0,n:0,last:''}, on=isAct(a);
       return `<div class="bcard ${on?'':'off'}" data-acc="${id}"><div class="brow"><button type="button" class="jline">${balInner({...a,type:on?'':'غير نشط'},e)}</button><button type="button" class="bopt" aria-label="خيارات ${esc(a.name)}" title="خيارات">⋯</button></div>${actMenu('acc',id,on)}</div>`; };
@@ -5738,8 +5817,8 @@ let tbf={type:'',asOf:'',q:'',zero:false,inact:false};
 function tbData(){ const m=new Map(); for(const l of allLines()){ if(tbf.asOf&&(l.date||'')>tbf.asOf) continue; const e=m.get(l.acc)||{dr:0,cr:0}; e.dr+=+l.debit||0; e.cr+=+l.credit||0; m.set(l.acc,e); }
   const all=[...m.values()].reduce((a,e)=>({dr:a.dr+e.dr,cr:a.cr+e.cr}),{dr:0,cr:0}); const q=normName(tbf.q); const rows=[];
   for(const [id,a] of accounts){ const e=m.get(id)||{dr:0,cr:0}; const bal=e.dr-e.cr; if(!tbf.zero&&Math.abs(bal)<0.005) continue; if(!tbf.inact&&a.active===false) continue; if(tbf.type&&(a.type||'أخرى')!==tbf.type) continue; if(q&&!normName(a.name).includes(q)) continue;
-    rows.push({id,name:a.name,type:a.type||'أخرى',dr:r2n(e.dr),cr:r2n(e.cr),bd:bal>0?r2n(bal):0,bc:bal<0?r2n(-bal):0}); }
-  rows.sort((a,b)=>{ const ti=TYPES.indexOf(a.type)-TYPES.indexOf(b.type); return ti||a.name.localeCompare(b.name,'ar'); });
+    rows.push({id,name:a.name,code:a.code,type:a.type||'أخرى',dr:r2n(e.dr),cr:r2n(e.cr),bd:bal>0?r2n(bal):0,bc:bal<0?r2n(-bal):0}); }
+  rows.sort((a,b)=>accCmp([,a],[,b]));
   const sum=r=>r.reduce((a,x)=>({dr:r2n(a.dr+x.dr),cr:r2n(a.cr+x.cr),bd:r2n(a.bd+x.bd),bc:r2n(a.bc+x.bc)}),{dr:0,cr:0,bd:0,bc:0});
   return {rows,tot:sum(rows),diff:r2n(all.dr-all.cr),sum}; }
 /* تقارير الجوال: سطر لكل حساب بدل الجدول العريض */
@@ -5904,17 +5983,20 @@ function renderCo(){ const host=$('#co-main'); if(!host) return; const c=CO(), c
 /* ---------- دليل الحسابات ---------- */
 let coaF={type:'',q:'',un:false};
 function renderCoa(){ const host=$('#coa-main'); if(!host) return; const q=normName(coaF.q);
-  const list=[...accounts.entries()].filter(([,a])=>(!coaF.type||a.type===coaF.type)&&(!q||normName(a.name).includes(q))&&(!coaF.un||!clsOf(a))).sort((x,y)=>(TYPES.indexOf(x[1].type)-TYPES.indexOf(y[1].type))||x[1].name.localeCompare(y[1].name,'ar'));
+  const list=[...accounts.entries()].filter(([,a])=>(!coaF.type||a.type===coaF.type)&&(!q||normName(a.name).includes(q)||String(a.code||'').startsWith(q))&&(!coaF.un||!clsOf(a))).sort((x,y)=>(x[1].code&&y[1].code?+x[1].code-+y[1].code:0)||(!!y[1].code-!!x[1].code)||accCmp(x,y)); const bal=balances(), m=jMobile.matches;
+  const grp=[...Object.entries(CLS),['','غير مصنّف']].map(([k,t])=>[k,t,list.filter(([,a])=>clsOf(a)===k)]).filter(g=>g[2].length), tot=g=>r2n(g[2].reduce((x,[id])=>x+(bal.get(id)?.bal||0),0)), gT=g=>{ const v=tot(g); return `${SELN.acc(g[2].length)} · <bdi dir="ltr">${fmt(Math.abs(v))}</bdi> ${sideLabel(v)}`; };
   const unc=[...accounts.values()].filter(a=>!clsOf(a)).length;
   host.innerHTML=`<div class="grid g4" style="margin-bottom:12px"><div class="card dk"><span class="ico">≡</span><small>عدد الحسابات</small><b>${accounts.size}</b><i>${list.length} ظاهر</i></div><div class="card dk ${unc?'bad':'good'}"><span class="ico">${unc?'!':'✓'}</span><small>غير مصنّفة</small><b>${unc}</b><i>${unc?'لن تظهر في القوائم المالية':'كل الحسابات مصنّفة'}</i></div></div>
-  <div class="lfilters"><select id="coa-type" class="sorter"><option value="">كل الأنواع</option>${TYPES.map(t=>`<option ${coaF.type===t?'selected':''}>${t}</option>`).join('')}</select><input type="search" id="coa-q" placeholder="بحث عن حساب" value="${esc(coaF.q)}"><label><input type="checkbox" id="coa-un" ${coaF.un?'checked':''}> غير المصنّفة فقط</label><span class="spacer"></span><button class="btn" id="coa-guess" type="button">اقتراح تصنيف تلقائي لغير المصنّفة</button></div>
-  <div class="gridwrap"><table class="lt"><thead><tr><th>الحساب</th><th>النوع</th><th>التصنيف المحاسبي</th><th>الرقم الضريبي</th><th>العنوان</th></tr></thead><tbody>${list.map(([id,a])=>{ const c=clsOf(a), fixed=!a.cls&&(SYSCLS[a.sys]||TYPECLS[a.type]);
-    return `<tr data-id="${id}"><td><b>${esc(a.name)}</b></td><td><span class="pill mut">${esc(a.type||'')}</span></td><td><select data-f="cls" class="sorter">${!c?'<option value="">— غير مصنّف —</option>':''}${Object.entries(CLS).map(([k,v])=>`<option value="${k}" ${c===k?'selected':''}>${v}</option>`).join('')}</select>${fixed?' <small class="muted">تلقائي</small>':''}</td><td><input data-f="vat" value="${esc(a.vat||'')}" style="width:150px" inputmode="numeric" maxlength="15" ${a.type==='عميل'||a.type==='مورد'?'':'disabled'}></td><td><input data-f="addr" value="${esc(a.addr||'')}" ${a.type==='عميل'||a.type==='مورد'?'':'disabled'}></td></tr>`; }).join('')||'<tr><td colspan="5"><div class="empty">لا حسابات</div></td></tr>'}</tbody></table></div>
+  <div class="lfilters"><select id="coa-type" class="sorter"><option value="">كل الأنواع</option>${TYPES.map(t=>`<option ${coaF.type===t?'selected':''}>${t}</option>`).join('')}</select><input type="search" id="coa-q" placeholder="بحث عن حساب" value="${esc(coaF.q)}"><label><input type="checkbox" id="coa-un" ${coaF.un?'checked':''}> غير المصنّفة فقط</label><span class="spacer"></span><button class="btn primary" id="coa-new" type="button">＋ حساب جديد</button><button class="btn" id="coa-num" type="button">ترقيم الحسابات</button><button class="btn" id="coa-guess" type="button">اقتراح تصنيف تلقائي لغير المصنّفة</button></div>
+  ${m?`<div id="coa-list">${grp.map(g=>`<h3 class="gh">${g[1]} <small>${gT(g)}</small></h3><div class="jgroup">${g[2].map(([id,a])=>`<button type="button" class="jline" data-id="${id}">${balInner({...a,type:[a.code,a.type].filter(Boolean).join(' · ')},{...(bal.get(id)||{bal:0}),last:''})}</button>`).join('')}</div>`).join('')||'<div class="jgroup"><p class="jempty">لا حسابات</p></div>'}</div>`:`<div class="gridwrap"><table class="lt"><thead><tr><th style="width:110px">الرقم</th><th>الحساب</th><th>النوع</th><th>التصنيف المحاسبي</th><th>الرقم الضريبي</th><th>العنوان</th></tr></thead><tbody>${grp.map(g=>`<tr class="grp"><td colspan="6"><b>${g[1]}</b> <small class="muted">${gT(g)}</small></td></tr>`+g[2].map(([id,a])=>{ const c=clsOf(a), fixed=!a.cls&&(SYSCLS[a.sys]||TYPECLS[a.type]);
+    return `<tr data-id="${id}"><td><input data-f="code" class="num" value="${esc(a.code||'')}" inputmode="numeric" maxlength="12" style="width:90px" aria-label="رقم الحساب"></td><td><button type="button" class="lnk" data-edit="${id}"><b>${esc(a.name)}</b></button></td><td><span class="pill mut">${esc(a.type||'')}</span></td><td><select data-f="cls" class="sorter">${!c?'<option value="">— غير مصنّف —</option>':''}${Object.entries(CLS).map(([k,v])=>`<option value="${k}" ${c===k?'selected':''}>${v}</option>`).join('')}</select>${fixed?' <small class="muted">تلقائي</small>':''}</td><td><input data-f="vat" value="${esc(a.vat||'')}" style="width:150px" inputmode="numeric" maxlength="15" ${a.type==='عميل'||a.type==='مورد'?'':'disabled'}></td><td><input data-f="addr" value="${esc(a.addr||'')}" ${a.type==='عميل'||a.type==='مورد'?'':'disabled'}></td></tr>`; }).join('')).join('')||'<tr><td colspan="6"><div class="empty">لا حسابات</div></td></tr>'}</tbody></table></div>`}
+  <p class="hint">أرقام الحسابات: 11 بنوك وصناديق، 12 عملاء، 13 أصول أخرى، 21 موردون، 22 خصوم أخرى، 31 حقوق ملكية، 41 إيرادات، 51 تكلفة، 61 مصروفات.</p>
   <p class="hint">العملاء أصول والموردون خصوم والبنك والصندوق أصول تلقائياً. صنّف «الحسابات الجانبية» (إيجار، رواتب، رأس مال، قروض…) لتظهر في قائمة الدخل والميزانية.</p>`;
   $('#coa-type').onchange=e=>{ coaF.type=e.target.value; renderCoa(); }; $('#coa-un').onchange=e=>{ coaF.un=e.target.checked; renderCoa(); };
   $('#coa-q').oninput=e=>{ coaF.q=e.target.value; clearTimeout(renderCoa.t); renderCoa.t=setTimeout(()=>{ renderCoa(); const s=$('#coa-q'); s.focus(); s.setSelectionRange(s.value.length,s.value.length); },250); };
   const setAcc=async(id,patch)=>{ try{ const a={...accounts.get(id),...patch}; await db.doc('accounts/'+id).set(a); accounts.set(id,a); }catch(e){ toast(writeErr(e)); } };
-  host.querySelector('tbody').onchange=async e=>{ const tr=e.target.closest('tr'), f=e.target.dataset.f; if(!tr||!f) return; const v=e.target.value.trim(); if(f==='vat'&&v&&!/^3\d{13}3$/.test(v)){ toast('الرقم الضريبي غير صحيح (15 رقماً يبدأ وينتهي بـ 3)'); e.target.value=accounts.get(tr.dataset.id).vat||''; return; } await setAcc(tr.dataset.id,{[f]:v}); if(f==='cls') renderCoa(); };
+  $('#coa-new').onclick=()=>openAcc(null,coaF.type); $('#coa-num').onclick=numAccs; host.onclick=e=>{ const b=e.target.closest('[data-edit],#coa-list [data-id]'); if(b) openAcc(b.dataset.edit||b.dataset.id); };
+  if(!m) host.querySelector('tbody').onchange=async e=>{ const tr=e.target.closest('tr'), f=e.target.dataset.f; if(!tr||!f) return; let v=e.target.value.trim(); if(f==='code'){ v=toDig(v); const x=codeErr(v,tr.dataset.id); if(x){ toast(x); e.target.value=accounts.get(tr.dataset.id).code||''; return; } } if(f==='vat'&&v&&!/^3\d{13}3$/.test(v)){ toast('الرقم الضريبي غير صحيح (15 رقماً يبدأ وينتهي بـ 3)'); e.target.value=accounts.get(tr.dataset.id).vat||''; return; } await setAcc(tr.dataset.id,{[f]:v}); if(f==='cls') renderCoa(); };
   $('#coa-guess').onclick=async()=>{ let n=0; for(const [id,a] of accounts){ if(clsOf(a)) continue; const g=guessCls(a); if(g){ await setAcc(id,{cls:g}); n++; } } toast(n?'صُنّف '+n+' حساب، راجعها':'لا توجد اقتراحات'); renderCoa(); }; }
 /* ---------- فحص القيود وموازنتها ---------- */
 let balAck=false;
@@ -5955,7 +6037,7 @@ async function balModal(diff,mode){ const ctr=diff>0?'susp':'purch'; const id=[.
 let opn={date:'',rows:null,paste:''};
 const opnExisting=()=>{ const m=new Map(); let date=''; for(const [d,doc] of days) for(const l of doc.lines||[]) if(l.ref==='OPENING'){ const a=accounts.get(l.acc); if(a&&a.sys==='opening') continue; const e=m.get(l.acc)||{dr:0,cr:0}; e.dr+=+l.debit||0; e.cr+=+l.credit||0; m.set(l.acc,e); date=d; } return {m,date}; };
 async function renderOpen(){ const host=$('#open-main'); if(!host) return; const ex=opnExisting(); if(!opn.date) opn.date=ex.date||yearStart(); if(!opn.rows){ opn.rows={}; for(const [id,e] of ex.m){ const n=r2n(e.dr-e.cr); opn.rows[id]=n>0?{dr:n,cr:''}:{dr:'',cr:-n}; } }
-  const list=[...accounts.entries()].filter(([,a])=>a.active!==false).sort((x,y)=>(TYPES.indexOf(x[1].type)-TYPES.indexOf(y[1].type))||x[1].name.localeCompare(y[1].name,'ar'));
+  const list=[...accounts.entries()].filter(([,a])=>a.active!==false).sort(accCmp);
   let tdr=0,tcr=0; for(const v of Object.values(opn.rows)){ tdr+=+v.dr||0; tcr+=+v.cr||0; }
   const yrs=[...new Set([...days.keys()].map(d=>d.slice(0,4)).concat(todayISO().slice(0,4)))].sort().reverse(); opn.yr=opn.yr||yrs[0]; const IS=isData(opn.yr+'-01-01',opn.yr+'-12-31'); const closed=[...days.values()].some(d=>(d.lines||[]).some(l=>l.ref==='CLOSE-'+opn.yr));
   host.innerHTML=`<div class="card"><h3 class="sect" style="margin-top:0">الأرصدة الافتتاحية</h3><p class="hint">أدخل رصيد كل حساب في بداية التشغيل (مدين أو دائن). يُرحَّل قيد واحد بتاريخ الافتتاح ويُقابَل بحساب «أرصدة افتتاحية» ضمن حقوق الملكية.</p>
@@ -6489,6 +6571,11 @@ window.addEventListener('click',e=>{ if(!(e.ctrlKey||e.metaKey)) return; const g
 window.__winState=()=>({view:ahd&&!$('#view-journal').hidden?'custody':VIEWS.find(v=>{ const e=$('#view-'+v); return e&&!e.hidden; })||'home',acc:$('#view-ledger').hidden?'':ledgerAcc});
 window.__winFlush=async()=>{ document.activeElement?.blur?.(); if(dirty) saveLocalDraft(); if(!$('#view-monthly').hidden&&$('#m-chip').classList.contains('dirty')){ clearTimeout(mSaveT); await mSave(); } };
 { const _sv=showView; showView=function(v){ if(!EMB&&v==='stations'){ const w=WINS.find(o=>o.v==='stations'); if(w){ winRaise(w); toast('حسابات المحطات مفتوحة في نافذة'); return; } } if(EMB&&v==='stations'&&URLQ.get('view')!=='stations'){ window.parent.__winOpen(v); return; } _sv(v); }; }
+/* تثبيت البرنامج على الجوال أو الكمبيوتر */
+{ const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true, b=$('#inst-btn'); b.hidden=st||EMB; window.addEventListener('appinstalled',()=>{ b.hidden=true; });
+  b.onclick=async()=>{ if(jMobile.matches) toggleMore(false); if(instEvt){ const e=instEvt; instEvt=null; try{ await e.prompt(); }catch(x){ errLog('install',x); } return; }
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const box=eModal(`<div class="mh"><h2>تثبيت كتطبيق</h2><button type="button" class="jx" aria-label="إغلاق">×</button></div><div class="inst">${ios?'<ol><li>افتح هذه الصفحة في متصفح Safari.</li><li>اضغط زر المشاركة <b>⬆︎</b>.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>':'<ol><li>افتح هذه الصفحة في متصفح Chrome أو متصفح سامسونج.</li><li>افتح قائمة المتصفح (<b>⋮</b> أو <b>☰</b>).</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li></ol>'}<p class="nt">ستظهر أيقونة «دفتر البحيرة» بين تطبيقاتك، ويفتح بشاشة كاملة وبنفس بياناتك. يحتاج إلى الإنترنت عند الفتح.</p></div>`); box.classList.add('jsheet'); box.querySelector('.jx').onclick=closeModal; }; }
 /* شاشة البداية من الرابط (نافذة أو تبويب) */
 function startView(){ const v=URLQ.get('view'); if(!v||!VIEWS.includes(v)) return; const a=URLQ.get('acc'); if(v==='ledger'&&a&&accounts.has(a)) openLedger(a); else if(!(v==='stations'&&!EMB)) showView(v); }
 
