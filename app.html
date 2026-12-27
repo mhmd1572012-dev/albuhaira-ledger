@@ -741,8 +741,8 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 :is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
 :is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
 :is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
+:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
+:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
 :is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
 .jgroup{background:var(--surface);border-radius:28px;padding:4px 18px}
 .jgroup .ja{flex:none;margin:0}
@@ -920,6 +920,7 @@ body.emb.st-full main.wrap{padding:0!important}body.emb.st-full #stFrame{height:
 @media screen{.kbt tbody tr:focus-within>td,.kbt td.kc{background:var(--j-here)!important}.kbt th.kc{background:var(--j-cell)!important;color:var(--surface)!important}
 .kbt td :is(input:not([type=checkbox]),select,textarea):focus{outline:0;background:var(--surface);box-shadow:0 0 0 3px var(--j-cell);scroll-margin:110px 60px}.kbt td input[type=checkbox]:focus{outline:3px solid var(--j-cell);outline-offset:2px}}
 .jline:focus-visible,#nav button:focus-visible{outline:3px solid var(--j-cell);outline-offset:-3px}
+#jbooks{margin:0 0 14px;padding-inline:0}
 /* ===== التحديد المتعدد ===== */
 .selbtn[aria-pressed=true]{background:var(--j-on)!important;font-weight:700}
 .pki{cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -1189,6 +1190,7 @@ body.selecting main.wrap{padding-bottom:110px!important}
     <div class="navh">الرئيسية</div>
     <button data-go="home"><svg class="i"><use href="#i-home"/></svg>الرئيسية</button>
     <button data-go="journal"><svg class="i"><use href="#i-journal"/></svg>قيد اليوم</button>
+    <button data-go="custody"><svg class="i"><use href="#i-journal"/></svg>قيود العهد</button>
     <button data-go="reader"><svg class="i"><use href="#i-reader"/></svg>قارئ الطلبات</button>
     <button data-go="dispatch"><svg class="i"><use href="#i-reader"/></svg>قارئ اليومية</button>
     <div class="navh">المبيعات والمشتريات</div>
@@ -1275,6 +1277,7 @@ body.selecting main.wrap{padding-bottom:110px!important}
         <button type="button" id="jl-find" aria-label="بحث في السطور" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
       </div>
     </div>
+    <div class="chips" id="jbooks"><button type="button" class="fchip" data-go="journal" aria-pressed="true">قيد اليوم</button><button type="button" class="fchip" data-go="custody" aria-pressed="false">قيود العهد</button></div>
     <input type="search" id="jl-q" placeholder="الاسم أو المرجع أو البيان" aria-label="بحث في السطور" hidden>
     <div class="panel">
       <div class="jcard" id="jalert" aria-live="polite" hidden></div>
@@ -4044,6 +4047,22 @@ let pendingNew = null;
 let pages = new Map();            // id -> {name, kind, lines|rows, ...}
 let curPage = null;               // journal page id when editing a page
 let curMonthly = null;
+/* قيود العهد: يوم مستقل لكل تاريخ محفوظ كصفحة قيود «ahd-التاريخ»، فتدخل في الأرصدة والكشوف والتقارير مثل اليومية */
+let ahd = false;
+const ahdDate=id=>String(id).startsWith('ahd-')?String(id).slice(4):'';
+const ahdDays=()=>[...pages.keys()].filter(id=>ahdDate(id)&&pages.get(id).lines?.length).map(ahdDate).sort();
+const jKey=d=>ahd?'page:ahd-'+d:d;
+const jDoc=d=>{ if(!ahd) return days.get(d); const p=pages.get('ahd-'+d); return p?.lines?.length?p:undefined; };
+const jDays=()=>ahd?ahdDays():sortedDays();
+/* يكتب قيد يوم في دفتره، ويحذفه إن خلا من السطور. المفتاح: «2026-01-31» أو «page:ahd-2026-01-31» */
+async function putBox(k,lines,at=new Date().toISOString()){
+  if(!k.startsWith('page:')){ if(lines.length){ await db.doc('days/'+k).set({date:k,lines,updatedAt:at}); days.set(k,{date:k,lines}); } else if(days.has(k)){ await db.doc('days/'+k).delete(); days.delete(k); } return; }
+  const id=k.slice(5), d=ahdDate(id);
+  if(d&&!lines.length){ if(pages.has(id)){ await db.doc('pages/'+id).delete(); pages.delete(id); } return; }
+  const doc={...(d?{name:'قيد عهدة '+d,kind:'journal',book:'ahd',day:d,createdAt:at}:{}),...pages.get(id),lines:d?lines.map(l=>({...l,date:d})):lines,updatedAt:at}; await db.doc('pages/'+id).set(doc); pages.set(id,doc);
+}
+function setBook(on){ if(ahd===on&&!(on&&curPage)) return; if(dirty) saveLocalDraft(); ahd=on; if(on) curPage=null; dirty=false; $('#day-search').value='';
+  $('#jt thead th:nth-child(2)').textContent=on?'اسم الحساب':'اسم العميل / المورد'; $('#jt thead th:nth-child(5)').textContent=on?'رقم المرجع':'رقم مرجع أرامكو'; $('#jside h4').textContent=on?'قيود العهد المرحّلة':'القيود المرحّلة'; loadDraft(); }
 const PALETTE=['#16A34A','#2563EB','#E11D48','#F59E0B','#0D9488','#7C3AED','#EA580C','#0EA5E9','#DB2777','#65A30D','#475569','#B45309'];
 function accColor(id){ const ids=[...accounts.keys()].sort(); const i=ids.indexOf(id); return PALETTE[(i<0?0:i)%PALETTE.length]; }
 
@@ -4105,9 +4124,9 @@ function balances(){
   for(const p of pages.values()) if(p.kind==='journal') for(const l of p.lines||[]) add(l,'');
   return m;
 }
-function dayIndex(){ const m=new Map(); sortedDays().forEach((d,i)=>m.set(d,i+1)); [...pages.entries()].filter(([,p])=>p.kind==='journal').sort((a,b)=>String(a[1].createdAt).localeCompare(String(b[1].createdAt))).forEach(([id],i)=>m.set('page:'+id,'ص'+(i+1))); return m; }
+function dayIndex(){ const m=new Map(); sortedDays().forEach((d,i)=>m.set(d,i+1)); ahdDays().forEach((d,i)=>m.set('page:ahd-'+d,'ع'+(i+1))); [...pages.entries()].filter(([id,p])=>p.kind==='journal'&&!ahdDate(id)).sort((a,b)=>String(a[1].createdAt).localeCompare(String(b[1].createdAt))).forEach(([id],i)=>m.set('page:'+id,'ص'+(i+1))); return m; }
 function entryNo(day,idx,di){ return (di||dayIndex()).get(day)+'/'+(idx+1); }
-function entryTitle(day){ return day.startsWith('page:') ? 'صفحة '+(pages.get(day.slice(5))?.name||'') : 'قيد يوم '+day; }
+function entryTitle(day){ const a=ahdDate(day.slice(5)); return a ? 'قيد عهدة يوم '+a : day.startsWith('page:') ? 'صفحة '+(pages.get(day.slice(5))?.name||'') : 'قيد يوم '+day; }
 function accName(id){ return accounts.get(id)?.name ?? id; }
 function typeChips(el, sel, onPick){
   const used=[...new Set([...accounts.values()].map(a=>a.type||'أخرى'))];
@@ -4116,7 +4135,8 @@ function typeChips(el, sel, onPick){
   el.onclick=e=>{ const b=e.target.closest('[data-t]'); if(b) onPick(b.dataset.t); };
 }
 function goEntry(day, idx){
-  if(day.startsWith('page:')){ openJournalPage(day.slice(5)); }
+  if(ahdDate(day.slice(5))){ showView('custody'); goDay(ahdDate(day.slice(5))); }
+  else if(day.startsWith('page:')){ openJournalPage(day.slice(5)); }
   else { showView('journal'); if(curPage||day!==curDay){ if(curPage){ curPage=null; curDay=day; loadDraft(); } else goDay(day); } }
   requestAnimationFrame(()=>{ const tr=jIsList()?$('#jlist').querySelector(`[data-line="${idx}"]`):$('#jt-body').querySelector(`tr[data-i="${idx}"]`); if(!tr) return; tr.classList.add('hl'); tr.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>tr.classList.remove('hl'),2600); });
 }
@@ -4127,10 +4147,10 @@ function sortedDays(){ return [...days.keys()].sort(); }
 const blankRow = () => ({acc:'',debit:'',credit:'',ref:'',desc:'',date:''});
 function rowEmpty(r){ return COLS.every(k=>!String(r[k]).trim()); }
 function ensureTail(){ let blanks=0; for(let i=draft.length-1;i>=0&&rowEmpty(draft[i]);i--) blanks++; const need=Math.max(0,(draft.length<15?15-draft.length:0), 3-blanks); for(let i=0;i<need;i++) draft.push(blankRow()); }
-function draftKey(){ return 'draft:'+(curPage?'p:'+curPage:curDay); }
+function draftKey(){ return 'draft:'+(curPage?'p:'+curPage:(ahd?'p:ahd-':'')+curDay); }
 function baseDate(){ return curPage?todayISO():curDay; }
 function loadDraft(){
-  const doc = curPage ? pages.get(curPage) : days.get(curDay);
+  const doc = curPage ? pages.get(curPage) : jDoc(curDay);
   draft = (doc?.lines||[]).map(l=>({acc:accounts.get(l.acc)?.name ?? l.acc, debit:fmtIn(+l.debit), credit:fmtIn(+l.credit), ref:l.ref||'', desc:l.desc||'', date:curPage?(l.date||''):((l.date&&l.date!==curDay)?l.date:'')}));
   ensureTail(); dirty=false; remoteChanged=false; pendingNew=null;
   renderJournal();
@@ -4251,7 +4271,7 @@ function placeChrome(){ const m=jMobile.matches, top=$('header.top'), side=$('#s
 function toolDot(){ const i=$('#vPill>i'), t=$('#vPill>span'); if(!i) return; $('#tool-dot').style.background=i.style.background; $('#tool-btn').title='الأدوات · '+(t?t.textContent:''); }
 function toggleTools(on){ $('#toolbox').hidden=!on; $('#tool-btn').setAttribute('aria-expanded',on); }
 function toggleMore(on){ if(on) placeChrome(); $('#side').classList.toggle('open',on); $('#sidebk').classList.toggle('show',on); $('#tab-more').setAttribute('aria-expanded',on); document.body.classList.toggle('side-open',on); try{ if(!EMB&&innerWidth>1180) localStorage.setItem('bh.side',on?'1':'0'); }catch(e){ errLog('silent',e); } }
-function syncTabs(v){ for(const x of ['home','journal','balances','ledger','accounts','docs']) document.body.classList.toggle('v-'+x,v===x); const t={home:'home',journal:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
+function syncTabs(v){ for(const x of ['home','journal','balances','ledger','accounts','docs']) document.body.classList.toggle('v-'+x,v===x||(x==='journal'&&v==='custody')); const t={home:'home',journal:'journal',custody:'journal',balances:'accounts',ledger:'accounts',accounts:'accounts'}[v]||'more';
   document.querySelectorAll('#tabbar [data-tab]').forEach(b=>{ if(b.dataset.tab===t) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }); }
 $('#tool-btn').onclick=()=>{ if($('#toolbox').hidden) placeChrome(); toggleTools($('#toolbox').hidden); };
 document.addEventListener('click',e=>{ if(!$('#toolbox').hidden&&!e.target.closest('#tool-btn')&&(!e.target.closest('#toolbox')||e.target.closest('button,#vPill'))) toggleTools(false); });
@@ -4261,12 +4281,13 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#side').classLi
 document.addEventListener('DOMContentLoaded',()=>{ setTimeout(placeChrome,0); setTimeout(placeChrome,1800); }); placeChrome();
 function renderStatus(){
   $('#jbar-day').hidden=!!curPage; $('#jbar-page').hidden=!curPage; $('#jside').hidden=!!curPage;
-  $('#jv-title').textContent = curPage ? 'صفحة قيود' : 'قيد اليوم';
+  $('#jv-title').textContent = curPage ? 'صفحة قيود' : ahd ? 'قيود العهد' : 'قيد اليوم';
+  document.querySelectorAll('#jbooks [data-go]').forEach(b=>b.setAttribute('aria-pressed',!curPage&&(b.dataset.go==='custody')===ahd));
   if(curPage){ const p=pages.get(curPage); if(!p) return; const pn=$('#page-name'); if(document.activeElement!==pn) pn.value=p.name||'';
     $('#page-sub').textContent=`${(p.lines||[]).length} سطر مرحّل`; const pc=$('#page-chip'); pc.className='chip '+(dirty?'dirty':'posted'); pc.textContent=dirty?'تعديلات غير مرحّلة':'مرحّلة'; $('#btn-discard').disabled=!dirty; $('#remote-notice').hidden=!remoteChanged; return; }
-  const doc=days.get(curDay); const ds=sortedDays(); const no = doc? ds.indexOf(curDay)+1 : null;
+  const doc=jDoc(curDay); const ds=jDays(); const no = doc? ds.indexOf(curDay)+1 : null;
   $('#day-title').textContent = weekday(curDay)+' '+curDay.split('-').reverse().join('/');
-  $('#day-sub').textContent = doc ? `قيد يومية رقم ${no} · ${doc.lines.length} سطر مرحّل` : 'لا يوجد قيد مرحّل لهذا اليوم';
+  $('#day-sub').textContent = doc ? `${ahd?'قيد عهدة':'قيد يومية'} رقم ${no} · ${doc.lines.length} سطر مرحّل` : ahd?'لا يوجد قيد عهدة مرحّل لهذا اليوم':'لا يوجد قيد مرحّل لهذا اليوم';
   const chip=$('#day-chip');
   if(dirty){ chip.className='chip dirty'; chip.textContent='تعديلات غير مرحّلة'; }
   else if(doc){ chip.className='chip posted'; chip.textContent='مرحّل'; }
@@ -4275,13 +4296,13 @@ function renderStatus(){
   $('#remote-notice').hidden=!remoteChanged;
 }
 function renderDayList(){
-  const ds=sortedDays(); const el=$('#daylist');
+  const ds=jDays(); const el=$('#daylist');
   if(!ds.length){ el.innerHTML='<div class="empty" style="padding:20px">لا قيود مرحّلة بعد. أدخل سطور اليوم ثم اضغط «ترحيل القيد».</div>'; return; }
   const q=normName($('#day-search').value);
-  const match=d=>{ if(!q) return true; if(d.includes(q)||d.split('-').reverse().join('/').includes(q)) return true; return days.get(d).lines.some(l=>String(l.ref).includes(q)||normName(l.desc).includes(q)||normName(accName(l.acc)).includes(q)); };
+  const match=d=>{ if(!q) return true; if(d.includes(q)||d.split('-').reverse().join('/').includes(q)) return true; return jDoc(d).lines.some(l=>String(l.ref).includes(q)||normName(l.desc).includes(q)||normName(accName(l.acc)).includes(q)); };
   const shown=ds.map((d,i)=>({d,i})).filter(({d})=>match(d));
   if(!shown.length){ el.innerHTML='<div class="empty" style="padding:20px">لا قيود تطابق البحث</div>'; return; }
-  el.innerHTML = shown.reverse().map(({d,i})=>{ const doc=days.get(d); let t=0; for(const l of doc.lines) t+=(+l.debit||0)+(+l.credit||0);
+  el.innerHTML = shown.reverse().map(({d,i})=>{ const doc=jDoc(d); let t=0; for(const l of doc.lines) t+=(+l.debit||0)+(+l.credit||0);
     return `<button class="dayrow ${d===curDay?'on':''}" data-day="${d}"><span><b>${weekday(d)} ${d.split('-').reverse().join('/')}</b><small>${linesCount(doc.lines.length)}</small></span><small>قيد ${i+1}</small></button>`; }).join('');
 }
 function renderUnknown(){
@@ -4290,7 +4311,7 @@ function renderUnknown(){
   if(!names.length){ el.hidden=true; renderJAlert(); return; }
   el.hidden=false; renderJAlert();
   el.innerHTML = `<span>${names.length===1?'اسم غير موجود في الحسابات':'أسماء غير موجودة في الحسابات'}: <b>${names.map(esc).join('، ')}</b></span>
-    <select id="unk-type" aria-label="نوع الحسابات الجديدة">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select>
+    <select id="unk-type" aria-label="نوع الحسابات الجديدة">${TYPES.map(t=>`<option ${ahd&&t==='حساب جانبي'?'selected':''}>${t}</option>`).join('')}</select>
     <button class="btn" id="btn-create-unk">إنشاؤها كحسابات جديدة</button>`;
   $('#btn-create-unk').onclick=()=>createAccounts(names,$('#unk-type').value);
 }
@@ -4363,7 +4384,7 @@ function goDay(d){ if(!d) return; if(dirty) saveLocalDraft(); curPage=null; curD
 $('#day-input').addEventListener('change',e=>goDay(e.target.value));
 $('#day-prev').onclick=()=>goDay(shiftDay(curDay,-1));
 $('#day-next').onclick=()=>goDay(shiftDay(curDay,1));
-function openToday(){ showView('journal'); goDay(todayISO()); setTimeout(()=>jIsList()?openLine(-1):focusCell(days.get(curDay)?.lines.length||0,0),50); }
+function openToday(){ showView(ahd?'custody':'journal'); goDay(todayISO()); setTimeout(()=>jIsList()?openLine(-1):focusCell(jDoc(curDay)?.lines.length||0,0),50); }
 $('#btn-today').onclick=openToday;
 $('#day-search').addEventListener('input',()=>renderDayList());
 $('#daylist').addEventListener('click',e=>{ const b=e.target.closest('[data-day]'); if(b) goDay(b.dataset.day); });
@@ -4400,7 +4421,7 @@ $('#btn-save').onclick=async()=>{
     else if(BALMODE()!=='off'&&!dr&&!cr) problems.push(`السطر ${k+1}: سطر بلا مبلغ`);
     if(!dt) problems.push(`السطر ${k+1}: تاريخ غير صحيح`);
     if(problems.length) continue;
-    const line={acc, debit:dr||0, credit:cr||0, ref:r.ref.trim(), desc:r.desc.trim(), by:who, at:stamp0, src:'journal'};
+    const line={acc, debit:dr||0, credit:cr||0, ref:r.ref.trim(), desc:r.desc.trim(), by:who, at:stamp0, src:ahd?'custody':'journal'};
     if(!byDate.has(dt)) byDate.set(dt,[]); byDate.get(dt).push(line);
   }
   if(!problems.length&&balMode!=='off'&&rows.length){ let hd=0,hc=0; for(const ls of byDate.values()) for(const l of ls){ if(l.debit>0) hd++; if(l.credit>0) hc++; } if(!hd||!hc) problems.push('القيد يحتاج طرفاً مديناً وطرفاً دائناً على الأقل'); else { const ids=new Set(); for(const ls of byDate.values()) for(const l of ls) ids.add(l.acc&&l.acc.id||l.acc); if(ids.size<2) problems.push('القيد يحتاج حسابين مختلفين على الأقل'); } }
@@ -4410,12 +4431,9 @@ $('#btn-save').onclick=async()=>{
     const stamp=new Date().toISOString(); let moved=0;
     await atomic(async()=>{ for(const [d,lines] of byDate){
       if(d===curDay){
-        if(lines.length) await db.doc('days/'+d).set({date:d,lines,updatedAt:stamp});
-        else if(days.has(d)) await db.doc('days/'+d).delete();
-        if(lines.length) days.set(d,{date:d,lines}); else days.delete(d);
+        await putBox(jKey(d),lines,stamp);
       } else {
-        const prev=days.get(d)?.lines||[]; const merged=[...prev,...lines]; moved+=lines.length;
-        await db.doc('days/'+d).set({date:d,lines:merged,updatedAt:stamp}); days.set(d,{date:d,lines:merged});
+        moved+=lines.length; await putBox(jKey(d),[...(jDoc(d)?.lines||[]),...lines],stamp);
       }
     } });
     try{localStorage.removeItem(draftKey());}catch(e){ errLog('removeDraft',e); }
@@ -4876,7 +4894,7 @@ function renderHome(){
     {go:'search',ic:'search',c:'var(--sky)',t:'بحث الحركات',s:`${nLines.toLocaleString('en-US')} حركة`},
     {go:'accounts',ic:'accounts',c:'var(--teal)',t:'الموردون والحسابات',s:`${sup} مورد`}
   ];
-  const pg=[...pages.entries()].sort((a,b)=>String(a[1].createdAt).localeCompare(String(b[1].createdAt)));
+  const pg=[...pages.entries()].filter(([id])=>!ahdDate(id)).sort((a,b)=>String(a[1].createdAt).localeCompare(String(b[1].createdAt)));
   let h=tiles.map(x=>`<button class="tile" data-go="${x.go}" style="--c:${x.c}"><span class="ic">${ICON(x.ic)}</span><b>${x.t}</b><small>${x.s}</small></button>`).join('');
   h+=pg.filter(([,p])=>p.active!==false).map(([id,p])=>`<button class="tile" data-page="${id}" style="--c:${p.kind==='monthly'?'var(--coral)':'var(--slate)'}"><span class="ic">${ICON(p.kind==='monthly'?'table':'page')}</span><b>${esc(p.name||'صفحة')}</b><small>${p.kind==='monthly'?'جدول شهري':((p.lines||[]).length+' سطر · ترحّل للأرصدة')}</small></button>`).join('');
   h+=`<button class="tile add" id="tile-new"><span class="ic">${ICON('plus')}</span><b>صفحة جديدة</b><small>صفحة قيود فارغة أو جدول شهري</small></button>`;
@@ -4900,8 +4918,8 @@ async function createPage(name,kind){
   const doc = kind==='monthly' ? {name,kind,vat:15,rows:{},createdAt:new Date().toISOString()} : {name,kind:'journal',lines:[],createdAt:new Date().toISOString()};
   try{ await db.doc('pages/'+id).set(doc); pages.set(id,doc); toast('أُنشئت الصفحة'); openPage(id); }catch(err){ toast(writeErr(err)); }
 }
-function openPage(id){ const p=pages.get(id); if(!p) return; if(p.kind==='monthly') openMonthly(id); else openJournalPage(id); }
-function openJournalPage(id){ if(dirty) saveLocalDraft(); curPage=id; showView('journal'); loadDraft(); }
+function openPage(id){ const p=pages.get(id); if(!p) return; if(ahdDate(id)){ showView('custody'); goDay(ahdDate(id)); return; } if(p.kind==='monthly') openMonthly(id); else openJournalPage(id); }
+function openJournalPage(id){ setBook(false); if(dirty) saveLocalDraft(); curPage=id; showView('journal'); loadDraft(); }
 async function savePage(){
   const p=pages.get(curPage); if(!p) return;
   const problems=[]; const lines=[];
@@ -5033,7 +5051,7 @@ function renderDash(bal,owe,due,net,td,tl){
   const bk=window.__ledger?.meta?.().backupAt; const bage=bk?Math.floor((Date.now()-bk)/864e5):null;
   /* التنبيهات: الأهم في البطاقة بزر واحد، والباقي أزرار صغيرة تحته */
   const alerts=[]; const AL=(t,b,attr)=>alerts.push({t,b,attr});
-  if(dirty) AL('قيد غير مرحّل في المسودة','إكمال القيد','data-go="journal"');
+  if(dirty) AL('قيد غير مرحّل في المسودة','إكمال القيد',ahd?'data-go="custody"':'data-go="journal"');
   { const wo=orderList().filter(o=>!o.inv&&!o.void&&o.posted).length; if(wo) AL(`${wo} طلب بدون فاتورة شراء`,'عرض الطلبات','data-go="orders"'); }
   if(dups) AL(`${dups} فاتورة بمرجع مكرر`,'مراجعة المكرر','data-sdup="1"');
   if(overpaid) AL(`${overpaid} مورد برصيد مدين (مدفوع زيادة)`,'عرض الأرصدة','data-go="balances"');
@@ -5092,15 +5110,15 @@ function journalSpec(orient){
     rows.push({c:[String(rows.length+1),r.acc||'',d?fmt(d):'',c?fmt(c):'',r.ref||'',r.desc||'',r.date||baseDate()]}); }
   if(!rows.length) return null;
   const land=orient==='landscape';
-  const cols=land?[['م',4,'c'],['اسم الحساب',20,'t'],['مدين',11,'n'],['دائن',11,'n'],['مرجع أرامكو',12,'n'],['البيان',30,'t'],['التاريخ',12,'n']]:[['م',4,'c'],['اسم الحساب',22,'t'],['مدين',12,'n'],['دائن',12,'n'],['مرجع أرامكو',14,'n'],['البيان',26,'t'],['التاريخ',10,'n']];
-  const posted=curPage?!!pages.get(curPage):days.has(curDay);
-  const no=days.has(curDay)?sortedDays().indexOf(curDay)+1:null;
-  const title=curPage?(pages.get(curPage)?.name||'صفحة قيود'):('قيد يومية'+(no?' رقم '+no:''));
+  const cols=land?[['م',4,'c'],['اسم الحساب',20,'t'],['مدين',11,'n'],['دائن',11,'n'],[ahd?'رقم المرجع':'مرجع أرامكو',12,'n'],['البيان',30,'t'],['التاريخ',12,'n']]:[['م',4,'c'],['اسم الحساب',22,'t'],['مدين',12,'n'],['دائن',12,'n'],[ahd?'رقم المرجع':'مرجع أرامكو',14,'n'],['البيان',26,'t'],['التاريخ',10,'n']];
+  const posted=curPage?!!pages.get(curPage):!!jDoc(curDay);
+  const no=!curPage&&jDoc(curDay)?jDays().indexOf(curDay)+1:null;
+  const title=curPage?(pages.get(curPage)?.name||'صفحة قيود'):((ahd?'قيد عهدة':'قيد يومية')+(no?' رقم '+no:''));
   const dateTxt=curPage?'صفحة قيود':weekday(curDay)+' '+curDay.split('-').reverse().join('/');
   return {orient,title,sub:dateTxt,status:dirty?'مسودة غير مرحّلة':(posted?'مرحّل':'غير مرحّل'),draft:dirty||!posted,
     meta:[['التاريخ',curPage?todayISO():curDay],['عدد الأسطر',String(rows.length)],['إجمالي المدين',fmt(dr)],['إجمالي الدائن',fmt(cr)],['الفرق',fmt(dr-cr)]],
     cols:cols.map(([h,w,k])=>({h,w,k})),rows,totals:{label:'الإجمالي · '+rows.length+' سطر',span:2,cells:[fmt(dr),fmt(cr)],rest:3},sign:true,headH:132,
-    file:'قيد-'+(curPage?(pages.get(curPage)?.name||'صفحة'):curDay)};
+    file:(ahd?'عهدة-':'قيد-')+(curPage?(pages.get(curPage)?.name||'صفحة'):curDay)};
 }
 function ledgerSpec(orient){
   if(!ledgerAcc||!accounts.has(ledgerAcc)) return null;
@@ -5167,7 +5185,7 @@ window.__doPrint=()=>{ if(!$('#view-journal').hidden) openPreview('journal'); el
 function syncSkin(){ const s=document.documentElement.dataset.skin||'light'; document.querySelectorAll('[data-skin-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skinSet===s)); }
 document.querySelectorAll('[data-skin-set]').forEach(b=>b.onclick=()=>{ document.documentElement.dataset.skin=b.dataset.skinSet; try{localStorage.setItem('bh.skin',b.dataset.skinSet);}catch(__e){ errLog("silent",__e); } syncSkin(); stSkin(); renderHome(); });
 syncSkin();
-const TITLES={stations:'حسابات المحطات',home:'الرئيسية',journal:'قيد اليوم',reader:'قارئ طلبات أرامكو',ledger:'كشوف الحسابات',orders:'مراقبة فواتير الشراء',aging:'أعمار ديون الموردين',tb:'ميزان المراجعة',docs:'الفواتير والسندات',dispatch:'قارئ اليومية',prods:'المنتجات والأسعار',seq:'ترقيم المستندات',balances:'الأرصدة',search:'بحث الحركات',accounts:'الموردون والحسابات',monthly:'جدول شهري',data:'النسخ والتصدير'};
+const TITLES={stations:'حسابات المحطات',home:'الرئيسية',journal:'قيد اليوم',custody:'قيود العهد',reader:'قارئ طلبات أرامكو',ledger:'كشوف الحسابات',orders:'مراقبة فواتير الشراء',aging:'أعمار ديون الموردين',tb:'ميزان المراجعة',docs:'الفواتير والسندات',dispatch:'قارئ اليومية',prods:'المنتجات والأسعار',seq:'ترقيم المستندات',balances:'الأرصدة',search:'بحث الحركات',accounts:'الموردون والحسابات',monthly:'جدول شهري',data:'النسخ والتصدير'};
 function setTop(v){ const t=$('#top-title'); if(t) t.textContent=(v==='journal'&&curPage)?'صفحة قيود':(TITLES[v]||''); if(innerWidth<1181) toggleMore(false); syncTabs(v); }
 $('#sidebk').onclick=()=>toggleMore(false);
 
@@ -5315,7 +5333,7 @@ const dayDiff=(a,b)=>{ const x=a.split('-').map(Number), y=b.split('-').map(Numb
 
 /* ---- 1) منع تكرار المراجع (جانب الدائن = الفواتير) ---- */
 const dupKey=l=>String(l.ref).trim()+'|'+l.acc;
-function savedCreditKeys(){ const m=new Map(); for(const l of allLines()){ if(!l.ref||!(+l.credit>0)) continue; if(curPage?l.day==='page:'+curPage:l.day===curDay) continue; const k=dupKey(l); m.set(k,(m.get(k)||0)+1); } return m; }
+function savedCreditKeys(){ const m=new Map(); for(const l of allLines()){ if(!l.ref||!(+l.credit>0)) continue; if(curPage?l.day==='page:'+curPage:l.day===jKey(curDay)) continue; const k=dupKey(l); m.set(k,(m.get(k)||0)+1); } return m; }
 function draftDups(){ const saved=savedCreditKeys(), seen=new Map(), bad=new Map();
   draft.forEach((r,i)=>{ if(rowEmpty(r)||!String(r.ref).trim()) return; const a=findAcc(r.acc); if(!a||!((parseNum(r.credit)||0)>0)) return; const k=dupKey({ref:r.ref,acc:a});
     if(saved.has(k)) bad.set(i,'saved'); if(seen.has(k)){ bad.set(i,'draft'); bad.set(seen.get(k),bad.get(seen.get(k))||'draft'); } else seen.set(k,i); });
@@ -5798,6 +5816,7 @@ async function balLine(diff,accId,ref,dateOverride,desc){ const L={acc:accId,deb
 async function autoBalance(u,accIds){ const accId=u.diff>0?accIds.dr:accIds.cr; /* زيادة مدين → نحتاج دائن */
   const line={acc:accId,debit:u.diff<0?r2n(-u.diff):0,credit:u.diff>0?r2n(u.diff):0,ref:'BAL-'+u.key,desc:'موازنة تلقائية — تحتاج مراجعة'};
   if(u.kind==='day'){ if(isLocked(u.key)) return false; const lines=[...(days.get(u.key).lines||[]),line]; await db.doc('days/'+u.key).set({date:u.key,lines,updatedAt:new Date().toISOString()}); days.set(u.key,{date:u.key,lines}); }
+  else if(ahdDate(u.key)){ if(isLocked(ahdDate(u.key))) return false; await putBox('page:'+u.key,[...pages.get(u.key).lines,line]); }
   else { const p=pages.get(u.key); const lines=[...(p.lines||[]),{...line,date:todayISO()}]; await db.doc('pages/'+u.key).set({...p,lines}); pages.set(u.key,{...p,lines}); } return true; }
 async function renderChk(){ const host=$('#chk-main'); if(!host) return; const U=unbalanced(); const tot=U.reduce((s,u)=>r2n(s+u.diff),0);
   const purchId=[...accounts.entries()].find(([,a])=>a.sys==='purch')?.[0], suspId=[...accounts.entries()].find(([,a])=>a.sys==='susp')?.[0];
@@ -5807,13 +5826,13 @@ async function renderChk(){ const host=$('#chk-main'); if(!host) return; const U
   <div class="card" style="margin-bottom:12px"><b>حسابا الموازنة التلقائية</b><div class="hint">القيد القديم الذي نقصه طرف يُكمَل بسطر موازنة على الحساب المختار. الدائن الزائد (فاتورة شراء بلا مقابل) يُقابَل بحساب المشتريات، والمدين الزائد (سداد بلا مقابل) بحساب معلّق ليُراجع.</div>
   <div class="fgrid" style="margin-top:8px"><label class="f"><span>عند زيادة الدائن يُدان (مدين) على</span><select id="chk-p">${opts(purchId||'')}<option value="__sys_purch" ${purchId?'':'selected'}>المشتريات (يُنشأ تلقائياً)</option></select></label><label class="f"><span>عند زيادة المدين يُقابَل (دائن) على</span><select id="chk-s">${opts(suspId||'')}<option value="__sys_susp" ${suspId?'':'selected'}>حساب معلّق (يُنشأ تلقائياً)</option></select></label></div>
   <div class="row" style="margin-top:10px"><button class="btn primary" id="chk-all" type="button" ${U.length?'':'disabled'}>موازنة كل القيود (${U.length})</button><button class="btn" id="chk-undo" type="button">تراجع عن كل الموازنات التلقائية</button></div></div>
-  <div class="gridwrap"><table class="lt"><thead><tr><th>القيد</th><th class="n">إجمالي المدين</th><th class="n">إجمالي الدائن</th><th class="n">الفرق</th><th>الحالة</th><th></th></tr></thead><tbody>${U.length?U.map(u=>`<tr data-k="${esc(u.key)}"><td class="d"><b>${esc(u.label)}</b> ${u.kind==='page'?'<span class="pill mut">صفحة</span>':''}</td><td class="r">${fmt(u.dr)}</td><td class="r">${fmt(u.cr)}</td><td class="r"><b>${fmt(u.diff)}</b></td><td>${u.diff>0?'<span class="pill warn">زيادة مدين</span>':'<span class="pill bad">زيادة دائن</span>'}</td><td class="acts2"><button class="btn sm" data-a="open" type="button">فتح</button><button class="btn sm" data-a="fix" type="button">موازنة</button></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty" style="padding:26px"><b>كل القيود متوازنة ✓</b></div></td></tr>'}</tbody></table></div>`;
+  <div class="gridwrap"><table class="lt"><thead><tr><th>القيد</th><th class="n">إجمالي المدين</th><th class="n">إجمالي الدائن</th><th class="n">الفرق</th><th>الحالة</th><th></th></tr></thead><tbody>${U.length?U.map(u=>`<tr data-k="${esc(u.key)}"><td class="d"><b>${esc(u.label)}</b> ${u.kind==='page'&&!ahdDate(u.key)?'<span class="pill mut">صفحة</span>':''}</td><td class="r">${fmt(u.dr)}</td><td class="r">${fmt(u.cr)}</td><td class="r"><b>${fmt(u.diff)}</b></td><td>${u.diff>0?'<span class="pill warn">زيادة مدين</span>':'<span class="pill bad">زيادة دائن</span>'}</td><td class="acts2"><button class="btn sm" data-a="open" type="button">فتح</button><button class="btn sm" data-a="fix" type="button">موازنة</button></td></tr>`).join(''):'<tr><td colspan="6"><div class="empty" style="padding:26px"><b>كل القيود متوازنة ✓</b></div></td></tr>'}</tbody></table></div>`;
   const resolve=async()=>{ let p=$('#chk-p').value, s=$('#chk-s').value; if(p==='__sys_purch'||!p) p=await sysAcc('purch'); if(s==='__sys_susp'||!s) s=await sysAcc('susp'); return {dr:s,cr:p}; }; /* dr: لزيادة المدين (نضيف دائن) */
   const fix=async list=>{ try{ const ids=await resolve(); let n=0,lk=0; for(const u of list){ if(await autoBalance(u,{dr:ids.dr,cr:ids.cr})) n++; else lk++; } afterPost(); toast('وُزنت '+n+' قيد'+(lk?' — '+lk+' ضمن فترة مقفلة':'')); renderChk(); }catch(e){ toast(writeErr(e)); } };
-  host.querySelector('tbody').onclick=e=>{ const b=e.target.closest('[data-a]'), tr=e.target.closest('tr[data-k]'); if(!b||!tr) return; const u=U.find(x=>x.key===tr.dataset.k); if(b.dataset.a==='fix') fix([u]); else if(u.kind==='day'){ showView('journal'); goDay(u.key); } };
+  host.querySelector('tbody').onclick=e=>{ const b=e.target.closest('[data-a]'), tr=e.target.closest('tr[data-k]'); if(!b||!tr) return; const u=U.find(x=>x.key===tr.dataset.k); if(b.dataset.a==='fix') fix([u]); else if(u.kind==='day'){ showView('journal'); goDay(u.key); } else openPage(u.key); };
   $('#chk-all').onclick=()=>fix(U);
   $('#chk-undo').onclick=async()=>{ try{ let n=0; for(const [d,doc] of [...days]){ const left=(doc.lines||[]).filter(l=>!isBalRef(l.ref)); if(left.length===(doc.lines||[]).length) continue; if(isLocked(d)) continue; n++; if(left.length){ await db.doc('days/'+d).set({date:d,lines:left,updatedAt:new Date().toISOString()}); days.set(d,{date:d,lines:left}); } else { await db.doc('days/'+d).delete(); days.delete(d); } }
-      for(const [id,p] of [...pages]){ const left=(p.lines||[]).filter(l=>!isBalRef(l.ref)); if(left.length!==(p.lines||[]).length){ await db.doc('pages/'+id).set({...p,lines:left}); pages.set(id,{...p,lines:left}); n++; } } afterPost(); toast('أُزيلت موازنات '+n+' قيد'); renderChk(); }catch(e){ toast(writeErr(e)); } }; }
+      for(const [id,p] of [...pages]){ const left=(p.lines||[]).filter(l=>!isBalRef(l.ref)); if(left.length!==(p.lines||[]).length&&ahdDate(id)){ if(!isLocked(ahdDate(id))){ await putBox('page:'+id,left); n++; } } else if(left.length!==(p.lines||[]).length){ await db.doc('pages/'+id).set({...p,lines:left}); pages.set(id,{...p,lines:left}); n++; } } afterPost(); toast('أُزيلت موازنات '+n+' قيد'); renderChk(); }catch(e){ toast(writeErr(e)); } }; }
 /* فرض التوازن عند ترحيل القيد اليومي */
 { const _sg=saveGate; saveGate=function(){ if(!_sg()) return false; const mode=ERP.cfg.bal||'strict'; if(mode==='off'||(balAck&&mode!=='strict')) return true;
     let dr=0,cr=0; for(const r of draft){ if(rowEmpty(r)) continue; dr+=parseNum(r.debit)||0; cr+=parseNum(r.credit)||0; } const diff=r2n(dr-cr); if(Math.abs(diff)<0.005) return true; balModal(diff,mode); return false; }; }
@@ -6013,13 +6032,14 @@ function renderUsr(){ const host=$('#usr-main'); if(!host) return; const U=Objec
     else if(b.dataset.a==='del'){ if(u.role==='owner'&&owners.length<2) return toast('لا يمكن حذف المالك الوحيد'); if(!confirm('حذف المستخدم '+u.name+'؟')) return; delete ERP.users[id]; await save(); if(!Object.keys(ERP.users).length){ try{ sessionStorage.removeItem('bh.user'); }catch(__e){ errLog("silent",__e); } } applyRole(); renderUsr(); } };
   $('#srv-exp').onclick=()=>{ const data={_schema:{version:1,exported:new Date().toISOString(),collections:{accounts:'{id:{name,type,cls?,active?,sys?,vat?,addr?,phone?}}',days:'{date:{lines:[{acc,debit,credit,ref,desc,date?}]}}',pages:'{id:{name,kind,lines|rows}}',settings:'po, orders, lock, erp(cfg+co), d_sales|d_purch|d_crs|d_drs|d_crp|d_drp|d_rcpt|d_pay({items:{no:doc}}), products, seq, stockadj, users'}},note:'الأرصدة تُحسب من days.lines؛ الفواتير تُرحَّل كسطور برقمها في ref.',data:JSON.parse(JSON.stringify(store0()))}; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'})); a.download='bahira-server-seed-'+todayISO()+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }; }
 /* ---------- views ---------- */
-const VIEWS=['stations','home','journal','reader','ledger','balances','orders','aging','tb','docs','dispatch','prods','seq','search','accounts','monthly','data'];
+const VIEWS=['stations','home','journal','custody','reader','ledger','balances','orders','aging','tb','docs','dispatch','prods','seq','search','accounts','monthly','data'];
 function showView(v){
+  const nv=v; if(v==='custody'||v==='journal'){ setBook(v==='custody'); v='journal'; }
   if(v!=='ledger') stmOpen=false;
   if(v==='monthly'&&!pages.get(curMonthly)) v='home';
   for(const s of VIEWS){ const el=$('#view-'+s); if(el) el.hidden = s!==v; }
-  document.querySelectorAll('#nav [data-go]').forEach(b=>{ if(b.dataset.go===v) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  setTop(v);
+  document.querySelectorAll('#nav [data-go]').forEach(b=>{ if(b.dataset.go===nv) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  setTop(nv);
   if(v==='home') renderHome();
   if(v==='ledger'){ if(!ledgerAcc){ const first=[...accounts.keys()][0]; ledgerAcc=first||null; } renderLedgerSide(); renderLedger(); }
   if(v==='accounts') renderAccounts();
@@ -6037,11 +6057,11 @@ function showView(v){
   if(v==='monthly') renderMonthly();
   if(v==='journal') renderStatus();
   window.scrollTo({top:0});
-  try{ if(!EMB) localStorage.setItem('view',v); }catch(__e){ errLog("silent",__e); }
+  try{ if(!EMB) localStorage.setItem('view',nv); }catch(__e){ errLog("silent",__e); }
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go;
-  if(v==='journal-today'){ openToday(); return; }
+  if(v==='journal-today'){ setBook(false); openToday(); return; }
   if(v==='journal'&&curPage){ if(dirty) saveLocalDraft(); curPage=null; dirty=false; loadDraft(); }
   showView(v);
 });
@@ -6199,7 +6219,7 @@ if(!EMB){
 window.addEventListener('click',e=>{ if(!(e.ctrlKey||e.metaKey)) return; const g=e.target.closest('[data-go]'); if(!g||g.id==='stBack'||g.dataset.go==='home') return; e.preventDefault(); e.stopPropagation(); openWin(g.dataset.go); },true);
 { const _st=setTop; setTop=function(v){ _st(v); if(EMB) window.parent.__winTitle(window,v==='ledger'&&accounts.has(ledgerAcc)?'كشف '+accName(ledgerAcc):v==='monthly'?(pages.get(curMonthly)?.name||TITLES[v]):v==='journal'&&curPage?(pages.get(curPage)?.name||'صفحة قيود'):(TITLES[v]||'')); }; }
 { const _rl=renderLedger; renderLedger=function(){ _rl(); if(EMB&&!$('#view-ledger').hidden&&accounts.has(ledgerAcc)) window.parent.__winTitle(window,'كشف '+accName(ledgerAcc)); }; }
-window.__winState=()=>({view:VIEWS.find(v=>{ const e=$('#view-'+v); return e&&!e.hidden; })||'home',acc:$('#view-ledger').hidden?'':ledgerAcc});
+window.__winState=()=>({view:ahd&&!$('#view-journal').hidden?'custody':VIEWS.find(v=>{ const e=$('#view-'+v); return e&&!e.hidden; })||'home',acc:$('#view-ledger').hidden?'':ledgerAcc});
 window.__winFlush=async()=>{ document.activeElement?.blur?.(); if(dirty) saveLocalDraft(); if(!$('#view-monthly').hidden&&$('#m-chip').classList.contains('dirty')){ clearTimeout(mSaveT); await mSave(); } };
 { const _sv=showView; showView=function(v){ if(!EMB&&v==='stations'){ const w=WINS.find(o=>o.v==='stations'); if(w){ winRaise(w); toast('حسابات المحطات مفتوحة في نافذة'); return; } } if(EMB&&v==='stations'&&URLQ.get('view')!=='stations'){ window.parent.__winOpen(v); return; } _sv(v); }; }
 /* شاشة البداية من الرابط (نافذة أو تبويب) */
@@ -6253,12 +6273,12 @@ const SELS=[
  {id:'stm',view:'ledger',kind:'line',item:'#ledger-main tr[data-day][data-idx],#stm-list .jline[data-day]',key:lineKey,at:()=>[$('#btn-copyledger'),'before'],all:()=>ledgerRows().rows.map(r=>r.day+'|'+r.idx),label:'تحديد حركات'},
  {id:'search',view:'search',kind:'line',item:'#s-body tr:has([data-idx]),#s-list .jline[data-day]',key:e=>lineKey(e.dataset.idx?e:e.querySelector('[data-idx]')),at:()=>[$('#s-copy'),'before'],all:()=>searchResults().map(r=>r.day+'|'+r.idx)},
  {id:'jrow',view:'journal',kind:'row',item:'#jt-body tr[data-i],#jlist .jline[data-line]',key:e=>{ const r=draft[+(e.dataset.i??e.dataset.line)]; return r&&!rowEmpty(r)?r:null; },at:()=>[$('#btn-copyday'),'after'],label:'تحديد سطور'},
- {id:'days',view:'journal',kind:'day',item:'#daylist .dayrow',key:e=>e.dataset.day,at:()=>[$('#day-search'),'after'],label:'تحديد قيود'},
+ {id:'days',view:'journal',kind:'day',item:'#daylist .dayrow',key:e=>jKey(e.dataset.day),at:()=>[$('#day-search'),'after'],label:'تحديد قيود'},
  {id:'docs',view:'docs',kind:'doc',item:'#docs-main tr[data-no],#doc-list .jline[data-no]',key:e=>docTab+'|'+e.dataset.no,at:()=>[$('#df-new'),'before'],all:()=>docRows(docTab).map(r=>docTab+'|'+r.no)}];
 let SM=null, selHold=false;
 const nOf=(n,one,two,few,many)=>n===1?one:n===2?two:n%100>=3&&n%100<=10?n+' '+few:n+' '+many;
 const SELN={acc:n=>nOf(n,'حساب واحد','حسابان','حسابات','حساباً'),line:linesN,row:linesCount,day:n=>nOf(n,'قيد واحد','قيدان','قيود','قيداً'),doc:n=>nOf(n,'مستند واحد','مستندان','مستندات','مستنداً')};
-const selAlive=k=>{ const t=SM.c.kind; return t==='acc'?accounts.has(k):t==='day'?days.has(k):t==='row'?draft.includes(k)&&!rowEmpty(k):t==='doc'?!!ERP[k.split('|')[0]]?.[k.slice(k.indexOf('|')+1)]:lineSig(k)===SM.m.get(k); };
+const selAlive=k=>{ const t=SM.c.kind; return t==='acc'?accounts.has(k):t==='day'?!!lineBox(k)?.lines?.length:t==='row'?draft.includes(k)&&!rowEmpty(k):t==='doc'?!!ERP[k.split('|')[0]]?.[k.slice(k.indexOf('|')+1)]:lineSig(k)===SM.m.get(k); };
 const selItems=()=>[...document.querySelectorAll(SM.c.item)].filter(e=>e.offsetParent&&SM.c.key(e));
 const selAdd=k=>SM.m.set(k,SM.c.kind==='line'?lineSig(k):1);
 function selStart(c){ if(SM?.c===c) return; selStop(); SM={c,m:new Map(),last:null}; document.activeElement?.blur?.(); document.body.classList.add('selecting'); selPaint(); }
@@ -6276,7 +6296,7 @@ function selActs(){ const k=SM.c.kind, w=selWrite();
 function selSum(){ const ks=[...SM.m.keys()], k=SM.c.kind; let d=0,c=0;
   if(k==='acc'){ const b=balances(); const s=ks.reduce((t,x)=>t+(b.get(x)?.bal||0),0); return `صافي الأرصدة <bdi dir="ltr">${fmt(Math.abs(s))}</bdi> ${sideLabel(s)}`; }
   if(k==='doc') return 'الإجمالي <bdi dir="ltr">'+fmt(selDocs().filter(x=>x.r.status!=='cancelled').reduce((t,x)=>t+docAmount(x.k,x.r),0))+'</bdi>';
-  const add=l=>{ d+=parseNum(l.debit)||0; c+=parseNum(l.credit)||0; }; if(k==='row') ks.forEach(add); else if(k==='day') ks.forEach(x=>days.get(x).lines.forEach(add)); else ks.forEach(x=>add(lineAt(x).l));
+  const add=l=>{ d+=parseNum(l.debit)||0; c+=parseNum(l.credit)||0; }; if(k==='row') ks.forEach(add); else if(k==='day') ks.forEach(x=>lineBox(x).lines.forEach(add)); else ks.forEach(x=>add(lineAt(x).l));
   return `مدين <bdi dir="ltr">${fmt(d)}</bdi> · دائن <bdi dir="ltr">${fmt(c)}</bdi>`; }
 function selPaint(){ if(!SM) return; for(const k of [...SM.m.keys()]) if(!selAlive(k)) SM.m.delete(k);
   document.querySelectorAll(SM.c.item).forEach(e=>{ const k=SM.c.key(e); e.classList.toggle('pki',!!k); e.classList.toggle('pk',!!k&&SM.m.has(k)); if(k){ e.setAttribute('aria-selected',SM.m.has(k)); if(e.tagName==='TR') e.tabIndex=0; } });
@@ -6314,27 +6334,27 @@ const tsv=a=>a.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t'))
 
 /* ---- الإجراءات ---- */
 const selDocs=()=>[...SM.m.keys()].map(x=>{ const i=x.indexOf('|'), k=x.slice(0,i), no=x.slice(i+1); return {k,no,r:ERP[k][no]}; }).sort((a,b)=>a.r.date<b.r.date?-1:a.r.date>b.r.date?1:a.no<b.no?-1:1);
-function selLines(){ const out=SM.c.kind==='day'?[...SM.m.keys()].flatMap(d=>days.get(d).lines.map((l,i)=>({l,d,i}))):[...SM.m.keys()].map(lineAt); return out.map(x=>({...x,date:x.l.date||(x.d.startsWith('page:')?'':x.d)})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.d<b.d?-1:a.d>b.d?1:a.i-b.i); }
+function selLines(){ const out=SM.c.kind==='day'?[...SM.m.keys()].flatMap(d=>lineBox(d).lines.map((l,i)=>({l,d,i}))):[...SM.m.keys()].map(lineAt); return out.map(x=>({...x,date:x.l.date||(x.d.startsWith('page:')?'':x.d)})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.d<b.d?-1:a.d>b.d?1:a.i-b.i); }
 function linesSpec(title,L){ let d=0,c=0; const di=dayIndex(); const rows=L.map((x,k)=>{ d+=+x.l.debit||0; c+=+x.l.credit||0; return [String(k+1),entryNo(x.d,x.i,di),x.date,accName(x.l.acc),x.l.ref||'',x.l.desc||'',x.l.debit?fmt(x.l.debit):'',x.l.credit?fmt(x.l.credit):'']; });
   return specOf([['م',4,'c'],['القيد',7,'n'],['التاريخ',10,'n'],['الحساب',20,'t'],['مرجع أرامكو',12,'n'],['البيان',23,'t'],['مدين',12,'n'],['دائن',12,'n']],rows,{title,sub:'',meta:[['عدد الحركات',String(L.length)],['إجمالي المدين',fmt(d)],['إجمالي الدائن',fmt(c)],['الفرق',fmt(d-c)]],totals:{label:'الإجمالي · '+linesN(L.length),span:6,cells:[fmt(d),fmt(c)]},file:'حركات-محددة'}); }
 /* القيد المطبوع يُبنى من المسودة المعروضة، فنضع محله السطور المطلوبة ثم نعيده */
-function journalOf(rows,day,isDraft){ const k=[draft,curDay,curPage,dirty]; try{ draft=rows; if(day){ curDay=day; curPage=null; } dirty=!!isDraft; return journalSpec(PR.orient); } finally{ [draft,curDay,curPage,dirty]=k; } }
-const daySpec=d=>journalOf(days.get(d).lines.map(l=>({acc:accName(l.acc),debit:fmtIn(+l.debit),credit:fmtIn(+l.credit),ref:l.ref||'',desc:l.desc||'',date:l.date&&l.date!==d?l.date:''})),d);
+function journalOf(rows,day,isDraft){ const k=[draft,curDay,curPage,dirty,ahd]; try{ draft=rows; if(day){ const a=ahdDate(day.slice(5)); ahd=!!a; curDay=a||day; curPage=null; } dirty=!!isDraft; return journalSpec(PR.orient); } finally{ [draft,curDay,curPage,dirty,ahd]=k; } }
+const daySpec=d=>journalOf(lineBox(d).lines.map(l=>({acc:accName(l.acc),debit:fmtIn(+l.debit),credit:fmtIn(+l.credit),ref:l.ref||'',desc:l.desc||'',date:l.date&&l.date!==(ahdDate(d.slice(5))||d)?l.date:''})),d);
 function stmOf(id,from,to){ const k=[ledgerAcc,lf]; try{ ledgerAcc=id; lf={from,to,q:'',side:''}; return ledgerSpec(); } finally{ [ledgerAcc,lf]=k; } }
 const docNos=()=>new Set(KORDER.flatMap(k=>Object.keys(ERP[k]||{})));
 const hasDraft=d=>{ const k='draft:'+(d.startsWith('page:')?'p:'+d.slice(5):d); return (dirty&&k===draftKey())||localStorage.getItem(k)!==null; };
-const boxName=d=>d.startsWith('page:')?(pages.get(d.slice(5))?.name||'صفحة قيود'):'قيد '+d;
+const boxName=d=>ahdDate(d.slice(5))?'قيد عهدة '+ahdDate(d.slice(5)):d.startsWith('page:')?(pages.get(d.slice(5))?.name||'صفحة قيود'):'قيد '+d;
 /* يجهّز تعديل السطور أو حذفها دون كتابة: chg=null للحذف */
 function linePlan(L,chg){ const nos=docNos(), skip={lock:0,doc:0,draft:new Set()}, nx=new Map(), base=d=>lineBox(d)?.lines||[], get=d=>nx.get(d)||(nx.set(d,[...base(d)]),nx.get(d)), moved=[]; let n=0;
-  for(const x of L){ const nd=chg?.date; if(isLocked(x.date)||(nd&&isLocked(nd))){ skip.lock++; continue; } if(nos.has(String(x.l.ref||''))){ skip.doc++; continue; } if(hasDraft(x.d)){ skip.draft.add(x.d); continue; } if(nd&&!x.d.startsWith('page:')&&nd!==x.d&&hasDraft(nd)){ skip.draft.add(nd); continue; }
-    n++; const a=get(x.d); if(!chg){ a[x.i]=null; continue; } const l={...x.l,...chg}; if(!x.d.startsWith('page:')&&nd){ delete l.date; if(nd!==x.d){ a[x.i]=null; moved.push([nd,l]); continue; } } a[x.i]=l; }
+  for(const x of L){ const pg=x.d.startsWith('page:'), aw=!!ahdDate(x.d.slice(5)), day=!pg||aw, nd=chg?.date, to=nd&&day?(aw?'page:ahd-':'')+nd:''; if(isLocked(x.date)||(nd&&isLocked(nd))){ skip.lock++; continue; } if(nos.has(String(x.l.ref||''))){ skip.doc++; continue; } if(hasDraft(x.d)){ skip.draft.add(x.d); continue; } if(to&&to!==x.d&&hasDraft(to)){ skip.draft.add(to); continue; }
+    n++; const a=get(x.d); if(!chg){ a[x.i]=null; continue; } const l={...x.l,...chg}; if(to){ if(!aw) delete l.date; if(to!==x.d){ a[x.i]=null; moved.push([to,l]); continue; } } a[x.i]=l; }
   for(const [d,l] of moved) get(d).push(l); const df=a=>r2n(a.reduce((s,l)=>s+(+l.debit||0)-(+l.credit||0),0)), bad=[]; for(const [d,a] of nx){ const v=a.filter(Boolean); nx.set(d,v); if(Math.abs(df(v))>=.005&&Math.abs(df(v))>Math.abs(df(base(d)))+.004) bad.push([d,df(v)]); }
   return {n,skip,nx,bad}; }
 function planNote(P){ const s=P.skip, o=[]; if(s.lock) o.push(linesN(s.lock)+' ضمن فترة مقفلة'); if(s.doc) o.push(linesN(s.doc)+' تابعة لفاتورة أو سند (عدّلها من شاشة المستندات)'); if(s.draft.size) o.push('حركات في قيود عليها مسودة غير مرحّلة: '+[...s.draft].slice(0,4).map(boxName).map(esc).join('، '));
   let h=o.length?`<p class="muted">لن تتغير: ${o.join('، و')}.</p>`:''; if(P.bad.length&&BALMODE()!=='off') h+=`<p class="k-bad"><b>${P.bad.length===1?'سيصبح هذا القيد غير متوازن':'ستصبح هذه القيود غير متوازنة'}:</b> ${P.bad.slice(0,5).map(([d,v])=>`${esc(boxName(d))} (الفرق <bdi dir="ltr">${fmt(Math.abs(v))}</bdi>)`).join('، ')}${P.bad.length>5?' وغيرها':''}.</p>`; return h; }
 async function planWrite(L,chg,label){ await snapNow(label); if(SM.c.kind==='line'&&[...SM.m.keys()].some(k=>!selAlive(k))){ toast('تغيّرت البيانات من نافذة أخرى. راجع التحديد ثم أعد المحاولة'); selPaint(); return 0; }
   const P=linePlan(L,chg), at=new Date().toISOString(); if(!P.n){ toast('لا حركات قابلة للتغيير في هذا التحديد'); return 0; } if(P.bad.length&&BALMODE()==='strict'){ toast('لم يُحفظ شيء: القيد سيصبح غير متوازن'); return 0; }
-  await atomic(async()=>{ for(const [d,lines] of P.nx){ if(d.startsWith('page:')){ const id=d.slice(5), doc={...pages.get(id),lines,updatedAt:at}; await db.doc('pages/'+id).set(doc); pages.set(id,doc); } else if(lines.length){ await db.doc('days/'+d).set({date:d,lines,updatedAt:at}); days.set(d,{date:d,lines}); } else { await db.doc('days/'+d).delete(); days.delete(d); } } });
+  await atomic(async()=>{ for(const [d,lines] of P.nx) await putBox(d,lines,at); });
   SM?.m.clear(); afterPost(); renderDayList(); selPaint(); return P.n; }
 /* بقية سطور العملية نفسها: نفس المرجع، أو نفس البيان إن لم يوجد مرجع */
 function lineMates(L){ const has=new Set(L.map(x=>x.d+'|'+x.i)), out=[]; for(const x of L){ const r=String(x.l.ref||''), ds=normName(x.l.desc); if(!r&&!ds) continue; lineBox(x.d).lines.forEach((l,i)=>{ const k=x.d+'|'+i; if(!has.has(k)&&(r?String(l.ref||'')===r:!l.ref&&normName(l.desc)===ds)){ has.add(k); out.push(k); } }); }
@@ -6348,7 +6368,7 @@ function selDo(a){ const c=SM.c, kind=c.kind, ks=[...SM.m.keys()], n=ks.length; 
     selAsk('إلغاء '+SELN.doc(ok.length),`<p>ستُحذف قيود هذه المستندات من الدفتر وتتغير الأرصدة تبعاً لذلك. تبقى أرقامها محفوظة بحالة «ملغي».</p><p><b>${ok.slice(0,6).map(x=>esc(x.no)).join('، ')}${ok.length>6?' وغيرها':''}</b> — <bdi dir="ltr">${fmt(ok.reduce((t,x)=>t+docAmount(x.k,x.r),0))}</bdi></p>${ok.length<n?`<p class="muted">لن يتغير ${SELN.doc(n-ok.length)}: ملغاة من قبل أو ضمن فترة مقفلة.</p>`:''}`,'نعم، إلغاء المستندات',1,async()=>{ await snapNow('قبل إلغاء مستندات'); const at=new Date().toISOString(), old=ok.map(x=>[x.r,x.r.status]); try{ await atomic(async()=>{ for(const x of ok){ await unpostRef(x.no); x.r.status='cancelled'; x.r.cancelledAt=at; } for(const k of new Set(ok.map(x=>x.k))) await saveDocs(k); }); }catch(e){ old.forEach(([r,s])=>{ r.status=s; delete r.cancelledAt; }); throw e; } SM?.m.clear(); afterPost(); renderDocs(); toast('أُلغي '+SELN.doc(ok.length)); }); return; }
   if(kind==='row') return rowDo(a,ks);
   const L=selLines();
-  if(a==='print'){ if(kind==='day') return printMany(n===1?'قيد '+ks[0]:'طباعة '+SELN.day(n),'قيود-محددة',()=>ks.sort().map(daySpec)); return printMany('حركات محددة','حركات-محددة',()=>[linesSpec(c.id==='stm'?'حركات من كشف '+accName(ledgerAcc):'حركات محددة',L)],true); }
+  if(a==='print'){ if(kind==='day') return printMany(n===1?boxName(ks[0]):'طباعة '+SELN.day(n),'قيود-محددة',()=>ks.sort().map(daySpec)); return printMany('حركات محددة','حركات-محددة',()=>[linesSpec(c.id==='stm'?'حركات من كشف '+accName(ledgerAcc):'حركات محددة',L)],true); }
   if(a==='copy'){ const di=dayIndex(); return copyText(tsv([['م','القيد','التاريخ','الحساب','مرجع أرامكو','البيان','مدين','دائن'],...L.map((x,k)=>[k+1,entryNo(x.d,x.i,di),x.date,accName(x.l.acc),x.l.ref,x.l.desc,x.l.debit||'',x.l.credit||''])]),'نُسخت '+linesN(L.length)); }
   if(a==='del'){ const P=linePlan(L,null); if(!P.n) return selAsk('لا يمكن الحذف',planNote(P),'حسناً',0,()=>{}); const strict=P.bad.length&&BALMODE()==='strict', mates=P.bad.length&&kind==='line'?lineMates(L):[];
     const box=selAsk(kind==='day'?'حذف '+SELN.day(n):'حذف '+linesN(P.n),`<p>${kind==='day'?'ستُحذف '+linesN(P.n)+' من '+SELN.day(P.nx.size)+' وتتغير الأرصدة.':'ستُحذف هذه الحركات من قيودها وتتغير الأرصدة.'} تُحفظ لقطة قبل الحذف في «النسخ والتصدير» للرجوع إليها.</p>${planNote(P)}${strict?'<p>لا يُسمح بترك قيد غير متوازن. حدّد السطر المقابل أيضاً ثم احذف.</p>':''}${mates.length?`<button type="button" class="btn" id="sq-mates">تحديد السطور المقابلة أيضاً (${mates.length})</button>`:''}`,strict?'غير متاح':'نعم، احذف',1,async()=>{ const k=await planWrite(L,null,'قبل حذف حركات'); if(k) toast('حُذفت '+linesN(k)); }); if(strict) $('#sq-yes').remove(); const m=box.querySelector('#sq-mates'); if(m) m.onclick=()=>{ mates.forEach(selAdd); closeModal(); selPaint(); selDo('del'); }; return; }
@@ -6395,7 +6415,9 @@ window.addEventListener('beforeunload',()=>{ if(dirty) saveLocalDraft(); });
   db.collection('pages').onSnapshot(snap=>{
     if(snap.metadata.hasPendingWrites) return;
     const prevLines=curPage?JSON.stringify(pages.get(curPage)?.lines):null;
+    const prevA=ahd?JSON.stringify(jDoc(curDay)?.lines):null;
     pages=new Map(snap.docs.map(d=>[d.id,{...d.data()}]));
+    if(ahd){ if(JSON.stringify(jDoc(curDay)?.lines)!==prevA){ if(dirty) remoteChanged=true; else loadDraft(); } renderStatus(); renderDayList(); }
     if(curPage){ if(!pages.has(curPage)){ curPage=null; loadDraft(); } else if(JSON.stringify(pages.get(curPage)?.lines)!==prevLines){ if(dirty) remoteChanged=true; else loadDraft(); } }
     if(!$('#view-monthly').hidden && !mSaveT) renderMonthly();
     renderHome(); renderLedgerSide(); renderLedger(); renderAccounts(); renderSearch();
@@ -6406,7 +6428,7 @@ window.addEventListener('beforeunload',()=>{ if(dirty) saveLocalDraft(); });
     const first=!loaded.days; loaded.days=true; if(first) setTimeout(startView,0);
     if(loaded.acc) setConn('ok','محفوظ على هذا الجهاز · '+accounts.size+' حساب');
     const now=days.get(curDay);
-    if(!curPage){
+    if(!curPage&&!ahd){
       if(first){ if(!dirty) loadDraft(); }
       else if(JSON.stringify(prev?.lines)!==JSON.stringify(now?.lines)){ if(dirty&&!snap.metadata.hasPendingWrites) remoteChanged=true; else if(!dirty) loadDraft(); }
     }
@@ -6425,7 +6447,7 @@ const L=window.__ledger; const $=s=>document.querySelector(s);
 const f2=n=>(Math.round((+n||0)*100)/100);
 const fmtD=n=>f2(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const stamp=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-function lines(){ const s=L.store; const ds=Object.keys(s.days).sort(); const out=[]; ds.forEach((d,di)=>(s.days[d].lines||[]).forEach((l,i)=>out.push({...l,date:l.date||d,no:(di+1)+'/'+(i+1)}))); Object.entries(s.pages||{}).filter(([,p])=>p.kind==='journal').sort((a,b)=>String(a[1].createdAt).localeCompare(String(b[1].createdAt))).forEach(([id,p],pi)=>(p.lines||[]).forEach((l,i)=>out.push({...l,no:'ص'+(pi+1)+'/'+(i+1)}))); out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0); return out; }
+function lines(){ const s=L.store; const ds=Object.keys(s.days).sort(); const out=[]; ds.forEach((d,di)=>(s.days[d].lines||[]).forEach((l,i)=>out.push({...l,date:l.date||d,no:(di+1)+'/'+(i+1)}))); const J=Object.entries(s.pages||{}).filter(([,p])=>p.kind==='journal'&&(p.lines||[]).length); J.filter(([id])=>id.startsWith('ahd-')).sort((a,b)=>a[0]<b[0]?-1:1).forEach(([,p],pi)=>p.lines.forEach((l,i)=>out.push({...l,no:'ع'+(pi+1)+'/'+(i+1)}))); J.filter(([id])=>!id.startsWith('ahd-')).sort((a,b)=>String(a[1].createdAt).localeCompare(String(b[1].createdAt))).forEach(([id,p],pi)=>(p.lines||[]).forEach((l,i)=>out.push({...l,no:'ص'+(pi+1)+'/'+(i+1)}))); out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0); return out; }
 function render(){
   const s=L.store, m=L.meta(); const n=Object.values(s.days).reduce((t,d)=>t+(d.lines||[]).length,0);
   const last=m.backupAt?new Date(m.backupAt):null; const age=last?Math.floor((Date.now()-last)/864e5):null;
