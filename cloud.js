@@ -16,7 +16,7 @@
   var nrem = function (k) { return N.rem.call(LS, k); };
   var jget = function (k, d) { try { var v = nget(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   var jset = function (k, v) { try { nset(k, JSON.stringify(v)); } catch (e) {} };
-  var K = { session: 'cloud:session', owner: 'cloud:owner', pending: 'cloud:pending', last: 'cloud:last', device: 'cloud:device' };
+  var K = { session: 'cloud:session', owner: 'cloud:owner', pending: 'cloud:pending', last: 'cloud:last', device: 'cloud:device', st: 'cloud:stsync', keep: 'cloud:keep' };
   var device = nget(K.device);
   if (!device) { device = Math.random().toString(36).slice(2) + Date.now().toString(36); try { nset(K.device, device); } catch (e) {} }
   var synced = function (k) { return typeof k === 'string' && k.indexOf(CFG.prefix) === 0; };
@@ -118,12 +118,29 @@
     return flushing;
   }
 
+  /* ---------- بيانات المحطات القديمة ----------
+     كان برنامج المحطات يكتب من إطاره دون أن تلتقطه المزامنة، فتبقى بياناته على الجهاز وحده.
+     عند أول دخول بهذه النسخة: ما لم يُرفع قط يُرفع، وما خالف السحابة تُحفظ منه نسخة ولا يُحذف. */
+  var ST = ['buhaira_stations_v1', 'buhaira_stations_prefs'].map(function (k) { return CFG.prefix + k; });
+  function stHas(v) { try { var d = JSON.parse(v); return ['days', 'payments', 'customers'].some(function (k) { return Array.isArray(d[k]) && d[k].length; }); } catch (e) { return false; } }
+  function stFile(v) { var k = {}; k[ST[0].slice(CFG.prefix.length)] = v; var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: 'buhaira-vault', v: 1, ts: new Date().toISOString(), title: 'نسخة المحطات المحفوظة على الجهاز', keys: k })], { type: 'application/json' })); a.download = 'محطات-نسخة-الجهاز-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  function stKeep(owner, v) { var a = jget(K.keep, []); if (a.some(function (x) { return x.owner === owner && x.v === v; })) return; a.push({ owner: owner, at: new Date().toISOString(), v: v }); try { nset(K.keep, JSON.stringify(a)); } catch (e) { stFile(v); } }
+  function stLegacy(have) {
+    if (nget(K.st)) return;
+    ST.forEach(function (k, i) {
+      var v = nget(k); if (v == null || pending[k]) return;
+      if (have[k] === undefined || (i === 0 && have[k] !== v && stHas(v) && !stHas(have[k]))) { pending[k] = 1; savePending(); }
+      else if (i === 0 && have[k] !== v && stHas(v)) stKeep((getSession() || { user: {} }).user.id, v);
+    });
+  }
+
   /* ---------- التنزيل ---------- */
   function pullAll() {
     return rest(CFG.table + '?select=key,value,updated_at').then(function (rows) {
       var have = {};
-      (rows || []).forEach(function (r) { have[r.key] = 1; if (!pending[r.key]) nset(r.key, r.value); bumpLast(r.updated_at); });
-      localKeys().forEach(function (k) { if (!have[k] && !pending[k]) nrem(k); });
+      (rows || []).forEach(function (r) { have[r.key] = r.value; }); stLegacy(have);
+      (rows || []).forEach(function (r) { if (!pending[r.key]) nset(r.key, r.value); bumpLast(r.updated_at); });
+      localKeys().forEach(function (k) { if (have[k] === undefined && !pending[k]) nrem(k); });
       return (rows || []).length;
     });
   }
@@ -131,12 +148,14 @@
   function prepare() {
     var s = getSession(); if (!s) return Promise.reject(new Error('no session'));
     if (nget(K.owner) !== s.user.id) {
+      var o = nget(K.owner), sv = nget(ST[0]); if (o && !nget(K.st) && stHas(sv)) stKeep(o, sv);
       localKeys().forEach(nrem); pending = {}; nrem(K.pending); lastSync = '1970-01-01T00:00:00Z'; nrem(K.last);
       nset(K.owner, s.user.id);
     }
     return flush().then(function () {
       if (Object.keys(pending).length) throw new Error('تعذّر رفع تغييرات محفوظة على هذا الجهاز، تحقق من الاتصال');
       return pullAll();
+    }).then(function (n) { return flush().then(function () { if (ST.some(function (k) { return pending[k]; })) throw new Error('تعذّر رفع بيانات المحطات، تحقق من الاتصال'); nset(K.st, '1'); return n; });
     }).then(function (n) { try { sessionStorage.setItem('cloud:ready', s.user.id); } catch (e) {} return n; });
   }
 
@@ -168,7 +187,7 @@
     document.head.appendChild(st);
   }
   function ui() {
-    css();
+    css(); keepBanner();
     pill = document.createElement('button'); pill.id = 'cloud-pill'; pill.type = 'button'; document.body.appendChild(pill); paint();
     pill.onclick = function () {
       var m = document.getElementById('cloud-menu'); if (m) { m.remove(); return; }
@@ -184,9 +203,15 @@
       document.body.appendChild(m);
     };
   }
+  function keepBanner() {
+    var me = (getSession() || { user: {} }).user.id, mine = jget(K.keep, []).filter(function (x) { return x.owner === me; }); if (!mine.length) return;
+    var b = document.createElement('div'); b.id = 'cloud-banner'; b.innerHTML = 'على هذا الجهاز نسخة من بيانات المحطات تختلف عن المحفوظة في السحابة <button type="button" data-a="dl">تنزيلها</button><button type="button" data-a="x">حذفها من الجهاز</button><button type="button" data-a="l">لاحقاً</button>';
+    b.onclick = function (e) { var a = e.target.dataset.a; if (a === 'dl') mine.forEach(function (x) { stFile(x.v); }); if (a === 'x') { if (!confirm('حذف هذه النسخة من الجهاز؟ نزّلها أولاً إن لم تكن متأكداً.')) return; jset(K.keep, jget(K.keep, []).filter(function (x) { return x.owner !== me; })); } if (a === 'x' || a === 'l') b.remove(); };
+    document.body.appendChild(b);
+  }
   function showBanner() {
     if (banner) return;
-    banner = document.createElement('div'); banner.id = 'cloud-banner';
+    var kb = document.getElementById('cloud-banner'); if (kb) kb.remove(); banner = document.createElement('div'); banner.id = 'cloud-banner';
     banner.innerHTML = 'وصلت تحديثات جديدة من جهاز آخر. احفظ عملك ثم حدّث الصفحة لعرضها <button type="button">تحديث الآن</button>';
     banner.querySelector('button').onclick = function () { flush().then(function () { goLogin(); }); };
     document.body.appendChild(banner);
@@ -207,11 +232,16 @@
   if (document.documentElement.getAttribute('data-cloud') !== 'app') return;
   var s0 = getSession(), ready = null;
   try { ready = sessionStorage.getItem('cloud:ready'); } catch (e) {}
-  if (!s0 || ready !== s0.user.id || nget(K.owner) !== s0.user.id) { goLogin(); document.documentElement.style.display = 'none'; return; }
+  if (!s0 || ready !== s0.user.id || nget(K.owner) !== s0.user.id || (!host && !nget(K.st))) { goLogin(); document.documentElement.style.display = 'none'; return; }
 
-  SP.setItem = function (k, v) { var r = N.set.call(this, k, v); if (this === LS && synced(k)) mark(k); return r; };
-  SP.removeItem = function (k) { var had = this === LS && synced(k) && N.get.call(this, k) != null; var r = N.rem.call(this, k); if (had) mark(k); return r; };
-  SP.clear = function () { if (this === LS) { localKeys().forEach(function (k) { N.rem.call(LS, k); mark(k); }); return; } return N.clear.call(this); };
+  /* يُركَّب على هذه الصفحة وعلى إطار برنامج المحطات، فلكل إطار مخزنه البرمجي الخاص */
+  function hook(win) {
+    var P = win.Storage.prototype, L = win.localStorage, n = win === window ? N : { get: P.getItem, set: P.setItem, rem: P.removeItem, clear: P.clear };
+    P.setItem = function (k, v) { var r = n.set.call(this, k, v); if (this === L && synced(k)) mark(k); return r; };
+    P.removeItem = function (k) { var had = this === L && synced(k) && n.get.call(this, k) != null; var r = n.rem.call(this, k); if (had) mark(k); return r; };
+    P.clear = function () { if (this === L) { localKeys().forEach(function (k) { n.rem.call(L, k); mark(k); }); return; } return n.clear.call(this); };
+  }
+  hook(window); window.BuhairaCloud.hook = hook;
 
   if (host) return;
   document.addEventListener('DOMContentLoaded', ui);

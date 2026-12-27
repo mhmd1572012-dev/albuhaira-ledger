@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-cloud="app">
 <head>
-<script src="cloud.js?v=3"></script>
+<script src="cloud.js?v=4"></script>
 <meta name="robots" content="noindex">
 <script>
 /* ===== V17: سجل الأخطاء التقني ===== */
@@ -6384,9 +6384,9 @@ const stSource=()=>{ const bin=atob(ST_SRC_B64), u=new Uint8Array(bin.length); f
 const stPeek=()=>new Promise((res,rej)=>{ const f=document.createElement('iframe'); f.hidden=true; f.setAttribute('aria-hidden','true'); f.tabIndex=-1; f.id='stPeek';
   const end=(fn,v)=>{ clearTimeout(t); f.remove(); fn(v); }, t=setTimeout(()=>end(rej,new Error('timeout')),15000);
   f.onload=()=>{ const w=f.contentWindow; Promise.resolve().then(()=>{ w.eval('restoreMe()'); return JSON.parse(w.eval(`JSON.stringify(${ST_READ})`)); }).then(v=>end(res,v),e=>end(rej,e)); };
-  f.srcdoc=stSource().replace('<head>','<head><scr'+'ipt>window.__HOSTVAULT=1;Storage.prototype.setItem=Storage.prototype.removeItem=Storage.prototype.clear=function(){}</scr'+'ipt>'); document.body.appendChild(f); });
+  f.srcdoc=stSource().replace('<head>','<head><scr'+'ipt>window.__HOSTVAULT=1;parent.BuhairaCloud.hook(window);Storage.prototype.setItem=Storage.prototype.removeItem=Storage.prototype.clear=function(){}</scr'+'ipt>'); document.body.appendChild(f); });
 function stLoad(){ const f=document.getElementById('stFrame'); if(!f||f.dataset.ready) return; f.dataset.ready='1';
-  try{ f.srcdoc=stSource().replace('<head>','<head><scr'+'ipt>window.__HOSTVAULT=1;document.documentElement.dataset.bh="'+(document.documentElement.dataset.skin==='dark'?'dark':'light')+'"</scr'+'ipt>').replace(/<\/body>(?![\s\S]*<\/body>)/,()=>'<style>'+ST_SKIN+'</style></body>'); f.addEventListener('load',stReady); }catch(e){ f.srcdoc='<p style="font:16px sans-serif;direction:rtl;padding:20px">تعذّر تحميل حسابات المحطات</p>'; console.warn(e); } }
+  try{ f.srcdoc=stSource().replace('<head>','<head><scr'+'ipt>window.__HOSTVAULT=1;parent.BuhairaCloud.hook(window);document.documentElement.dataset.bh="'+(document.documentElement.dataset.skin==='dark'?'dark':'light')+'"</scr'+'ipt>').replace(/<\/body>(?![\s\S]*<\/body>)/,()=>'<style>'+ST_SKIN+'</style></body>'); f.addEventListener('load',stReady); }catch(e){ f.srcdoc='<p style="font:16px sans-serif;direction:rtl;padding:20px">تعذّر تحميل حسابات المحطات</p>'; console.warn(e); } }
 { const _sv2=showView; showView=function(v){ _sv2(v); document.body.classList.toggle('st-full',v==='stations'); if(v==='stations') stLoad(); }; }
 
 /* ================= النوافذ المتعددة والقائمة اليسرى والتنقل بالأسهم ================= */
