@@ -743,15 +743,15 @@ header.top #cloud-pill{position:static;box-shadow:none;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#side{transition:none}}
 @media print{#tabbar{display:none!important}}
 /* ===== الرئيسية والأرصدة والكشوف بالشكل نفسه ===== */
-#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
-:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head .badge{display:none}
-:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
-:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
-:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
-:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
+#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly{--ink:var(--j-ink);--muted:var(--j-mut);--line:var(--j-line);--debit:var(--j-ink);--credit:var(--j-ink);color:var(--j-ink)}
+:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head .badge{display:none}
+:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head h2,#view-home .dhead h1{font-size:28px;font-weight:700}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn{border-radius:23px;min-height:44px;padding:0 20px;border-color:var(--line-strong);background:var(--surface)}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .btn.primary{background:var(--j-pill);border:1px solid var(--j-pill-line);color:var(--j-pill-ink);font-weight:700;box-shadow:none}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.sorter,input[type=search],input[type=date],#np-name){height:46px;border:1px solid var(--line-strong);border-radius:23px;padding:0 16px;background:var(--surface);color:inherit}
+:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip{min-height:40px;padding:0 16px;border-color:var(--line-strong);color:var(--j-ink);font-size:14px}
+:is(#jbooks,#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .fchip[aria-pressed="true"]{background:var(--j-on);border-color:transparent;color:var(--j-ink);font-weight:700}
+:is(#view-home,#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) :is(.card,.gridwrap){border:0;border-radius:28px;box-shadow:none}
 .jgroup{background:var(--surface);border-radius:28px;padding:4px 18px}
 .jgroup .ja{flex:none;margin:0}
 .jgroup>.jline:last-child,.jgroup>.bcard:last-child .jline{border-bottom:0}
@@ -812,9 +812,9 @@ button.jline:focus-visible{outline:2px solid #2F6FED;outline-offset:2px;border-r
 #view-ledger .lt th,#view-ledger .lt tfoot td{background:var(--surface)}
 #view-ledger .lt td{font-family:var(--f-body)}
 @media (max-width:900px){
-  #view-home .dhead,:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head{padding-inline-start:6px}
+  #view-home .dhead,:is(#view-balances,#view-ledger,#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .view-head{padding-inline-start:6px}
   #view-balances .view-head p{display:none}
-  body:is(.v-home,.v-balances,.v-ledger,.v-accounts,.v-docs,.v-reader,.v-tb,.v-fs,.v-tbfs,.v-kashf,.v-aging,.v-recv,.v-orders,.v-dispatch,.v-prods,.v-inv,.v-coa,.v-chk,.v-open,.v-co,.v-usr,.v-seq,.v-data,.v-search,.v-monthly) .top-title{visibility:hidden}
+  body:is(.v-home,.v-balances,.v-ledger,.v-accounts,.v-docs,.v-reader,.v-tb,.v-fs,.v-tbfs,.v-aging,.v-recv,.v-orders,.v-dispatch,.v-prods,.v-inv,.v-coa,.v-chk,.v-open,.v-co,.v-usr,.v-seq,.v-data,.v-search,.v-monthly) .top-title{visibility:hidden}
   #view-home .tiles{gap:7px}#view-home .sec-head{gap:8px}#view-home .sec-head :is(#tile-new,#home-data){padding:0 12px;font-size:13.5px}#view-home .sec-head:has(#tile-new) h3{margin-inline:6px 0!important}
   #view-home .tile{padding:12px 10px;border-radius:20px;min-height:118px;gap:8px}
   #view-home .tile .th{flex-direction:column;align-items:flex-start;gap:6px}
@@ -1033,31 +1033,6 @@ body.selecting main.wrap{padding-bottom:110px!important}
   #selbar .cnt{flex:1 1 60%;order:-2}#selbar [data-s=x]{order:-1}
   .jline,.dayrow{-webkit-touch-callout:none}
 }
-/* ===== كشف العملاء والصناديق: ورقة بيضاء بألوان ملف Excel في الوضعين الفاتح والداكن ===== */
-.ksw{--kf:1.333px;--kh:1.42px;max-width:735px;margin:0 auto;background:#fff;color:#222;padding:14px;border-radius:20px}
-.kst{width:100%;border-collapse:collapse;table-layout:fixed;font-family:Arial,"Liberation Sans","Helvetica Neue",sans-serif;line-height:1.2}
-.kst col:nth-child(-n+2){width:19.4%}
-.kst td{padding:0 3px;vertical-align:middle;overflow-wrap:anywhere}
-.kst tr[data-i]{cursor:pointer}.kst tr[data-i]:hover td{box-shadow:inset 0 0 0 99px rgb(20 40 90 / .07)}.kst tr:focus-visible{outline:3px solid #2F6FED;outline-offset:-2px}
-.kst .ksq{display:inline-block;padding:2px 10px;border-radius:12px;background:#fff1d6;color:#8a4b00;font-size:13px;font-weight:700}
-.kst .ksx td{height:46px;text-align:center;border:0;background:#fff;color:#5F5F68;font-size:14px}
-.kst .ksx button{min-height:36px;margin:4px;padding:0 14px;border:1px solid #D5DAE3;border-radius:18px;background:#F6F8FB;color:#17324D;font:600 14px var(--f-body);cursor:pointer}
-.ksn{max-width:735px;margin:0 auto 12px!important}.ksend{justify-content:center;margin:16px 0}.ksnew{max-width:735px;margin:0 auto}.ksnew .row{flex-wrap:wrap;margin:14px 0}
-.kspp{padding:0!important;overflow:hidden}.kspp svg{display:block;width:100%;height:auto;font-family:Arial,"Liberation Sans","Helvetica Neue",sans-serif}
-.ksbox .mh{display:flex;align-items:center;justify-content:space-between}.ksbox .mf{flex-wrap:wrap}
-.kform{display:grid;gap:14px}.kform>*{min-width:0}.kform [hidden]{display:none!important}
-.kf{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--j-mut);min-width:0}.kf :is(input,select){width:100%;height:46px;border:1px solid var(--line-strong);border-radius:16px;padding:0 14px;background:var(--surface);color:var(--j-ink);font-size:16px}
-.kf small,.knew small{font-size:13px;color:var(--j-mut)}
-.k2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#ksb,#ks-src,#ks-nb,#ks-tw{display:grid;gap:12px}
-.kk{border:0;padding:0;margin:0;min-width:0;display:grid;gap:6px}.kk legend{padding:0 0 8px;font-weight:700;color:var(--j-ink)}.kform .chips{flex-wrap:wrap;margin:0;overflow:visible}
-.kck{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer}.kck input,.knew input{width:20px;height:20px;flex:none;accent-color:var(--j-cell)}
-.kq{width:100%;height:44px;margin:8px 0;border:1px solid var(--line-strong);border-radius:22px;padding:0 16px;background:var(--surface);color:var(--j-ink)}
-.kpl{max-height:230px;overflow:auto;border:1px solid var(--j-line);border-radius:16px}
-.kv{margin:0;padding:12px 16px;border-radius:16px;background:var(--j-soft)}.kform .er{margin:0;color:var(--j-bad)}.kform .er:empty{display:none}
-.kmore summary{cursor:pointer;min-height:36px;color:var(--j-mut)}
-.krl{display:grid;gap:6px}.krl>div{display:flex;align-items:center;gap:8px}.krl span{flex:1;min-width:0}.krl .btn{min-width:44px}.krl .iconbtn{border:0;background:none;color:var(--j-mut);font-size:20px;min-width:40px;min-height:40px;cursor:pointer}
-.knew label{display:flex;align-items:center;gap:12px;padding:8px 4px;cursor:pointer}.knew label span{display:grid}
-@media (max-width:900px){.ksw{--kf:.94px;--kh:1.7px;padding:6px;border-radius:14px}.kst col:nth-child(-n+2){width:26%}.ksbar{display:grid!important;grid-template-columns:1fr 1fr}.ksbar .spacer{display:none}.ksbar .btn{justify-content:center}.ksbar label:only-of-type,.ksbar label[hidden]+.spacer{grid-column:1/-1}}
 @media print{#selbar{display:none!important}}
 .edrow{display:grid;grid-template-columns:auto 110px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px}
 .edrow>input[type=checkbox]{width:22px;height:22px;accent-color:var(--j-cell)}
@@ -1072,9 +1047,9 @@ body.selecting main.wrap{padding-bottom:110px!important}
 #view-accounts .addform :is(input,select){height:46px;border-radius:23px;padding:0 16px}
 #view-accounts .addform #new-acc-name{flex:1}
 #view-accounts .atable input,#view-accounts .atable select{border-radius:14px}
-:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt th{background:var(--surface)}
-:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt td{font-family:var(--f-body)}
-:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-kashf,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt .btn{min-height:38px;padding:0 14px}
+:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt th{background:var(--surface)}
+:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt td{font-family:var(--f-body)}
+:is(#view-accounts,#view-docs,#view-reader,#view-tb,#view-fs,#view-tbfs,#view-aging,#view-recv,#view-orders,#view-dispatch,#view-prods,#view-inv,#view-coa,#view-chk,#view-open,#view-co,#view-usr,#view-seq,#view-data,#view-search,#view-monthly) .lt .btn{min-height:38px;padding:0 14px}
 #view-docs .lt tbody tr[data-no]{cursor:pointer}
 #view-accounts .lt .btn.danger{color:var(--j-bad)}
 #view-accounts .lt td:last-child .btn+.btn{margin-inline-start:6px}
@@ -1114,14 +1089,14 @@ body.selecting main.wrap{padding-bottom:110px!important}
 }
 
 /* ===== قارئ الطلبات والتقارير ===== */
-:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters{margin-bottom:16px}
-:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .chips{margin-bottom:14px}
-:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters .chips{margin-bottom:0}
-:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lt tr:is(.grp,.tot,.sub,.big) td{background:var(--j-soft);color:var(--j-ink)}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters{margin-bottom:16px}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .chips{margin-bottom:14px}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .chips{margin-bottom:0}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lt tr:is(.grp,.tot,.sub,.big) td{background:var(--j-soft);color:var(--j-ink)}
 :is(#view-tb,#view-fs,#view-tbfs) .gridwrap .lt tr.grp td{background:var(--surface);color:var(--j-mut);font-weight:600;padding-top:20px}
 :is(#view-tb,#view-fs,#view-tbfs) .lt tr:is(.grand,.big) td{background:var(--j-on);font-weight:700}
 #view-fs .lt tr.warnrow td,#view-tbfs .lt tr.warnrow td{background:var(--warn-soft);color:var(--warn)}
-:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lt td .muted{color:var(--j-mut)}
+:is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lt td .muted{color:var(--j-mut)}
 :is(#view-aging,#view-recv) .lt td.bad{color:var(--j-bad)}
 .jgroup.sum{margin-top:16px}
 .k-late{color:var(--j-bad)}
@@ -1143,14 +1118,14 @@ body.selecting main.wrap{padding-bottom:110px!important}
 #view-fs .bk-banner,#view-tbfs .bk-banner{border:0;border-radius:24px}
 #view-reader .qask .btn{min-height:40px;padding:0 14px}
 @media (max-width:900px){
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters>:is(.chips,input[type=search],.hint,.one){grid-column:1/-1;min-width:0}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters label:not(.ck){flex-direction:column;align-items:stretch;gap:2px;min-width:0}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters label.ck{min-height:44px;padding-inline-start:6px}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters .ck input{width:20px;height:20px}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters :is(input[type=date],input[type=search]){width:100%;min-width:0}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters .spacer{display:none}
-  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs,#view-kashf) .lfilters .btn{justify-content:center;padding:0 10px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters>:is(.chips,input[type=search],.hint,.one){grid-column:1/-1;min-width:0}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters label:not(.ck){flex-direction:column;align-items:stretch;gap:2px;min-width:0}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters label.ck{min-height:44px;padding-inline-start:6px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .ck input{width:20px;height:20px}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters :is(input[type=date],input[type=search]){width:100%;min-width:0}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .spacer{display:none}
+  :is(#view-tb,#view-aging,#view-recv,#view-fs,#view-tbfs) .lfilters .btn{justify-content:center;padding:0 10px}
   .rlist .jline .t b{white-space:normal}.rlist .jline .t small{white-space:normal}
   :is(#view-reader,#view-dispatch) .drop{min-height:0;padding:24px 22px}
   #view-reader .ropts label{flex-direction:column;align-items:stretch;gap:4px;color:var(--j-mut)}
@@ -1335,7 +1310,6 @@ body.selecting main.wrap{padding-bottom:110px!important}
     <div class="navh">المحطات</div>
     <button data-go="stations"><svg class="i"><use href="#i-pump"/></svg>حسابات المحطات</button>
     <div class="navh">التقارير</div>
-    <button data-go="kashf"><svg class="i"><use href="#i-ledger"/></svg>كشف العملاء والصناديق</button>
     <button data-go="tb"><svg class="i"><use href="#i-ledger"/></svg>ميزان المراجعة</button>
     <button data-go="fs"><svg class="i"><use href="#i-ledger"/></svg>القوائم المالية والضريبة</button>
     <button data-go="tbfs"><svg class="i"><use href="#i-ledger"/></svg>القوائم من ميزان المراجعة</button>
@@ -1583,11 +1557,6 @@ body.selecting main.wrap{padding-bottom:110px!important}
   <section id="view-fs" hidden>
     <div class="view-head"><h2><span class="badge" style="background:var(--brand)"><svg class="i"><use href="#i-ledger"/></svg></span>القوائم المالية والضريبة</h2><p>قائمة الدخل والميزانية والتدفقات النقدية وإقرار ضريبة القيمة المضافة، كلها من القيود والمستندات مع الطباعة وPDF.</p></div>
     <div id="fs-main"></div>
-  </section>
-
-  <section id="view-kashf" hidden>
-    <div class="view-head"><h2><span class="badge" style="background:var(--brand)"><svg class="i"><use href="#i-ledger"/></svg></span>كشف العملاء والصناديق</h2><p>كشف اليوم بأرصدة العملاء والموردين والصناديق. اضغط أي سطر لتعديله أو لتغيير مصدر مبلغه.</p></div>
-    <div id="ks-main"></div>
   </section>
 
   <section id="view-tbfs" hidden>
@@ -4157,7 +4126,7 @@ window.__xlsx=(function(){
       ['xl/styles.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCEDE7"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="3"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="164" applyNumberFormat="1"/></cellXfs></styleSheet>`]];
     sheets.forEach((s,i)=>f.push([`xl/worksheets/sheet${i+1}.xml`,sheetXML(s.rows,s.widths)]));
     return zip(f); }
-  return {build,zip};
+  return {build};
 })();
 
 </script>
@@ -5666,7 +5635,7 @@ function takeNo(k){ const n=nextFree(k); ERP.seq[k]={...seqOf(k),next:n+1}; retu
 function lastUsed(k){ const s=seqOf(k); let mx=0; for(const no of Object.keys(ERP[k])){ if(no.startsWith(s.prefix)){ const n=parseInt(no.slice(s.prefix.length),10); if(n>mx) mx=n; } } return mx; }
 const wr=(path,data)=>db.doc(path).set(data).catch(e=>{ toast(writeErr(e)); throw e; });
 const saveDocs=k=>wr('settings/d_'+k,{items:ERP[k]}), saveProd=()=>wr('settings/products',{items:ERP.prod}), saveSeq=()=>wr('settings/seq',{s:ERP.seq}), saveCfg=()=>wr('settings/erp',ERP.cfg);
-function applyERP(docs){ const g=id=>docs.find(x=>x.id===id)?.data(); for(const k of KORDER) ERP[k]={...(g('d_'+k)?.items||{})}; ERP.prod={...(g('products')?.items||{})}; ERP.seq={...(g('seq')?.s||{})}; ERP.cfg={vat:15,...(g('erp')||{})}; ERP.adj={...(g('stockadj')?.items||{})}; ERP.users={...(g('users')?.items||{})}; tfApply(g('tbfs')); ksApply(g('kashf'),g('kashf_days')); if(typeof userGate==='function') userGate(); if(typeof entChip==='function') entChip();
+function applyERP(docs){ const g=id=>docs.find(x=>x.id===id)?.data(); for(const k of KORDER) ERP[k]={...(g('d_'+k)?.items||{})}; ERP.prod={...(g('products')?.items||{})}; ERP.seq={...(g('seq')?.s||{})}; ERP.cfg={vat:15,...(g('erp')||{})}; ERP.adj={...(g('stockadj')?.items||{})}; ERP.users={...(g('users')?.items||{})}; tfApply(g('tbfs')); if(typeof userGate==='function') userGate(); if(typeof entChip==='function') entChip();
   for(const [v,fn] of [['docs',()=>renderDocs()],['prods',()=>renderProds()],['seq',()=>renderSeq()],['tb',()=>renderTB()],['fs',()=>renderFS()],['recv',()=>renderRecv()],['inv',()=>renderInv()]]) { const el=$('#view-'+v); if(el&&!el.hidden&&!$('#emod')) fn(); } }
 const SYS={sales:'المبيعات',vatOut:'ضريبة المخرجات (القيمة المضافة)',purch:'المشتريات',vatIn:'ضريبة المدخلات (القيمة المضافة)'};
 async function sysAcc(key){ let id=[...accounts.entries()].find(([,a])=>a.sys===key)?.[0]; if(id) return id; id='s'+key+Date.now().toString(36); const doc={name:SYS[key],type:'حساب جانبي',sys:key,createdAt:new Date().toISOString()}; await db.doc('accounts/'+id).set(doc); accounts.set(id,doc); return id; }
@@ -6442,313 +6411,6 @@ jMobile.addEventListener('change',()=>{ if(!$('#view-tbfs').hidden) renderTF(); 
 VIEWS.push('tbfs'); TITLES.tbfs='القوائم من ميزان المراجعة';
 { const _sv=showView; showView=function(v){ _sv(v); if(v==='tbfs') renderTF(); else tfFlush(); }; }
 
-/* ===== كشف حساب العملاء والصناديق: يُطبع ويُصدَّر بشكل ملف Excel اليومي نفسه =====
-   كل بند له مصدر يختاره المستخدم. الشاشة تقرأ من القيود ولا تكتب فيها. */
-/* لكل نوع سطر: الارتفاع، ثم تنسيق الخانات (الدائن، المدين، الاسم): الحجم، عريض، اللون، التعبئة، صيغة الرقم، المحاذاة أفقياً ورأسياً، التفاف، الحدود: أعلى أسفل بداية نهاية، الخط */
-const KST={t:[21,'15,1,000000,,0,c,c,0,317324D,,317324D,1,1','11,0,000000,,0,,b,0,317324D,,,,1','11,0,000000,,0,,b,0,317324D,,,1,1'],
- h:[15.75,'11,1,FFFFFF,2F75B5,0,c,t,0,217324D,,1,1,0','11,1,FFFFFF,2F75B5,0,c,t,0,217324D,,1,1,0','11,1,FFFFFF,2F75B5,0,c,c,0,217324D,,1,1,0'],
- c1:[18,'13,1,222222,F8FAFC,1,r,t,0,21F4E79,1A5A5A5,1A5A5A5,,0','13,1,222222,F8FAFC,1,r,t,0,21F4E79,1A5A5A5,,,0','13,1,222222,FFFFFF,0,r,t,0,21F4E79,1A5A5A5,,1A5A5A5,0'],
- c:[18,'13,1,222222,F8FAFC,1,r,t,0,1A5A5A5,1A5A5A5,1A5A5A5,,0','13,1,222222,F8FAFC,1,r,t,0,1A5A5A5,1A5A5A5,,,0','13,1,222222,FFFFFF,0,r,t,0,1A5A5A5,1A5A5A5,,1A5A5A5,0'],
- ct:[18.75,'11,1,FFFFFF,1F6F8B,1,c,c,0,2145369,4145369,1,1,0','11,1,FFFFFF,1F6F8B,1,c,c,0,2145369,4145369,1,1,0','14,1,FFFFFF,1F6F8B,1,c,c,0,2145369,,1,1,0'],
- kd:[18.75,'14,0,222222,FFFFFF,1,r,t,0,,1,1,1,0','11,0,000000,,0,,b,0,,1,,1,0','14,1,1F2937,EAF3F8,0,r,c,0,4145369,1,1,,0'],
- kr:[18,'14,1,000000,,2,c,t,0,1,1,1,1,2','11,0,000000,,0,,b,0,1,1,,1,2','14,1,1F2937,EAF3F8,0,r,c,0,1,1,1,,0'],
- kT:[18.75,'14,1,FFFFFF,1F6F8B,1,r,t,0,2,,1,,0','11,0,000000,,0,,b,0,2,,,,0','14,1,FFFFFF,1F6F8B,1,c,c,0,2,,1,,0'],
- sh:[16.5,'12,1,006100,C6EFCE,0,c,c,0,217324D,217324D,1,,1','11,0,000000,,0,,b,0,217324D,217324D,,,1','11,0,000000,,0,,b,0,217324D,217324D,,,1'],
- s1:[15.75,'12,0,222222,FFFFFF,1,r,c,0,217324D,1,1,1,0','11,0,000000,,0,,b,0,217324D,1,,1,0','12,1,374151,F3F7FA,0,r,b,0,217324D,1,1,1,0'],
- sr:[15.75,'12,0,222222,FFFFFF,1,r,c,0,1,1,1,1,0','11,0,000000,,0,,b,0,1,1,,1,0','12,1,374151,F3F7FA,0,r,b,0,1,1,1,1,0'],
- sT:[25.5,'11,1,FFFFFF,1F6F8B,1,r,c,0,2,4145369,1,1,0','11,0,000000,,0,,b,0,2,4145369,,1,0','16,1,FFFFFF,1F6F8B,1,r,c,0,2,4145369,1,1,0'],
- n:[24,'12,1,222222,FFC000,1,c,c,0,,,,,0','11,0,000000,,0,,b,0,,,,,0','11,0,000000,,0,,b,0,,,,,0'],
- b1:[31.5,'12,1,222222,FFFFFF,1,r,c,1,,1,1,1,0','11,0,000000,,0,,b,0,,1,,1,0','12,1,222222,FFFFFF,1,r,c,1,,1,1,1,0'],
- g:[15.75,'10,0,222222,FFFFFF,1,r,c,1,1,,,,0','11,0,000000,,0,,b,0,1,,,,0','11,0,000000,,0,,b,0,1,,,,0'],
- mh:[15.75,'11,1,FFFFFF,2F75B5,0,c,c,1,2,21F4E79,,,1','11,0,000000,,0,,b,0,2,21F4E79,,,1','11,0,000000,,0,,b,0,2,21F4E79,,,1'],
- mr:[15.75,'12,0,222222,FFFFFF,1,r,c,1,,1,1,1,0','11,0,000000,,0,,b,0,,1,,1,0','12,1,374151,F8FAFC,0,r,c,1,21F4E79,1,1,1,0'],
- mT:[16.5,'12,1,9C0006,FDE9E7,1,r,c,1,2,2F4B4AE,1,1,0','11,0,000000,,0,,b,0,2,2F4B4AE,,1,0','12,1,9C0006,FDE9E7,1,r,c,1,2,2F4B4AE,1,1,0'],
- lh:[18.75,'14,1,FFFFFF,2F75B5,0,c,c,1,21F4E79,21F4E79,,,1','11,0,000000,,0,,b,0,21F4E79,21F4E79,,,1','11,0,000000,,0,,b,0,21F4E79,21F4E79,,,1'],
- lr:[18,'14,0,222222,FFFFFF,1,r,c,1,,1,1,1,0','11,0,000000,,0,,b,0,,1,,1,0','14,1,374151,F8FAFC,0,r,c,1,,1,1,1,0'],
- lT:[18.75,'14,1,006100,E2F0D9,1,r,c,1,2,2A9D18E,1,1,0','11,0,000000,,0,,b,0,2,2A9D18E,,1,0','14,1,006100,E2F0D9,1,r,c,1,2,2A9D18E,1,1,0']};
-{ const rc=(k,a,b)=>[KST[k][0],...KST[k].slice(1).map(s=>a.reduce((t,x,i)=>t.replace(x,b[i]),s))], R=['9C0006','FDE9E7','2F4B4AE'], G=['006100','E2F0D9','2A9D18E']; KST.mTg=rc('mT',R,G); KST.mTr=KST.mT; KST.lTr=rc('lT',G,R); KST.lTg=KST.lT; delete KST.mT; delete KST.lT; }
-const ksBd=s=>s?[+s[0],s.slice(1)||'000000']:null;
-const ksSty=(()=>{ const m={}; return (k,j)=>m[k+j]||(m[k+j]=(([sz,b,col,fill,nf,h,v,wr,T,B,L,R,f])=>({sz:+sz,b:+b,col,fill,nf:+nf,h,v,wr:+wr,T:ksBd(T),B:ksBd(B),L:ksBd(L),R:ksBd(R),f:+f}))(KST[k][j+1].split(','))); })();
-const KSCF={c:'cu',c1:'cu',ct:'cu',kd:'pm',kr:'pm',kT:'pm',s1:'pm',sr:'pm',sT:'pm'};
-const KSRED=['9C0006','FFC7CE'], KSGRN=['006100','C6EFCE'];
-/* تلوين المبلغ كما في الملف: دائن العملاء أخضر ومدينهم أحمر، وفي بقية الأقسام الموجب أخضر والسالب أحمر */
-function ksTint(k,j,v){ const c=KSCF[k]; if(!c||j===2) return null; if(c==='cu') return v>0.004?(j?KSRED:KSGRN):null; return v>0.004?KSGRN:v<-0.004?KSRED:null; }
-const ksDig=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const ksDt=d=>{ const [y,m,x]=d.split('-'); return x+'-'+m+'-'+y; };
-const KSD='{التاريخ}', ksTx=(s,D)=>String(s||'').split(KSD).join(ksDt(D));
-const ksId=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const ksMon=m=>+m.slice(5)+'-'+m.slice(0,4);
-let KS=null, KSN={}, ksDate='', ksOld='', ksTm=0, ksSt={k:null,D:null,run:null};
-const ksDoc=()=>JSON.parse(JSON.stringify(KS));
-function ksFlush(){ if(!ksTm) return; clearTimeout(ksTm); ksTm=0; wr('settings/kashf',ksDoc()).catch(e=>errLog('kashf',e)); }
-function ksSave(){ clearTimeout(ksTm); ksTm=setTimeout(ksFlush,350); renderKS(); }
-window.addEventListener('pagehide',ksFlush);
-function ksApply(d,n){ KSN={...(n?.items||{})}; if(!ksTm&&JSON.stringify(d||null)!==JSON.stringify(KS)) KS=d?{title:'',auto:true,types:['عميل'],hide:[],rows:[],...JSON.parse(JSON.stringify(d)),boxes:JSON.parse(JSON.stringify(d.boxes||[]))}:null; if(ksOld&&!KSN[ksOld]) ksOld=''; const v=$('#view-kashf'); if(v&&!v.hidden&&!$('#emod')) renderKS(); }
-const ksLn=(n,src,x)=>({id:ksId(),n,src:src||{k:''},s:1,...x});
-const ksBx=(st,t,lines,x)=>({id:ksId(),st,t,lines:lines||[],tot:st==='note'||x?.tot===null?null:{n:'الإجمالي',plus:[],c:''},...x});
-function ksTpl(){ const cap=ksBx('cap','',[ksLn('فارق ارصدة العملاء',{k:'ref',r:[{b:'cust',l:'diff',s:1}]}),ksLn('رصيد البنك'),ksLn('رصيد الخزينه'),ksLn('رصيد طلبات المستودع')]);
-  return {v:1,title:'كشف حساب العملاء في '+KSD,auto:true,types:['عميل'],hide:[],rows:[],boxes:[cap,ksBx('sup','حسابات الموردين والشركات ومراقبة نقاط البيع',[],{tot:{n:'راس المال العامل',plus:[{b:cap.id,l:'T',s:1}],c:''}}),ksMonBox(ksDate.slice(0,7))]}; }
-const ksMonBox=m=>ksBx('lg','صندوق الإيرادات والمصروفات شهر '+ksMon(m),[ksLn('اجمالي الإيرادات حتى '+KSD),ksLn('اجمالي المصروفات',null,{s:-1})],{tot:{n:'الرصيد الصافي',plus:[],c:''}});
-
-/* ---- الحساب ---- */
-function ksExpr(s){ s=normDigits(String(s??'')).trim(); if(!s) return 0; const p=parseNum(s.replace(/^=/,'')); if(!isNaN(p)) return p; s=s.replace(/^=/,'').replace(/[٬,\s]/g,'').replace(/٫/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'); let i=0;
-  const at=()=>{ if(s[i]==='('){ i++; const v=ad(); if(s[i++]!==')') throw 0; return v; } if(s[i]==='-'){ i++; return -at(); } if(s[i]==='+'){ i++; return at(); } const m=/^\d+(\.\d*)?|^\.\d+/.exec(s.slice(i)); if(!m) throw 0; i+=m[0].length; return +m[0]; };
-  const mu=()=>{ let v=at(); while(s[i]==='*'||s[i]==='/'){ const o=s[i++], w=at(); v=o==='*'?v*w:v/w; } return v; }, ad=()=>{ let v=mu(); while(s[i]==='+'||s[i]==='-'){ const o=s[i++], w=mu(); v=o==='+'?v+w:v-w; } return v; };
-  try{ const v=ad(); return i===s.length&&isFinite(v)?v:NaN; }catch{ return NaN; } }
-const ksXl=s=>{ const t=normDigits(String(s??'')).trim().replace(/^=/,'').replace(/[٬,\s]/g,'').replace(/٫/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'); return isNaN(parseNum(t))&&!isNaN(ksExpr(t))&&/^[\d.+\-*/()]+$/.test(t)?t:null; };
-function ksMoves(D){ const m=new Map(), add=(l,d)=>{ if(d>D) return; let e=m.get(l.acc); if(!e) m.set(l.acc,e={bal:0,mo:{}}); const a=+l.debit||0, b=+l.credit||0; e.bal+=a-b; if(l.ref==='OPENING') return; const k=d.slice(0,7), o=e.mo[k]||(e.mo[k]=[0,0]); o[0]+=a; o[1]+=b; };
-  for(const [d,x] of days) for(const l of x.lines||[]) add(l,l.date||d); for(const p of pages.values()) if(p.kind==='journal') for(const l of p.lines||[]) add(l,l.date||''); return m; }
-const ksGet=(b,id)=>b.lines.find(x=>x.id===id);
-function ksCalc(D){
-  const mv=ksMoves(D), bal=id=>r2n(mv.get(id)?.bal||0), memo={}, on=new Set();
-  const own=KS.rows.map(r=>({id:r.id,n:r.n||accounts.get(r.acc)?.name||'',acc:r.acc||'',v:r.acc?(accounts.has(r.acc)?bal(r.acc):0):ksExpr(r.v)||0,bad:r.acc&&!accounts.has(r.acc)}));
-  const has=new Set(KS.rows.map(r=>r.acc).filter(Boolean)), au=KS.auto?[...accounts].filter(([id,a])=>KS.types.includes(a.type)&&!KS.hide.includes(id)&&!has.has(id)).map(([id,a])=>({id:'',n:a.name,acc:id,v:bal(id)})).filter(x=>Math.abs(x.v)>0.004):[];
-  const g=v=>v<-0.004?0:v>0.004?1:2, cust=[...own,...au].map((x,i)=>({...x,i})).sort((a,b)=>g(a.v)-g(b.v)||Math.abs(b.v)-Math.abs(a.v)||a.i-b.i);
-  const c=r2n(cust.reduce((s,x)=>s+(x.v<0?-x.v:0),0)), d=r2n(cust.reduce((s,x)=>s+(x.v>0?x.v:0),0));
-  const get=(b,l)=>{ if(b==='cust') return {v:l==='c'?c:l==='d'?d:r2n(d-c)}; const key=b+'|'+l; if(memo[key]) return memo[key]; if(on.has(key)) return {v:0,e:'البند يعتمد على نفسه'}; on.add(key); let R; const B=KS.boxes.find(x=>x.id===b);
-    if(!B) R={v:0,e:'الصندوق محذوف'}; else if(l==='T') R=B.tot?tot(B):{v:0,e:'لا إجمالي لهذا الصندوق'}; else { const L=ksGet(B,l); R=L?line(L):{v:0,e:'البند محذوف'}; }
-    on.delete(key); return memo[key]=R; };
-  const sum=r=>{ let v=0,e=''; for(const x of r||[]){ const q=get(x.b,x.l); v+=x.s*q.v; e=e||q.e||''; } return {v,e}; };
-  const tot=B=>{ let v=0,e=''; for(const L of B.lines) if(L.s){ const q=get(B.id,L.id); v+=L.s*q.v; if(q.e==='البند يعتمد على نفسه') e=q.e; } const p=sum(B.tot.plus); return {v:r2n(v+p.v+(ksExpr(B.tot.add)||0)),e:e||p.e}; };
-  const line=L=>{ const s=L.src||{}, x=ksExpr(s.add); let v=0,e='',ask=false;
-    if(s.k==='man'){ v=ksExpr(s.v); if(isNaN(v)){ v=0; e='مبلغ غير مفهوم'; } }
-    else if(s.k==='acc'){ const ids=ksIds(s); if(!s.ids?.length&&!s.ty?.length) ask=true; if((s.ids||[]).some(i=>!accounts.has(i))) e='حساب محذوف'; for(const i of ids){ if(s.per){ const o=mv.get(i)?.mo[s.per]||[0,0]; v+=s.as==='dr'?o[0]:s.as==='cr'?o[1]:o[0]-o[1]; } else v+=bal(i); } }
-    else if(s.k==='mon'){ const p=pages.get(s.pid); if(!p) e='الجدول محذوف'; else for(const [k,r] of Object.entries(p.rows||{})){ if(k.slice(0,7)!==s.per||k.slice(0,10)>D) continue; const q=mCalc(r,+(p.vat??15)); v+=s.as==='incl'?q.incl:s.as==='tr'?(+r.tr||0):q.t; } }
-    else if(s.k==='st'){ const S=ksSt.D; if(!S) e='جارٍ قراءة المحطات'; else if(S.s!=='ok') e=S.s==='login'?'سجّل الدخول في حسابات المحطات':'تعذّرت قراءة المحطات'; else for(const t of S.st) if(!s.sid||s.sid===t.id) for(const [k,q] of Object.entries(t.d)) if(k.slice(0,7)===s.per&&k<=D) v+=q[s.as==='credit'?1:s.as==='exp'?2:0]; }
-    else if(s.k==='ref'){ if(!(s.r||[]).length) ask=true; const q=sum(s.r); v=q.v; e=q.e; }
-    else ask=true;
-    if(isNaN(x)) e=e||'مبلغ الإضافة غير مفهوم'; return {v:r2n((s.neg?-v:v)+(x||0)),e,ask}; };
-  return {cust,c,d,get,bal}; }
-const ksIds=s=>{ const t=s.ty||[], r=[...accounts].filter(([,a])=>t.includes(a.type)).map(([id])=>id); return [...new Set([...r,...(s.ids||[]).filter(i=>accounts.has(i))])]; };
-
-/* ---- أسطر الكشف: نموذج واحد للشاشة والطباعة وExcel ---- */
-const ksCx=document.createElement('canvas').getContext('2d');
-const KSF='Arial,"Liberation Sans","Helvetica Neue",sans-serif', ksFont=(sz,b)=>(b?'bold ':'')+sz+'px '+KSF;
-const ksW=(t,sz,b)=>{ ksCx.font=ksFont(sz,b); return ksCx.measureText(ksDig(t)).width; };
-const KSWC=332, KSWX=1.25; /* خطوط الأجهزة تختلف قليلاً: نصغّر الخط حتى الربع قبل أن نلفّ السطر */
-function ksWrap(t,sz,b,w){ const o=['']; for(const x of String(t).split(/\s+/)){ const n=(o[o.length-1]+' '+x).trim(); if(o[o.length-1]&&ksW(n,sz,b)>w) o.push(x); else o[o.length-1]=n; } return o; }
-function ksModel(D){
-  const C=ksCalc(D), R=[], add=(k,a,b,c,x)=>{ const r={k,a,b,c,h:KST[k][0],...x}; R.push(r); return r; }, at={};
-  add('t',ksTx(KS.title,D),null,null,{m:3,act:'title'}); add('h','الدائن','المدين','الاسم');
-  C.cust.forEach((x,i)=>add(i?'c':'c1',x.v<0?-x.v:0,x.v>0?x.v:0,x.n,{act:'cu',id:x.id,acc:x.acc,e:x.bad?'الحساب محذوف':''}));
-  at.cust=R.length; add('ct',C.c,C.d,'الإجمالي',{act:'cust'});
-  const lab=(r,sz,b,set)=>{ const S=set||[14,12]; let z=sz||S.find(s=>ksW(r.c,s,b)<=KSWC)||S[S.length-1]; r.lf=z; const n=ksW(r.c,z,b)<=KSWC*(r.k==='b1'?1:KSWX)?1:ksWrap(r.c,z,b,KSWC).length; if(n>1) r.h=Math.max(r.h,15.75*n*z/12); r.w=n>1; return r; };
-  for(const B of KS.boxes){ const t=ksTx(B.t,D), sm=B.st==='sm', bx=sm||B.st==='lg', p=B.st==='cap'?'k':B.st==='sup'?'s':sm?'m':'l', o={bid:B.id};
-    if(B.st==='note'){ const r=add('n',t,null,null,{m:3,act:'box',...o}); const n=ksWrap(t,12,1,KSWC+210).length; r.h=Math.max(24,15.75*n); r.w=n>1; continue; }
-    if(t) add(B.st==='cap'?'sh':p+'h',t,null,null,{m:3,act:'box',...o});
-    B.lines.forEach((L,i)=>{ const q=C.get(B.id,L.id), cu=L.src.k==='ref'&&L.src.r?.length===1&&L.src.r[0].b==='cust', k=B.st==='cap'?(cu&&!i?'kd':'kr'):B.st==='sup'?(i?'sr':'s1'):sm&&!B.tot?'b1':p+'r';
-      const r=lab(add(k,q.v,null,ksTx(L.n,D),{m:2,act:'line',id:L.id,e:q.e,ask:q.ask,...o}),L.f,1,B.st==='sup'||sm?[12]:[14,12]); at[B.id+'|'+L.id]=R.length-1; if(k==='b1'&&!r.w) r.h=18; });
-    if(B.tot){ const q=C.get(B.id,'T'), c=B.tot.c||(q.v<0?'r':'g'), k=bx?p+'T'+c:p+'T'; lab(add(k,q.v,null,ksTx(B.tot.n,D),{m:2,act:'tot',e:q.e,...o}),B.tot.f,1,B.st==='sup'?[16,14,12]:sm?[12,10]:[14,12,10]); at[B.id+'|T']=R.length-1; }
-    if(B.gap) add('g','',null,null,{m:3,gap:1,...o});
-    const e=R[R.length-1]; if(e.bid===B.id) e.end=1; else add('g','',null,null,{m:3,act:'box',empty:1,end:1,...o}); }
-  return {rows:R,at,C,D,main:ksMain(C)}; }
-const ksMain=C=>{ const B=KS.boxes.find(b=>b.st==='sup'&&b.tot)||KS.boxes.find(b=>b.st==='cap'&&b.tot); return B?{n:B.tot.n,v:C.get(B.id,'T').v}:null; };
-/* نسخة اليوم المحفوظة تُعرض كما كانت يوم حفظها */
-const ksPack=M=>({t:Date.now(),main:M.main,rows:M.rows.filter(r=>!r.empty).map(r=>[r.k,r.a,r.b,r.c,r.m||0,r.h,r.lf||0,r.w?1:0])});
-const ksUnpack=(d,s)=>({D:d,main:s.main,saved:s.t,at:{cust:s.rows.findIndex(r=>r[0]==='ct')},rows:s.rows.map(([k,a,b,c,m,h,lf,w])=>({k,a,b,c,m,h,lf,w:!!w}))});
-const ksNow=()=>ksOld?ksUnpack(ksOld,KSN[ksOld]):ksModel(ksDate);
-const ksN=v=>Math.abs(v)<0.005?'-':v<0?'('+fmt(-v)+')':fmt(v);
-const ksCut=M=>{ const i=M.at.cust; return M.rows.reduce((s,r)=>s+r.h,0)*.96>733?i:-1; };
-
-/* ---- الطباعة وPDF: رسم الصفحة بمقاس A4 بالنقاط كما يرسمها Excel ---- */
-const KSX=[576.2,469.1,361.95,25.65], KSY=54.2, KSB=[0,.96,1.92,2.9,2.9];
-function ksPages(M){
-  const cut=ksCut(M), P=[[]]; let y=KSY; M.rows.forEach((r,i)=>{ if(r.empty) return; const h=r.h*.96, hd=/^(sh|mh|lh)$/.test(r.k); if(i===cut||y+h+(hd?36:0)>788){ if(P[P.length-1].length){ P.push([]); y=KSY; } } P[P.length-1].push({r,y,h}); y+=h; });
-  return P.map(rows=>{ const F=[],B=[],T=[]; rows.forEach(({r,y,h},n)=>{
-    const cells=r.m===3?[[0,3,r.a]]:r.m===2?[[0,2,r.a],[2,3,r.c]]:[[0,1,r.a],[1,2,r.b],[2,3,r.c]];
-    for(const [j,z,v] of cells){ const s=ksSty(r.k,j), e=ksSty(r.k,z-1), x1=KSX[j], x0=KSX[z], ti=ksTint(r.k,j,v), fill=ti?ti[1]:s.fill, col=ti?ti[0]:s.col;
-      if(fill) F.push([x0,y,x1-x0,h,fill]);
-      const V=(b,x)=>{ if(b){ const w=KSB[b[0]]; B.push([x-w/2,y,w,h,b[1],b[0]]); } }; V(s.L,x1); V(e.R,x0);
-      if(v===''||v==null) continue; const lb=typeof v==='string'; let sz=lb&&j===2&&r.lf||s.sz, t=lb?ksDig(v):s.nf===2?(Math.abs(v)<.005?'-':fmt(Math.abs(v))):ksN(v), w=x1-x0-5;
-      const ls=lb&&r.w?ksWrap(v,sz,s.b,w).map(ksDig):[t]; if(ls.length===1){ const q=ksW(ls[0],sz,s.b); if(q>w) sz*=w/q; }
-      const lh=sz*1.2, asc=sz*.905, top=s.v==='t'?y+.9+asc:s.v==='b'?y+h-.7-sz*.212-(ls.length-1)*lh:y+h/2+sz*.32-(ls.length-1)*lh/2;
-      const a=s.nf===2&&!lb?'r':s.h==='c'?'c':'r', x=a==='c'?(x0+x1)/2:x1-(s.nf===2&&!lb?9.4:1.8);
-      ls.forEach((q,i)=>T.push([x,top+i*lh,q,sz,s.b,col,a])); if(s.nf===2&&!lb&&v<-.004) T.push([x0+4,top,'-',sz,s.b,col,'l']); } });
-    /* الحد بين سطرين يُرسم مرة واحدة بالأثقل منهما */
-    const cols=[[0,1],[1,2],[2,3]], hb=(r,j,d)=>r?ksSty(r.k,j)[d]:null; for(let n=0;n<=rows.length;n++){ const u=rows[n-1], d=rows[n], y=d?d.y:u.y+u.h; let run=null; const put=()=>{ if(!run) return; const [b,x1,x0]=run, w=KSB[b[0]]; if(b[0]===4){ B.push([x0,y-1.45,x1-x0,.96,b[1],1]); B.push([x0,y+.48,x1-x0,.96,b[1],1]); } else B.push([x0-w/2*(b[0]>1),y-w/2,x1-x0+w*(b[0]>1),w,b[1],b[0]]); run=null; };
-      for(const [j,z] of cols){ const p=hb(u?.r,j,'B'), q=hb(d?.r,j,'T'), b=!p?q:!q?p:q[0]>=p[0]?q:p; if(b&&run&&run[0][0]===b[0]&&run[0][1]===b[1]) run[2]=KSX[z]; else { put(); if(b) run=[b,KSX[j],KSX[z]]; } } put(); }
-    B.sort((a,b)=>(a[4]==='A5A5A5'?0:a[5])-(b[4]==='A5A5A5'?0:b[5])); return {F,B,T}; }); }
-const ksSvg=p=>`<svg viewBox="0 0 595.3 841.9" width="595.3pt" height="841.9pt" xmlns="http://www.w3.org/2000/svg"><rect width="595.3" height="841.9" fill="#fff"/>${[...p.F,...p.B].map(([x,y,w,h,c])=>`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" fill="#${c}"/>`).join('')}${p.T.map(([x,y,t,z,b,c,a])=>{ const n=/^[-(\d]/.test(t)&&!/[ء-ي]/.test(t); return `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${z.toFixed(2)}" ${b?'font-weight="700" ':''}fill="#${c}" direction="${n?'ltr':'rtl'}" text-anchor="${a==='c'?'middle':a==='l'?'start':n?'end':'start'}">${esc(t)}</text>`; }).join('')}</svg>`;
-function ksCanvas(p){ const k=3.2, c=document.createElement('canvas'); c.width=Math.round(595.3*k); c.height=Math.round(841.9*k); const g=c.getContext('2d'); g.scale(k,k); g.fillStyle='#fff'; g.fillRect(0,0,600,850);
-  for(const [x,y,w,h,f] of [...p.F,...p.B]){ g.fillStyle='#'+f; g.fillRect(x,y,w,h); } for(const [x,y,t,z,b,f,a] of p.T){ g.font=ksFont(z,b); g.fillStyle='#'+f; g.direction=/[ء-ي]/.test(t)?'rtl':'ltr'; g.textAlign=a==='c'?'center':a==='l'?'left':'right'; g.fillText(t,x,y); } return c; }
-/* ملف PDF بلا مكتبات: كل صفحة صورة عالية الدقة، فيعمل بلا إنترنت وتظهر الحروف العربية كما هي */
-async function ksPdf(pages){ const en=new TextEncoder(), parts=[], off=[]; let len=0; const w=x=>{ const b=typeof x==='string'?en.encode(x):x; parts.push(b); len+=b.length; }, obj=(n,h,s)=>{ off[n]=len; w(`${n} 0 obj\n`+h); if(s){ w('\nstream\n'); w(s); w('\nendstream'); } w('\nendobj\n'); };
-  w('%PDF-1.4\n%'); w(new Uint8Array([226,227,207,211,10])); const N=pages.length; obj(1,'<</Type/Catalog/Pages 2 0 R>>'); obj(2,`<</Type/Pages/Count ${N}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
-  for(let i=0;i<N;i++){ const c=ksCanvas(pages[i]), bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)), im=new Uint8Array(await bl.arrayBuffer()), n=3+i*3, q=en.encode('q 595.3 0 0 841.9 0 0 cm /I Do Q');
-    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.3 841.9]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`); obj(n+1,`<</Length ${q.length}>>`,q); obj(n+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.length}>>`,im); c.width=0; }
-  const x=len, k=3+N*3; w(`xref\n0 ${k}\n0000000000 65535 f \n`+Array.from({length:k-1},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${k}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`); return new Blob(parts,{type:'application/pdf'}); }
-
-/* ---- Excel: الأنماط والدمج والمعادلات وإعداد الطباعة نفسها ---- */
-function ksXlsx(M){
-  const X=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''), H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main', OR='http://schemas.openxmlformats.org/officeDocument/2006/relationships', PR='http://schemas.openxmlformats.org/package/2006/relationships';
-  const list=a=>{ const m=new Map(a.map((x,i)=>[x,i])); return {get:x=>{ if(!m.has(x)) m.set(x,m.size); return m.get(x); },all:()=>[...m.keys()]}; };
-  const fo=list(['<font><sz val="11"/><name val="Arial"/><family val="2"/></font>']), fi=list(['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>']), bo=list(['<border><left/><right/><top/><bottom/><diagonal/></border>']), xf=list(['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']), ss=list([]);
-  const BS=['','thin','medium','thick','double'], side=(n,b)=>b?`<${n} style="${BS[b[0]]}"><color rgb="FF${b[1]}"/></${n}>`:`<${n}/>`, NF=[0,164,165];
-  const sty=(r,j)=>{ const s=ksSty(r.k,j), z=j===2&&r.lf||s.sz, wr=s.wr||(r.w&&(j===2||r.m===3));
-    const f=fo.get(`<font>${s.b?'<b/>':''}<sz val="${z}"/><color rgb="FF${s.col}"/><name val="${['Aptos','Aptos Display','Arial'][s.f]}"/><family val="2"/></font>`), l=s.fill?fi.get(`<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`):0, b=bo.get(`<border>${side('left',s.L)}${side('right',s.R)}${side('top',s.T)}${side('bottom',s.B)}<diagonal/></border>`);
-    return xf.get(`<xf numFmtId="${NF[s.nf]}" fontId="${f}" fillId="${l}" borderId="${b}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment${s.h?` horizontal="${s.h==='c'?'center':'right'}"`:''}${s.v==='b'?'':` vertical="${s.v==='c'?'center':'top'}"`}${wr?' wrapText="1"':''}/></xf>`); };
-  const rows=M.rows.filter(r=>!r.empty), no=new Map(); rows.forEach((r,i)=>no.set(r,i+1)); const at=k=>{ const r=M.rows[M.at[k]]; return r&&no.get(r); }, ct=at('cust'), nC=ct-3, TN='جدول_العملاء', fx=ksFx(M,at,ct);
-  const cell=(ref,s,v,f)=>v===null||v===undefined||v===''?`<c r="${ref}" s="${s}"/>`:typeof v==='string'?`<c r="${ref}" s="${s}" t="s"><v>${ss.get(v)}</v></c>`:`<c r="${ref}" s="${s}">${f?`<f>${X(f)}</f>`:''}<v>${v}</v></c>`;
-  const mg=[], cf={cu0:[],cu1:[],pm:[]};
-  const body=rows.map((r,i)=>{ const n=i+1; if(r.m===3) mg.push(`A${n}:C${n}`); if(r.m===2) mg.push(`A${n}:B${n}`); const c=KSCF[r.k]; if(c==='cu'){ cf.cu0.push(n); cf.cu1.push(n); } if(c==='pm') cf.pm.push(n);
-    let fa=fx.get(r)||'', fb=''; if(r.k==='ct'&&nC>0){ fa=`SUBTOTAL(109,${TN}[الدائن])`; fb=`SUBTOTAL(109,${TN}[المدين])`; }
-    return `<row r="${n}" ht="${+r.h.toFixed(2)}"${/^c1?$/.test(r.k)?'':' customHeight="1"'}>${cell('A'+n,sty(r,0),r.a,fa)}${cell('B'+n,sty(r,1),r.m?null:r.b,fb)}${cell('C'+n,sty(r,2),r.m===3?null:r.c)}</row>`; }).join('');
-  const rg=(a,c)=>{ const o=[]; for(const n of a){ const l=o[o.length-1]; if(l&&l[1]===n-1) l[1]=n; else o.push([n,n]); } return o.map(([x,y])=>c.length>1?`${c[0]}${x}:${c[1]}${y}`:x===y?c+x:`${c}${x}:${c}${y}`).join(' '); }, rule=(op,d,p)=>`<cfRule type="cellIs" dxfId="${d}" priority="${p}" stopIfTrue="1" operator="${op}"><formula>0</formula></cfRule>`;
-  const cfx=(cf.cu0.length?`<conditionalFormatting sqref="${rg(cf.cu0,'A')}">${rule('greaterThan',1,1)}</conditionalFormatting><conditionalFormatting sqref="${rg(cf.cu1,'B')}">${rule('greaterThan',0,2)}</conditionalFormatting>`:'')+(cf.pm.length?`<conditionalFormatting sqref="${rg(cf.pm,['A','B'])}">${rule('lessThan',0,3)}${rule('greaterThan',1,4)}</conditionalFormatting>`:'');
-  const cut=ksCut(M), last=rows.length, sh='كشف العملاء', tb=nC>0;
-  const sheet=H+`<worksheet xmlns="${NS}" xmlns:r="${OR}"><dimension ref="A1:C${last}"/><sheetViews><sheetView showGridLines="0" rightToLeft="1" tabSelected="1" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="2" width="17.5" customWidth="1"/><col min="3" max="3" width="55" customWidth="1"/></cols><sheetData>${body}</sheetData><mergeCells count="${mg.length}">${mg.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>${cfx}<pageMargins left="0.25" right="0.25" top="0.75" bottom="0.75" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait"/>${cut>0?`<rowBreaks count="1" manualBreakCount="1"><brk id="${cut}" max="2" man="1"/></rowBreaks>`:''}${tb?'<tableParts count="1"><tablePart r:id="rId1"/></tableParts>':''}</worksheet>`;
-  const dx=(c)=>`<dxf><font><color rgb="FF${c[0]}"/></font><fill><patternFill><bgColor rgb="FF${c[1]}"/></patternFill></fill></dxf>`, L=(t,l)=>`<${t} count="${l.all().length}">${l.all().join('')}</${t}>`;
-  const styles=H+`<styleSheet xmlns="${NS}"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00;\\(#,##0.00\\);\\-"/><numFmt numFmtId="165" formatCode="_-* #,##0.00_-;\\-* #,##0.00_-;_-* &quot;-&quot;??_-;_-@_-"/></numFmts>${L('fonts',fo)}${L('fills',fi)}${L('borders',bo)}<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>${L('cellXfs',xf)}<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="2">${dx(KSRED)}${dx(KSGRN)}</dxfs></styleSheet>`;
-  const T=(p,t)=>`<Override PartName="/${p}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.${t}+xml"/>`, S=ss.all();
-  const files=[['[Content_Types].xml',H+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${T('xl/workbook.xml','sheet.main')}${T('xl/worksheets/sheet1.xml','worksheet')}${T('xl/styles.xml','styles')}${T('xl/sharedStrings.xml','sharedStrings')}${tb?T('xl/tables/table1.xml','table'):''}</Types>`],
-    ['_rels/.rels',H+`<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${OR}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-    ['xl/workbook.xml',H+`<workbook xmlns="${NS}" xmlns:r="${OR}"><bookViews><workbookView/></bookViews><sheets><sheet name="${sh}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Area" localSheetId="0">'${sh}'!$A$1:$C$${last}</definedName></definedNames><calcPr calcId="0" fullCalcOnLoad="1"/></workbook>`],
-    ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${OR}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${OR}/styles" Target="styles.xml"/><Relationship Id="rId3" Type="${OR}/sharedStrings" Target="sharedStrings.xml"/></Relationships>`],
-    ['xl/worksheets/sheet1.xml',sheet],['xl/styles.xml',styles],['xl/sharedStrings.xml',H+`<sst xmlns="${NS}" uniqueCount="${S.length}">${S.map(s=>`<si><t xml:space="preserve">${X(s)}</t></si>`).join('')}</sst>`]];
-  if(tb) files.push(['xl/worksheets/_rels/sheet1.xml.rels',H+`<Relationships xmlns="${PR}"><Relationship Id="rId1" Type="${OR}/table" Target="../tables/table1.xml"/></Relationships>`],['xl/tables/table1.xml',H+`<table xmlns="${NS}" id="1" name="${TN}" displayName="${TN}" ref="A2:C${ct}" totalsRowCount="1"><autoFilter ref="A2:C${ct-1}"/><tableColumns count="3"><tableColumn id="1" name="الدائن" totalsRowFunction="sum"/><tableColumn id="2" name="المدين" totalsRowFunction="sum"/><tableColumn id="3" name="الاسم" totalsRowLabel="الإجمالي"/></tableColumns><tableStyleInfo showFirstColumn="0" showLastColumn="0" showRowStripes="0" showColumnStripes="0"/></table>`]);
-  return window.__xlsx.zip(files); }
-/* المعادلات الحيّة: الإجماليات والإحالات بين البنود تبقى معادلات في Excel */
-function ksFx(M,at,ct){ const o=new Map(); if(M.saved) return o; const row=k=>M.rows[M.at[k]], sg=(s,x,f)=>(s<0?'-':f?'':'+')+x;
-  const ref=r=>{ if(r.b==='cust') return r.l==='c'?'A'+ct:r.l==='d'?'B'+ct:`(B${ct}-A${ct})`; const n=at(r.b+'|'+r.l); return n?'A'+n:null; }, terms=(l,neg)=>{ let s=''; for(const r of l){ const x=ref(r); if(!x) return null; s+=sg(neg?-r.s:r.s,x,!s); } return s; }, plus=(a)=>{ const x=ksXl(a); if(x) return '+('+x+')'; const v=ksExpr(a); return v?(v<0?String(v):'+'+v):''; };
-  for(const B of KS.boxes){ for(const L of B.lines){ const r=row(B.id+'|'+L.id), s=L.src; if(!r||r.e||r.ask) continue; let f=null; if(s.k==='ref') f=terms(s.r,s.neg); else if(s.k==='man'){ const x=ksXl(s.v); if(x) f=s.neg?`-(${x})`:x; } if(f) o.set(r,f.replace(/^\((B\d+-A\d+)\)$/,'$1')+plus(s.add)); else if(s.add&&s.k!=='man'){ const b=ksExpr(s.add); if(b) o.set(r,r2n(r.a-b)+plus(s.add)); } }
-    const t=row(B.id+'|T'); if(B.tot&&t&&!t.e){ const ls=B.lines.filter(l=>l.s), p=terms(B.tot.plus||[]); if(p===null) continue; let f=p; if(ls.length&&ls.length===B.lines.length&&ls.length>2&&ls.every(l=>l.s>0)) f+=(f?'+':'')+`SUM(A${at(B.id+'|'+ls[0].id)}:A${at(B.id+'|'+ls[ls.length-1].id)})`; else for(const l of ls) f+=sg(l.s,'A'+at(B.id+'|'+l.id),!f); f+=plus(B.tot.add); if(f) o.set(t,f.replace(/^\+/,'')); } }
-  return o; }
-
-/* ---- الشاشة ---- */
-const ksCell=(r,j,z,v)=>{ const s=ksSty(r.k,j), e=ksSty(r.k,z-1), t=ksTint(r.k,j,v), b=(n,x)=>x?`border-${n}:${[0,1,2,3,3][x[0]]}px ${x[0]===4?'double':'solid'} #${x[1]};`:'', fill=t?t[1]:s.fill, lb=typeof v==='string'||v==null, sz=lb&&j===2&&r.lf||s.sz;
-  const tx=v==null?'':lb?esc(ksDig(v)):r.ask?'<span class="ksq">اختر المصدر</span>':r.e?`<span class="ksq">⚠ ${esc(r.e)}</span>`:`<span dir="ltr">${s.nf===2&&v<-.004?'-&nbsp;'+fmt(-v):ksN(v)}</span>`;
-  return `<td${z-j>1?` colspan="${z-j}"`:''} style="font-size:calc(var(--kf)*${sz});${s.b?'font-weight:700;':''}color:#${t?t[0]:s.col};${fill?`background:#${fill};`:''}text-align:${s.h==='c'&&(lb||s.nf!==2)?'center':'start'};${b('top',s.T)}${b('bottom',s.B)}${b('inline-start',s.L)}${b('inline-end',e.R)}">${tx}</td>`; };
-const ksRow=(r,i,ro)=>r.empty?`<tr class="ksx" data-i="${i}"><td colspan="3">صندوق فارغ</td></tr>`:`<tr ${r.act&&!ro?`data-i="${i}" tabindex="0" role="button"`:''} class="${r.gap?'ksg':''}" style="height:calc(var(--kh)*${r.h})">${r.m===3?ksCell(r,0,3,r.a):r.m===2?ksCell(r,0,2,r.a)+ksCell(r,2,3,r.c):ksCell(r,0,1,r.a)+ksCell(r,1,2,r.b)+ksCell(r,2,3,r.c)}</tr>`;
-const ksRO=()=>!canWrite('settings/kashf','set');
-function renderKS(){
-  const h=$('#ks-main'); if(!h||$('#view-kashf').hidden) return; const ro=ksRO(); if(!ksDate) ksDate=todayISO();
-  if(!KS){ h.innerHTML=`<div class="card ksnew"><h3 class="sect" style="margin-top:0">كيف تريد أن تبدأ؟</h3><p class="hint">الكشف يتكوّن من قائمة العملاء في الأعلى، وتحتها صناديق تختار أنت بنودها ومصدر كل مبلغ فيها.</p>${ro?'<p>لم يُجهَّز الكشف بعد. اطلب من المالك تجهيزه.</p>':`<div class="row"><label class="btn primary">املأه من ملف Excel الحالي<input type="file" id="ks-file" accept=".xlsx" hidden></label><button type="button" class="btn" id="ks-tpl">ابدأ بقالب جاهز</button></div><p class="hint">الملف يُقرأ داخل جهازك، وتُنقل منه الأسماء والصناديق والمعادلات كما هي، ثم تربط ما تريد منها بحساباتك.</p>`}</div>`;
-    if(!ro){ $('#ks-tpl').onclick=()=>{ KS=ksTpl(); ksSave(); }; $('#ks-file').onchange=e=>{ if(e.target.files[0]) ksImport(e.target.files[0]); }; } return; }
-  ksStLoad(); const M=ksNow(), days_=Object.keys(KSN).sort().reverse(), lock=ro||!!ksOld, ask=M.rows.filter(r=>r.ask).length, bad=M.rows.filter(r=>r.e&&!r.ask&&r.act!=='tot');
-  const pv=!ksOld&&days_.find(d=>d<ksDate&&KSN[d].main), df=pv&&M.main?r2n(M.main.v-KSN[pv].main.v):0;
-  const bar=`<div class="lfilters ksbar">${ksOld?'':`<label>تاريخ الكشف <input type="date" id="ks-d" value="${ksDate}"></label>`}<label ${days_.length?'':'hidden'}>المحفوظ <select id="ks-old" class="sorter"><option value="">الكشف الحالي</option>${days_.map(d=>`<option value="${d}" ${d===ksOld?'selected':''}>كشف ${ksDt(d)}</option>`).join('')}</select></label><span class="spacer"></span>${ro?'':ksOld?'<button type="button" class="btn" id="ks-dels">حذف هذا المحفوظ</button>':'<button type="button" class="btn" id="ks-snap">حفظ كشف اليوم</button>'}<button type="button" class="btn" id="ks-xl">Excel</button><button type="button" class="btn" id="ks-pr">طباعة</button><button type="button" class="btn primary" id="ks-pdf">تنزيل PDF</button></div>`;
-  const note=(ksOld?`<div class="bk-banner ksn"><span>هذا كشف ${ksDt(ksOld)} كما كان وقت حفظه، ولا يتغيّر بتغيّر الحسابات.</span></div>`:'')+(ask?`<div class="bk-banner ksn"><span>⚠</span><span>${ask===1?'بند واحد':ask+' بنود'} بلا مصدر. اضغط البند لتحدد من أين يأتي مبلغه.</span></div>`:'')+(bad.length?`<div class="bk-banner ksn"><span>⚠</span><span>${bad.slice(0,3).map(r=>esc(r.c+': '+r.e)).join('، ')}${bad.length>3?'…':''}</span></div>`:'')+(pv&&M.main?`<p class="hint ksn">${esc(M.main.n)}: <b dir="ltr">${ksN(M.main.v)}</b>، وفي آخر كشف محفوظ (${ksDt(pv)}) <b dir="ltr">${ksN(KSN[pv].main.v)}</b>، والفرق <b dir="ltr">${ksN(df)}</b></p>`:'');
-  let b=''; M.rows.forEach((r,i)=>{ b+=ksRow(r,i,lock); if(lock) return; if(r.k==='ct') b+=`<tr class="ksx"><td colspan="3"><button type="button" data-a="cadd">＋ إضافة عميل</button><button type="button" data-a="cust">خيارات العملاء</button></td></tr>`; if(r.end){ const B=KS.boxes.find(x=>x.id===r.bid); b+=`<tr class="ksx"><td colspan="3">${B.st==='note'?'':`<button type="button" data-a="ladd" data-b="${B.id}">＋ بند</button>`}<button type="button" data-a="box" data-b="${B.id}">خيارات ${B.st==='note'?'الملاحظة':'الصندوق'}</button></td></tr>`; } });
-  h.innerHTML=bar+note+`<div class="ksw"><table class="kst"><colgroup><col><col><col></colgroup><tbody>${b}</tbody></table></div>${lock?'':`<div class="row ksend"><button type="button" class="btn primary" data-a="new">＋ صندوق جديد</button><label class="btn">استيراد من Excel<input type="file" id="ks-file" accept=".xlsx" hidden></label></div>`}`;
-  const on=(s,e,f)=>{ const x=$(s); if(x) x[e]=f; };
-  on('#ks-d','onchange',e=>{ if(e.target.value) ksDate=e.target.value; renderKS(); }); on('#ks-old','onchange',e=>{ ksOld=e.target.value; renderKS(); }); on('#ks-file','onchange',e=>{ if(e.target.files[0]) ksImport(e.target.files[0]); });
-  on('#ks-snap','onclick',()=>ksSnap(M)); on('#ks-dels','onclick',()=>{ const d=ksOld; selAsk('حذف كشف محفوظ',`<p>حذف كشف ${ksDt(d)} المحفوظ؟ لا يؤثر الحذف على الحسابات ولا على الكشف الحالي.</p>`,'حذف',true,()=>{ closeModal(); const it={...KSN}; delete it[d]; ksKeep(it); }); });
-  on('#ks-xl','onclick',()=>ksOut('xl')); on('#ks-pdf','onclick',()=>ksOut('pdf')); on('#ks-pr','onclick',()=>ksOut('pr'));
-  const act=(a,el)=>{ if(a==='cadd') ksCustModal(null); else if(a==='cust') ksCustOpts(); else if(a==='ladd') ksLineModal(el.dataset.b,''); else if(a==='box') ksBoxModal(el.dataset.b); else if(a==='new') ksNewModal(); };
-  const row=r=>{ if(r.act==='title') ksTitleModal(); else if(r.act==='cu') ksCustModal(r); else if(r.act==='cust') ksCustOpts(); else if(r.act==='line') ksLineModal(r.bid,r.id); else ksBoxModal(r.bid); };
-  h.onclick=e=>{ const a=e.target.closest('[data-a]'); if(a) return act(a.dataset.a,a); const t=e.target.closest('tr[data-i]'); if(t) row(M.rows[+t.dataset.i]); };
-  h.onkeydown=e=>{ const t=e.target; if(!t.matches?.('tr[data-i]')) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); row(M.rows[+t.dataset.i]); } else if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); let x=t; do x=e.key==='ArrowDown'?x.nextElementSibling:x.previousElementSibling; while(x&&!x.matches('tr[tabindex]')); x?.focus(); } }; }
-function ksSnap(M){ const it={...KSN,[ksDate]:ksPack(M)}, had=!!KSN[ksDate], k=Object.keys(it).sort(); while(k.length>20) delete it[k.shift()]; ksKeep(it,()=>toast((had?'حُدّث':'حُفظ')+' كشف '+ksDt(ksDate)+'. يبقى آخر 20 كشفاً')); }
-/* الشاشة لا يصلها إشعار بحفظها هي، فنحدّث النسخة المعروضة هنا بعد نجاح الحفظ */
-const ksKeep=(it,ok)=>wr('settings/kashf_days',{items:it}).then(()=>{ KSN=it; if(ksOld&&!it[ksOld]) ksOld=''; renderKS(); ok?.(); }).catch(()=>{});
-async function ksOut(k){ const name='كشف حساب العملاء '+ksDt(ksOld||ksDate); try{ if(ksSt.run) await ksSt.run; const M=ksNow(), n=M.rows.filter(r=>r.ask||r.e&&r.act!=='tot').length; if(n) toast(`تنبيه: ${n} بند بلا مبلغ صحيح في هذا الكشف`);
-    if(k==='xl') return saveFile_(name+'.xlsx',ksXlsx(M)); const P=ksPages(M); if(k==='pdf'){ const b=$('#ks-pdf')||{}; b.disabled=true; try{ saveFile_(name+'.pdf',await ksPdf(P)); if(!n) toast('تم تنزيل ملف PDF'); }finally{ b.disabled=false; } return; }
-    PR.kind='kashf'; PR.orient='portrait'; PR.file=name; $('#pv-title').textContent=name; $('#pv-pages').innerHTML=P.map(p=>`<section class="pp p kspp">${ksSvg(p)}</section>`).join(''); $('#pv-info').textContent=P.length+' صفحة · A4 طولي'; $('#pgsz').textContent='@page{size:A4 portrait;margin:0}'; $('#pv-orient').hidden=true; $('#prevmodal').hidden=false; document.body.style.overflow='hidden'; fitPreview(); $('#pv-pages').parentElement.scrollTop=0;
-  }catch(e){ errLog('kashf out',e); toast('تعذّر إنشاء الملف'); } }
-const saveFile_=(n,b)=>window.__ledger.saveFile(n,b);
-{ const _pd=$('#pv-pdf').onclick; $('#pv-pdf').onclick=()=>PR.kind==='kashf'?ksOut('pdf'):_pd(); }
-/* قراءة المحطات: مبيعات كل محطة ومصروفاتها يومياً، للقراءة فقط وبحسابات برنامج المحطات نفسه */
-const KSST_READ=`(()=>{ if(usersOn()&&!ME) return {s:'login'}; return {s:'ok',st:activeStations().map(st=>{ const o={}; for(const {d,c} of ledger(st.id).list) if(d.date<=todayISO()){ const x=o[d.date]||(o[d.date]=[0,0,0]); x[0]+=c.sales; x[1]+=c.credit; x[2]+=c.expenses; } return {id:st.id,n:st.name,d:o}; })}; })()`;
-function ksStLoad(force){ if(!force&&!KS?.boxes.some(b=>b.lines.some(l=>l.src.k==='st'))) return null; const raw=localStorage.getItem('buhaira_stations_v1'), key=[raw,todayISO(),localStorage.getItem('buhaira_st_user'),sessionStorage.getItem('buhaira_st_user')].join('|'); if(ksSt.run) return ksSt.run; if(ksSt.k===key) return null;
-  if(raw===null){ ksSt={k:key,D:{s:'ok',st:[]},run:null}; return null; } return ksSt.run=stPeek(KSST_READ).catch(e=>{ errLog('kashf st',e); return {s:'err'}; }).then(d=>{ ksSt={k:key,D:d,run:null}; if(!$('#emod')) renderKS(); }); }
-
-/* ---- نوافذ التعديل: تعمل على نسخة، ولا يُحفظ شيء إلا بزر الحفظ ---- */
-const ksDlg=(t,body,foot)=>{ const b=eModal(`<div class="mh"><h2>${t}</h2><button type="button" class="jx" id="kx" aria-label="إغلاق">×</button></div><div class="mb kform">${body}</div><div class="mf">${foot}</div>`); b.classList.add('ksbox'); b.querySelector('#kx').onclick=closeModal; return b; };
-const ksOk=(W)=>{ KS=W; closeModal(); ksSave(); };
-const ksF=(l,inner,h)=>`<label class="kf"><span>${l}</span>${inner}${h?`<small>${h}</small>`:''}</label>`;
-const ksOpt=(o,v)=>o.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('');
-const ksMv=(a,i,d)=>{ const j=i+d; if(j<0||j>=a.length) return false; [a[i],a[j]]=[a[j],a[i]]; return true; };
-function ksPicker(host,S,one,ch){ const ids=new Set(S.ids||[]), L=[...accounts].sort(accCmp2); host.innerHTML=`${one?'':`<div class="chips kty">${TYPES.map(t=>`<button type="button" class="fchip" data-ty="${t}" aria-pressed="${(S.ty||[]).includes(t)}">كل ${({'مورد':'الموردين','عميل':'العملاء','حساب جانبي':'الحسابات الجانبية','بنك وصندوق':'البنوك والصناديق'})[t]||t}</button>`).join('')}</div>`}<input type="search" class="kq" placeholder="ابحث عن حساب" aria-label="ابحث عن حساب"><div class="pickl kpl">${L.map(([id,a])=>`<label data-n="${esc(normName(a.name))}"><input type="${one?'radio':'checkbox'}" name="kpk" value="${esc(id)}" ${ids.has(id)?'checked':''}>${esc(a.name)}<small>${esc(a.type||'')}</small></label>`).join('')||'<p class="hint">لا توجد حسابات في البرنامج بعد</p>'}</div>`;
-  const pl=host.querySelector('.kpl'), chk=[...pl.querySelectorAll('label')].filter(l=>l.firstChild.checked); pl.prepend(...chk);
-  host.querySelector('.kq').oninput=e=>{ const q=normName(e.target.value); pl.querySelectorAll('label').forEach(l=>l.hidden=!!q&&!l.dataset.n.includes(q)); };
-  pl.onchange=e=>{ if(one) ids.clear(); e.target.checked?ids.add(e.target.value):ids.delete(e.target.value); S.ids=[...ids]; ch(); };
-  const ty=host.querySelector('.kty'); if(ty) ty.onclick=e=>{ const b=e.target.closest('[data-ty]'); if(!b) return; const s=new Set(S.ty||[]), t=b.dataset.ty; s.has(t)?s.delete(t):s.add(t); S.ty=[...s]; b.setAttribute('aria-pressed',s.has(t)); ch(); }; }
-const accCmp2=(a,b)=>String(a[1].name).localeCompare(String(b[1].name),'ar');
-const ksKinds=()=>[['acc','حساب في البرنامج'],...([...pages.values()].some(p=>p.kind==='monthly')?[['mon','جدول شهري']]:[]),...(localStorage.getItem('buhaira_stations_v1')!==null?[['st','حسابات المحطات']]:[]),['ref','نتيجة من هذا الكشف'],['man','أكتبه بنفسي']];
-const ksRefs=(W,skip)=>[['cust|diff','العملاء: فارق الأرصدة (المدين − الدائن)'],['cust|d','العملاء: إجمالي المدين'],['cust|c','العملاء: إجمالي الدائن'],...W.boxes.flatMap(B=>{ const n=ksTx(B.t,ksDate)||(B.st==='cap'?'القسم الأول':'صندوق'); return [...B.lines.map(l=>[B.id+'|'+l.id,n+': '+ksTx(l.n,ksDate)]),...(B.tot?[[B.id+'|T',n+': '+ksTx(B.tot.n,ksDate)]]:[])]; })].filter(x=>x[0]!==skip);
-/* محرّر المصدر: من أين يأتي المبلغ؟ */
-function ksSrcForm(host,W,S,self,ch){
-  const mon=()=>S.per||(S.per=ksDate.slice(0,7)), draw=()=>{ host.innerHTML=`<fieldset class="kk"><legend>من أين أحضر المبلغ؟</legend><div class="chips">${ksKinds().map(([k,l])=>`<button type="button" class="fchip" data-k="${k}" aria-pressed="${S.k===k}">${l}</button>`).join('')}</div></fieldset><div id="ksb"></div>${S.k?`<details class="kmore" ${S.add||S.neg?'open':''}><summary>تعديل على المبلغ</summary>${ksF('مبلغ يُضاف أو يُخصم',`<input id="ks-add" inputmode="text" dir="ltr" value="${esc(S.add||'')}" placeholder="مثال: 25.50 أو -100">`)}<label class="kck"><input type="checkbox" id="ks-neg" ${S.neg?'checked':''}> اعكس إشارة المبلغ</label></details>`:''}`;
-    host.querySelector('.kk').onclick=e=>{ const b=e.target.closest('[data-k]'); if(!b||b.dataset.k===S.k) return; S.k=b.dataset.k; delete S.as; draw(); ch(); };
-    if(S.k){ host.querySelector('#ks-add').oninput=e=>{ S.add=e.target.value.trim(); ch(); }; host.querySelector('#ks-neg').onchange=e=>{ S.neg=e.target.checked?1:0; ch(); }; }
-    const b=host.querySelector('#ksb'), sel=(id,k,after)=>{ const x=b.querySelector(id); if(x) x.onchange=()=>{ S[k]=x.value; after?.(); ch(); }; };
-    if(S.k==='man'){ b.innerHTML=ksF('المبلغ',`<input id="ks-v" dir="ltr" value="${esc(S.v||'')}" placeholder="مثال: 1500 أو 1000+250">`,'يمكنك كتابة عملية جمع أو طرح. ضع علامة ناقص قبل المبلغ إن كان عليك.'); b.querySelector('#ks-v').oninput=e=>{ S.v=e.target.value.trim(); ch(); }; }
-    else if(S.k==='acc'){ b.innerHTML=`<div id="ks-pk"></div>${ksF('المطلوب من الحساب',`<select id="ks-pm">${ksOpt([['','الرصيد حتى تاريخ الكشف'],['m','حركة شهر']],S.per?'m':'')}</select>`,S.per?'':'الرصيد المدين يظهر موجباً، والدائن سالباً.')}${S.per?`<div class="k2">${ksF('الشهر',`<input type="month" id="ks-m" value="${S.per}">`)}${ksF('الحركة',`<select id="ks-as">${ksOpt([['','الصافي'],['dr','إجمالي المدين (الوارد)'],['cr','إجمالي الدائن (المنصرف)']],S.as||'')}</select>`)}</div>`:''}`;
-      ksPicker(b.querySelector('#ks-pk'),S,false,ch); b.querySelector('#ks-pm').onchange=e=>{ if(e.target.value) S.per=ksDate.slice(0,7); else{ delete S.per; delete S.as; } draw(); ch(); }; sel('#ks-m','per'); sel('#ks-as','as'); }
-    else if(S.k==='mon'){ const P=[...pages].filter(([,p])=>p.kind==='monthly'); if(!P.some(p=>p[0]===S.pid)) S.pid=P[0]?.[0]; mon(); b.innerHTML=ksF('الجدول',`<select id="ks-p">${ksOpt(P.map(([id,p])=>[id,p.name||'جدول شهري']),S.pid)}</select>`)+`<div class="k2">${ksF('الشهر',`<input type="month" id="ks-m" value="${S.per}">`)}${ksF('المبلغ',`<select id="ks-as">${ksOpt([['','الإيراد قبل الضريبة'],['incl','شامل الضريبة'],['tr','المحوّل']],S.as||'')}</select>`)}</div>`; sel('#ks-p','pid'); sel('#ks-m','per'); sel('#ks-as','as'); }
-    else if(S.k==='st'){ mon(); const run=ksStLoad(true), D=ksSt.D; if(run&&!D){ b.innerHTML='<p class="hint">جارٍ قراءة المحطات…</p>'; run.then(()=>{ if(host.isConnected&&S.k==='st'){ draw(); ch(); } }); return; }
-      b.innerHTML=D?.s!=='ok'?`<p class="hint">${D?.s==='login'?'سجّل الدخول في حسابات المحطات أولاً، ثم عد إلى هنا.':'تعذّرت قراءة المحطات.'}</p>`:ksF('المحطة',`<select id="ks-s">${ksOpt([['','كل المحطات'],...D.st.map(t=>[t.id,t.n])],S.sid||'')}</select>`)+`<div class="k2">${ksF('الشهر',`<input type="month" id="ks-m" value="${S.per}">`,'حتى تاريخ الكشف')}${ksF('المبلغ',`<select id="ks-as">${ksOpt([['','إجمالي المبيعات'],['exp','المصروفات'],['credit','المبيعات الآجلة']],S.as||'')}</select>`)}</div>`; sel('#ks-s','sid'); sel('#ks-m','per'); sel('#ks-as','as'); }
-    else if(S.k==='ref'){ S.r=S.r||[]; const O=ksRefs(W,self), nm=r=>O.find(o=>o[0]===r.b+'|'+r.l)?.[1]||'بند محذوف'; b.innerHTML=`<div class="krl">${S.r.map((r,i)=>`<div><button type="button" class="btn sm" data-sg="${i}" aria-label="تغيير الإشارة">${r.s<0?'−':'+'}</button><span>${esc(nm(r))}</span><button type="button" class="iconbtn" data-rx="${i}" aria-label="إزالة">×</button></div>`).join('')}</div>${ksF(S.r.length?'أضف نتيجة أخرى':'اختر النتيجة',`<select id="ks-r"><option value="">— اختر —</option>${ksOpt(O,'')}</select>`)}`;
-      b.querySelector('#ks-r').onchange=e=>{ const [x,l]=e.target.value.split('|'); if(l){ S.r.push({b:x,l,s:1}); draw(); ch(); } }; b.querySelector('.krl').onclick=e=>{ const g=e.target.closest('[data-sg]'), x=e.target.closest('[data-rx]'); if(g) S.r[+g.dataset.sg].s*=-1; else if(x) S.r.splice(+x.dataset.rx,1); else return; draw(); ch(); }; }
-    else b.innerHTML='<p class="hint">اختر المصدر، ويمكنك تغييره في أي وقت.</p>'; };
-  draw(); }
-const ksPeek=(W,b,l)=>{ const k=KS; KS=W; try{ return ksCalc(ksDate).get(b,l); } finally{ KS=k; } };
-const ksSay=q=>q.ask?'لم يُحدَّد المصدر بعد':q.e?'⚠ '+esc(q.e):`المبلغ الآن: <b dir="ltr">${Math.abs(q.v)<.005?'0.00':ksN(q.v)}</b>`;
-function ksLineModal(bid,lid){ const W=ksDoc(), B=W.boxes.find(b=>b.id===bid); if(!B) return; const nw=!lid; if(nw){ B.lines.push(ksLn('',null)); lid=B.lines[B.lines.length-1].id; } const i=B.lines.findIndex(l=>l.id===lid), L=B.lines[i]; if(!L) return;
-  const box=ksDlg(nw?'بند جديد':'تعديل البند',`${ksF('اسم البند',`<input id="ks-n" value="${esc(L.n)}" placeholder="مثال: رصيد البنك">`)}<div id="ks-src"></div><p class="kv" id="ks-say"></p><label class="kck" id="ks-ew" hidden><input type="checkbox" id="ks-ea"> سطر مستقل لكل حساب</label>${B.tot?ksF('في إجمالي الصندوق',`<select id="ks-sg">${ksOpt([['1','يُجمع'],['-1','يُطرح'],['0','لا يدخل في الإجمالي']],String(L.s))}</select>`):''}${ksF('حجم الخط',`<select id="ks-fs">${ksOpt([['0','تلقائي'],['14','كبير'],['12','متوسط'],['10','صغير']],String(L.f||0))}</select>`)}<p class="er" id="ks-er" role="alert"></p>`,`<button class="btn primary" id="ks-ok" type="button">حفظ</button>${nw?'':`<button class="btn" id="ks-up" type="button" aria-label="أعلى" ${i?'':'disabled'}>↑</button><button class="btn" id="ks-dn" type="button" aria-label="أسفل" ${i<B.lines.length-1?'':'disabled'}>↓</button><button class="btn danger" id="ks-del" type="button">حذف</button>`}`);
-  const q=s=>box.querySelector(s); let auto=!L.n; const ch=()=>{ q('#ks-say').innerHTML=ksSay(ksPeek(W,bid,lid)); const s=L.src, ids=s.k==='acc'?ksIds(s):[]; q('#ks-ew').hidden=!(nw&&ids.length>1); if(auto){ const n=s.k==='acc'&&ids.length===1?'رصيد '+accName(ids[0]):''; q('#ks-n').value=n; L.n=n; } };
-  ksSrcForm(q('#ks-src'),W,L.src,bid+'|'+lid,ch); ch(); q('#ks-n').oninput=e=>{ auto=false; L.n=e.target.value; };
-  q('#ks-ok').onclick=()=>{ L.n=q('#ks-n').value.trim(); if(B.tot) L.s=+q('#ks-sg').value; const f=+q('#ks-fs').value; if(f) L.f=f; else delete L.f; const ids=L.src.k==='acc'?ksIds(L.src):[]; if(nw&&ids.length>1&&q('#ks-ea').checked){ const at=B.lines.indexOf(L); B.lines.splice(at,1,...ids.map(id=>({...JSON.parse(JSON.stringify(L)),id:ksId(),n:'رصيد '+accName(id),src:{...L.src,ty:[],ids:[id]}}))); return ksOk(W); }
-    if(!L.n){ q('#ks-er').textContent='اكتب اسم البند'; q('#ks-n').focus(); return; } const g=ksPeek(W,bid,lid); if(g.e&&/نفسه|غير مفهوم/.test(g.e)){ q('#ks-er').textContent=g.e; return; } ksOk(W); };
-  if(!nw){ const mv=d=>()=>{ const K=ksDoc(), b=K.boxes.find(x=>x.id===bid); if(ksMv(b.lines,b.lines.findIndex(l=>l.id===lid),d)) ksOk(K); }; q('#ks-up').onclick=mv(-1); q('#ks-dn').onclick=mv(1); q('#ks-del').onclick=()=>{ const K=ksDoc(), b=K.boxes.find(x=>x.id===bid), us=ksUses(K,bid,lid); if(!confirm(`حذف «${ksTx(L.n,ksDate)}» من الكشف؟${us?' يعتمد عليه: '+us:''}`)) return; b.lines=b.lines.filter(l=>l.id!==lid); ksOk(K); }; } }
-function ksUses(W,b,l){ const hit=r=>(r||[]).some(x=>x.b===b&&(!l||x.l===l)), o=[]; for(const B of W.boxes){ for(const L of B.lines) if((B.id!==b)&&L.src.k==='ref'&&hit(L.src.r)) o.push(L.n); if(B.id!==b&&B.tot&&hit(B.tot.plus)) o.push(B.tot.n); } return o.map(n=>ksTx(n,ksDate)).join('، '); }
-function ksTitleModal(){ const W=ksDoc(), box=ksDlg('عنوان الكشف',ksF('العنوان',`<input id="ks-n" value="${esc(W.title)}">`,`اكتب ${KSD} في أي مكان ليظهر تاريخ الكشف تلقائياً. تصلح أيضاً في أسماء البنود والصناديق.`),'<button class="btn primary" id="ks-ok" type="button">حفظ</button>'); box.querySelector('#ks-ok').onclick=()=>{ W.title=box.querySelector('#ks-n').value.trim()||'كشف حساب العملاء في '+KSD; ksOk(W); }; }
-function ksBoxModal(bid){ const W=ksDoc(), i=W.boxes.findIndex(b=>b.id===bid), B=W.boxes[i]; if(!B) return; const nt=B.st==='note', T=B.tot||{n:'الإجمالي',plus:[],c:''}, O=W.boxes.filter(b=>b.id!==bid&&b.tot);
-  const box=ksDlg(nt?'الملاحظة':'خيارات الصندوق',`${ksF(nt?'النص':'اسم الصندوق',`<input id="ks-n" value="${esc(B.t)}">`)}${nt?'':ksF('الشكل',`<select id="ks-st">${ksOpt([['lg','أزرق كبير'],['sm','أزرق صغير'],['sup','حسابات الموردين'],['cap','القسم الأول (بلا عنوان ملوّن)']],B.st)}</select>`)+`<label class="kck"><input type="checkbox" id="ks-t" ${B.tot?'checked':''}> سطر إجمالي في آخر الصندوق</label><div id="ks-tw">${ksF('اسم سطر الإجمالي',`<input id="ks-tn" value="${esc(T.n)}">`)}${O.length?`<fieldset class="kk"><legend>يُضاف إليه إجمالي صندوق آخر</legend>${O.map(o=>`<label class="kck"><input type="checkbox" data-pl="${o.id}" ${(T.plus||[]).some(p=>p.b===o.id&&p.l==='T')?'checked':''}> ${esc(ksTx(o.t,ksDate)||'القسم الأول')}: ${esc(ksTx(o.tot.n,ksDate))}</label>`).join('')}</fieldset>`:''}${ksF('لون الإجمالي',`<select id="ks-tc">${ksOpt([['','تلقائي: أحمر إن كان عجزاً'],['g','أخضر دائماً'],['r','أحمر دائماً']],T.c||'')}</select>`,'يخص الصناديق الزرقاء')}</div>`}<label class="kck"><input type="checkbox" id="ks-g" ${B.gap?'checked':''}> سطر فارغ بعده</label><p class="er" id="ks-er" role="alert"></p>`,
-    `<button class="btn primary" id="ks-ok" type="button">حفظ</button><button class="btn" id="ks-up" type="button" aria-label="أعلى" ${i?'':'disabled'}>↑</button><button class="btn" id="ks-dn" type="button" aria-label="أسفل" ${i<W.boxes.length-1?'':'disabled'}>↓</button>${nt?'':'<button class="btn" id="ks-cp" type="button">نسخ للشهر التالي</button>'}<button class="btn danger" id="ks-del" type="button">حذف</button>`), q=s=>box.querySelector(s);
-  if(!nt){ const t=()=>q('#ks-tw').hidden=!q('#ks-t').checked; q('#ks-t').onchange=t; t(); }
-  q('#ks-ok').onclick=()=>{ B.t=q('#ks-n').value.trim(); if(nt&&!B.t){ q('#ks-er').textContent='اكتب نص الملاحظة'; return; } if(!nt){ B.st=q('#ks-st').value; if(q('#ks-t').checked){ const ids=[...box.querySelectorAll('[data-pl]')], keep=(T.plus||[]).filter(p=>p.l!=='T'||!O.some(o=>o.id===p.b)); B.tot={...T,n:q('#ks-tn').value.trim()||'الإجمالي',c:q('#ks-tc').value,plus:[...keep,...ids.filter(x=>x.checked).map(x=>(T.plus||[]).find(p=>p.b===x.dataset.pl&&p.l==='T')||{b:x.dataset.pl,l:'T',s:1})]}; const g=ksPeek(W,bid,'T'); if(g.e&&/نفسه/.test(g.e)){ q('#ks-er').textContent='إجمالي الصندوقين يعتمد كل منهما على الآخر'; return; } } else B.tot=null; } if(q('#ks-g').checked) B.gap=1; else delete B.gap; ksOk(W); };
-  const K=ksDoc(); q('#ks-up').onclick=()=>{ if(ksMv(K.boxes,i,-1)) ksOk(K); }; q('#ks-dn').onclick=()=>{ if(ksMv(K.boxes,i,1)) ksOk(K); };
-  if(!nt) q('#ks-cp').onclick=()=>{ K.boxes.splice(i+1,0,ksNext(K.boxes[i])); ksOk(K); toast('نُسخ الصندوق. راجع مبالغ البنود المكتوبة يدوياً'); };
-  q('#ks-del').onclick=()=>{ const us=ksUses(K,bid); if(!confirm(`حذف «${ksTx(B.t,ksDate)||(nt?'الملاحظة':'هذا القسم')}» من الكشف؟ لا يؤثر الحذف على الحسابات.${us?' يعتمد عليه: '+us:''}`)) return; K.boxes.splice(i,1); ksOk(K); }; }
-/* نسخ صندوق شهر إلى الشهر الذي يليه: تتقدم الأشهر في الأسماء والمصادر، وتُفرَّغ المبالغ اليدوية */
-function ksNext(B){ const nx=m=>{ const [y,k]=m.split('-').map(Number); return new Date(Date.UTC(y,k,1)).toISOString().slice(0,7); }, nm=s=>String(s).replace(/(\d{1,2}-)?(\d{1,2})-(\d{4})/g,(a,d,m,y)=>{ if(+m<1||+m>12) return a; const n=nx(y+'-'+String(+m).padStart(2,'0')); return d?KSD:ksMon(n); }), C=JSON.parse(JSON.stringify(B)), old=C.id; C.id=ksId(); C.t=nm(C.t); const map={}; for(const L of C.lines){ const o=L.id; L.id=map[o]=ksId(); L.n=nm(L.n); if(L.src.per) L.src.per=nx(L.src.per); if(L.src.k==='man') L.src={k:''}; } const rf=r=>{ for(const x of r||[]) if(x.b===old){ x.b=C.id; if(map[x.l]) x.l=map[x.l]; } }; C.lines.forEach(L=>rf(L.src.r)); if(C.tot){ C.tot.n=nm(C.tot.n); rf(C.tot.plus); } return C; }
-function ksNewModal(){ const S={ids:[]}; let k='acc'; const KK=[['acc','صندوق مرتبط بحساب','الوارد والمنصرف والصافي من حساب واحد في البرنامج'],['mon','إيرادات ومصروفات شهر','بندان، ثم أسألك عن مصدر كل واحد'],['list','قائمة حسابات','سطر برصيد كل حساب تختاره، مثل الموردين'],['empty','صندوق فارغ','تضيف بنوده بنفسك'],['note','ملاحظة','سطر أصفر فيه نص فقط']];
-  const box=ksDlg('صندوق جديد',`<fieldset class="kk knew"><legend>ماذا يعرض الصندوق؟</legend>${KK.map(([v,l,h])=>`<label><input type="radio" name="knw" value="${v}" ${v===k?'checked':''}><span><b>${l}</b><small>${h}</small></span></label>`).join('')}</fieldset><div id="ks-nb"></div><p class="er" id="ks-er" role="alert"></p>`,'<button class="btn primary" id="ks-ok" type="button">إضافة الصندوق</button>'), q=s=>box.querySelector(s); let named=false;
-  const draw=()=>{ const m=ksDate.slice(0,7), one=k==='acc'; q('#ks-nb').innerHTML=ksF(k==='note'?'نص الملاحظة':'اسم الصندوق','<input id="ks-n">')+(k==='mon'||one?ksF('الشهر',`<input type="month" id="ks-m" value="${m}">`,one?'اتركه فارغاً لعرض الرصيد الكلي فقط':''):'')+(one||k==='list'?'<div id="ks-pk"></div>':''); named=false; const n=q('#ks-n'), nm=()=>{ if(named) return; const mm=q('#ks-m')?.value; n.value=k==='mon'&&mm?'صندوق الإيرادات والمصروفات شهر '+ksMon(mm):one&&S.ids[0]?accName(S.ids[0])+(mm?' شهر '+ksMon(mm):''):''; }; n.oninput=()=>{ named=true; }; if(q('#ks-m')) q('#ks-m').onchange=nm; S.ids=[]; S.ty=[]; if(q('#ks-pk')) ksPicker(q('#ks-pk'),S,one,nm); nm(); };
-  box.querySelector('.knew').onchange=e=>{ k=e.target.value; draw(); }; draw();
-  q('#ks-ok').onclick=()=>{ const n=q('#ks-n').value.trim(), m=q('#ks-m')?.value, er=t=>q('#ks-er').textContent=t; if(!n) return er(k==='note'?'اكتب نص الملاحظة':'اكتب اسم الصندوق'); const ids=k==='list'?ksIds(S):S.ids; if((k==='acc'||k==='list')&&!ids.length) return er('اختر الحساب من القائمة'); if(k==='mon'&&!m) return er('اختر الشهر'); let B;
-    if(k==='note') B=ksBx('note',n); else if(k==='mon'){ B=ksMonBox(m); B.t=n; } else if(k==='empty') B=ksBx('lg',n); else if(k==='list') B=ksBx('lg',n,ids.map(id=>ksLn('رصيد '+accName(id),{k:'acc',ids:[id]}))); else { const a=(as,per)=>({k:'acc',ids:[ids[0]],...(per?{per:m}:{}),...(as?{as}:{})}); B=m?ksBx('lg',n,[ksLn('الوارد خلال الشهر',a('dr',1)),ksLn('المنصرف خلال الشهر',a('cr',1),{s:-1})],{tot:{n:'صافي حركة الشهر',plus:[],c:''}}):ksBx('lg',n,[ksLn('الرصيد حتى '+KSD,a())],{tot:null}); }
-    const W=ksDoc(); W.boxes.push(B); ksOk(W); $('.ksend')?.scrollIntoView({block:'nearest'}); }; }
-function ksCustModal(r){ const W=ksDoc(), R=r&&r.id?W.rows.find(x=>x.id===r.id):null, acc=R?R.acc:r?.acc;
-  if(r&&acc){ const a=accounts.get(acc), box=ksDlg(esc(r.c),`<p class="kv">${a?`الرصيد في ${ksDt(ksDate)}: <b dir="ltr">${fmt(r.a||r.b)}</b> ${r.a?'دائن':r.b?'مدين':''}`:'الحساب محذوف من البرنامج'}</p><p class="hint">المبلغ يأتي من قيود الحساب مباشرة.</p>`,`${a?'<button class="btn primary" id="ks-op" type="button">فتح كشف الحساب</button>':''}<button class="btn" id="ks-hd" type="button">إزالة من هذا الكشف</button>`), q=s=>box.querySelector(s); if(a) q('#ks-op').onclick=()=>{ closeModal(); openLedger(acc); }; q('#ks-hd').onclick=()=>{ if(R) W.rows=W.rows.filter(x=>x!==R); if(a&&W.auto&&W.types.includes(a.type)&&!W.hide.includes(acc)) W.hide.push(acc); ksOk(W); toast('أُزيل من الكشف فقط. تعيده من «خيارات العملاء»'); }; return; }
-  const v=R?ksExpr(R.v)||0:0, neg=v<0; let md=R?'man':'acc'; const S={ids:[]};
-  const box=ksDlg(R?'تعديل السطر':'إضافة إلى العملاء',`<div class="chips" id="ks-md"><button type="button" class="fchip" data-m="acc" aria-pressed="${md==='acc'}">حساب في البرنامج</button><button type="button" class="fchip" data-m="man" aria-pressed="${md==='man'}">أكتبه بنفسي</button></div><div id="ks-ca"></div><div id="ks-cm">${ksF('الاسم',`<input id="ks-n" value="${esc(R?.n||'')}">`)}<div class="k2">${ksF('المبلغ',`<input id="ks-v" dir="ltr" inputmode="decimal" value="${v?Math.abs(v):''}">`)}${ksF('الخانة',`<select id="ks-sd">${ksOpt([['d','المدين'],['c','الدائن']],neg?'c':'d')}</select>`)}</div></div><p class="er" id="ks-er" role="alert"></p>`,`<button class="btn primary" id="ks-ok" type="button">حفظ</button>${R?'<button class="btn danger" id="ks-del" type="button">حذف السطر</button>':''}`), q=s=>box.querySelector(s);
-  const show=()=>{ q('#ks-ca').hidden=md!=='acc'; q('#ks-cm').hidden=md!=='man'; box.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===md)); }; ksPicker(q('#ks-ca'),S,false,()=>{}); q('#ks-ca').querySelector('.kty').hidden=true; q('#ks-md').onclick=e=>{ const b=e.target.closest('[data-m]'); if(b){ md=b.dataset.m; show(); } }; show();
-  q('#ks-ok').onclick=()=>{ const er=t=>q('#ks-er').textContent=t; if(md==='acc'){ if(!S.ids.length) return er('اختر حساباً من القائمة'); if(R) W.rows=W.rows.filter(x=>x!==R); for(const id of S.ids){ W.hide=W.hide.filter(x=>x!==id); if(!W.rows.some(x=>x.acc===id)&&!(W.auto&&W.types.includes(accounts.get(id).type))) W.rows.push({id:ksId(),acc:id}); } return ksOk(W); }
-    const n=q('#ks-n').value.trim(), x=ksExpr(q('#ks-v').value); if(!n) return er('اكتب الاسم'); if(isNaN(x)) return er('المبلغ غير مفهوم'); const val=String(ksR6(q('#ks-sd').value==='c'?-x:x)); if(R){ R.n=n; R.v=val; } else W.rows.push({id:ksId(),n,v:val}); ksOk(W); };
-  if(R) q('#ks-del').onclick=()=>{ if(!confirm(`حذف «${R.n}» من الكشف؟`)) return; W.rows=W.rows.filter(x=>x!==R); ksOk(W); }; }
-function ksCustOpts(){ const W=ksDoc(), hid=W.hide.filter(i=>accounts.has(i)), man=W.rows.filter(r=>!r.acc).length; const box=ksDlg('خيارات العملاء',`<label class="kck"><input type="checkbox" id="ks-au" ${W.auto?'checked':''}> أحضر العملاء وأرصدتهم من حسابات البرنامج تلقائياً</label><fieldset class="kk" id="ks-tw"><legend>أنواع الحسابات</legend>${TYPES.map(t=>`<label class="kck"><input type="checkbox" data-t="${t}" ${W.types.includes(t)?'checked':''}> ${t}</label>`).join('')}</fieldset>${hid.length?`<fieldset class="kk"><legend>أُزيلت من الكشف. ألغِ التحديد لإعادتها</legend><div class="pickl kpl">${hid.map(i=>`<label><input type="checkbox" data-h="${esc(i)}" checked>${esc(accName(i))}</label>`).join('')}</div></fieldset>`:''}${man?`<label class="kck"><input type="checkbox" id="ks-cl"> احذف الأسطر المكتوبة يدوياً (${man})</label>`:''}`,'<button class="btn primary" id="ks-ok" type="button">حفظ</button>'), q=s=>box.querySelector(s), t=()=>q('#ks-tw').hidden=!q('#ks-au').checked; q('#ks-au').onchange=t; t();
-  q('#ks-ok').onclick=()=>{ W.auto=q('#ks-au').checked; W.types=[...box.querySelectorAll('[data-t]:checked')].map(x=>x.dataset.t); W.hide=[...box.querySelectorAll('[data-h]:checked')].map(x=>x.dataset.h); if(q('#ks-cl')?.checked) W.rows=W.rows.filter(r=>r.acc); ksOk(W); }; }
-
-/* ---- الاستيراد من ملف Excel: يُفك داخل المتصفح بلا مكتبات ---- */
-async function ksUnzip(buf){ const u=new Uint8Array(buf), d=new DataView(buf); let e=u.length-22; while(e>=0&&d.getUint32(e,true)!==0x06054b50) e--; if(e<0) throw new Error('zip'); const o={}; let p=d.getUint32(e+16,true); const n=d.getUint16(e+10,true), td=new TextDecoder();
-  for(let i=0;i<n;i++){ const m=d.getUint16(p+10,true), cs=d.getUint32(p+20,true), nl=d.getUint16(p+28,true), xl=d.getUint16(p+30,true), cl=d.getUint16(p+32,true), lo=d.getUint32(p+42,true), nm=td.decode(u.subarray(p+46,p+46+nl)); p+=46+nl+xl+cl; if(!/\.(xml|rels)$/.test(nm)) continue; const s=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true), b=u.subarray(s,s+cs); o[nm]=m===0?td.decode(b):await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); } return o; }
-async function ksBook(f){ const Z=await ksUnzip(await f.arrayBuffer()), dom=n=>Z[n]?new DOMParser().parseFromString(Z[n],'application/xml'):null, A=(n,t)=>[...n.getElementsByTagName(t)], tx=n=>A(n,'t').filter(t=>t.parentNode.nodeName!=='rPh').map(t=>t.textContent).join('');
-  const wb=dom('xl/workbook.xml'), rel=dom('xl/_rels/workbook.xml.rels'), act=+(A(wb,'workbookView')[0]?.getAttribute('activeTab')||0), sh=A(wb,'sheet')[act]||A(wb,'sheet')[0], tg=A(rel,'Relationship').find(r=>r.getAttribute('Id')===sh.getAttribute('r:id')).getAttribute('Target'), ws=dom(tg.startsWith('/')?tg.slice(1):'xl/'+tg), sst=dom('xl/sharedStrings.xml'), S=sst?A(sst,'si').map(tx):[], st=dom('xl/styles.xml');
-  const FN=A(A(st,'fonts')[0],'font').map(x=>+(A(x,'sz')[0]?.getAttribute('val')||11)), FL=A(A(st,'fills')[0],'fill').map(x=>(A(x,'fgColor')[0]?.getAttribute('rgb')||'').slice(-6)), XF=A(A(st,'cellXfs')[0],'xf').map(x=>[FN[+x.getAttribute('fontId')],FL[+x.getAttribute('fillId')]]), cells={}; let last=0;
-  for(const c of A(ws,'c')){ const r=c.getAttribute('r'), t=c.getAttribute('t'), v=A(c,'v')[0]?.textContent, fe=A(c,'f')[0], [sz,fill]=XF[+(c.getAttribute('s')||0)]||[11,'']; const val=t==='s'?S[+v]:t==='inlineStr'?tx(c):t==='str'?v:v===undefined||t==='e'?undefined:+v; cells[r]={v:val,f:fe?fe.textContent||'':undefined,sz,fill}; if(val!==undefined&&val!=='') last=Math.max(last,+r.replace(/\D/g,'')); }
-  const pa=A(wb,'definedName').find(x=>x.getAttribute('name')==='_xlnm.Print_Area'&&+(x.getAttribute('localSheetId')||0)===Math.max(0,A(wb,'sheet').indexOf(sh))), pe=pa&&/\$[A-Z]+\$\d+:\$[A-Z]+\$(\d+)/.exec(pa.textContent); return {cells,last:pe?Math.min(last,+pe[1]):last}; }
-const ksR6=v=>Math.round(v*1e6)/1e6;
-function ksParse({cells,last}){ const cl=c=>c.replace(/\d/g,''), V=(c,r)=>cells[c+r]?.v, str=x=>typeof x==='string'?x.trim():''; let hr=0,cC,cD,cN; for(let r=1;r<=Math.min(last,15)&&!hr;r++){ const g=n=>Object.keys(cells).find(k=>+k.replace(/\D/g,'')===r&&str(cells[k].v)===n); const a=g('الدائن'), b=g('المدين'), c=g('الاسم'); if(a&&b&&c){ hr=r; [cC,cD,cN]=[a,b,c].map(cl); } }
-  if(!hr) return null; const nu=(c,r)=>typeof V(c,r)==='number'?V(c,r):0; let title='', date=''; for(let r=1;r<hr;r++) title=title||[cC,cD,cN].map(c=>str(V(c,r))).find(Boolean)||''; title=normDigits(title).replace(/(\d{1,2})-(\d{1,2})-(\d{4})/g,(a,d,m,y)=>{ const i=parseDate(a); if(!i) return a; date=date||i; return i===date?KSD:a; });
-  const rows=[]; let r=hr+1; for(;r<=last;r++){ const n=str(V(cN,r)); if(/^ال[إا]جمالي$/.test(n)) break; if(!n&&!nu(cC,r)&&!nu(cD,r)) continue; rows.push({n:n||'بلا اسم',v:ksR6(nu(cD,r)-nu(cC,r))}); } const ct=r; if(ct>last) return null;
-  const boxes=[], where={}, chk=[]; let B=null, prev=null; const refs=f=>{ if(f===undefined||!f) return null; let s=f.replace(/\s|\$/g,'').toUpperCase(); s=s.replace(/SUM\(([^()]*)\)/g,(a,x)=>'('+x.split(',').map(p=>{ const m=/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(p); if(!m) return p; const o=[]; for(let k=+m[2];k<=+m[4]&&k<=last;k++) o.push(cC+k); return o.join('+'); }).join('+')+')'); const out=[]; const T=s.match(/[A-Z]+\d+|\d+(?:\.\d+)?|[-+()]|./g)||[]; const st=[1]; let pend=1, k='';
-      for(let i=0;i<T.length;i++){ const t=T[i]; if(t==='+') pend=1; else if(t==='-') pend=-1; else if(t==='('){ st.push(st[st.length-1]*pend); pend=1; } else if(t===')'){ if(st.length<2) return null; st.pop(); } else if(/^[A-Z]+\d+$/.test(t)){ if(![cC,cD].includes(t.replace(/\d/g,''))) return null; out.push([t.replace(/\D/g,'')|0,st[st.length-1]*pend,t.replace(/\d/g,'')]); pend=1; } else if(/^[\d.]+$/.test(t)){ k+=(st[st.length-1]*pend<0?'-':'+')+t; pend=1; } else return null; } return {out,k:k.replace(/^\+/,'')}; };
-  const todo=[]; for(r=ct+1;r<=last;r++){ const n=str(V(cN,r)), a=V(cC,r), c=cells[cC+r]||{}; const val=typeof a==='number'||c.f!==undefined;
-    if(!val){ const t=str(a)||n; if(!t){ if(prev&&!prev.gap) prev.gap=1; B=null; continue; } const nx=typeof V(cC,r+1)==='number'; if(!nx){ B=null; boxes.push(prev=ksBx('note',t)); continue; } boxes.push(prev=B=ksBx(c.fill==='17324D'||!boxes.some(b=>b.st==='sup')&&boxes.length===1?'sup':c.sz>=13?'lg':'sm',t,[],{tot:null})); B.first=r; continue; }
-    if(!B){ boxes.push(prev=B=ksBx(boxes.length?'lg':'cap','',[],{tot:null})); B.first=r; }
-    const R=refs(c.f), mine=R?R.out.filter(([x])=>x>=B.first&&x<r):[]; if(mine.length){ B.tot={n:n||'الإجمالي',plus:[],c:'',f:cells[cN+r]?.sz}; where[r]=[B.id,'T']; for(const L of B.lines){ const m=mine.find(([x])=>where[x]?.[1]===L.id); L.s=m?m[1]:0; } const g=c.fill==='E2F0D9'?'g':c.fill==='FDE9E7'?'r':''; if(g&&(g==='g')!==(a>=0)) B.tot.c=g; if(R.k) B.tot.add=R.k; todo.push([B.tot,'plus',R.out.filter(x=>!mine.includes(x))]); chk.push([B.id,'T',a]); B=null; continue; }
-    const L=ksLn(n||'بند',{k:'man',v:String(ksR6(a||0))}); const f=cells[cN+r]?.sz; if(f&&B.st!=='sm') L.f=Math.round(f); B.lines.push(L); where[r]=[B.id,L.id]; chk.push([B.id,L.id,a||0]); if(R&&R.out.length) todo.push([L,'src',R.out,R.k]); else if(R&&R.k&&/[-+]/.test(R.k.slice(1))) L.src.v=R.k; }
-  for(const [o,k,out,add] of todo){ const m=out.map(([x,s,c])=>x===ct?{b:'cust',l:c===cC?'c':'d',s}:where[x]?{b:where[x][0],l:where[x][1],s}:null); if(m.some(x=>!x)){ if(k==='plus') o.add=String(r2n((ksExpr(o.add)||0)+out.reduce((t,[x,s,c],i)=>t+(m[i]?0:s*nu(c,x)),0))); if(k==='src') continue; } const l=m.filter(Boolean), d=l.find(x=>x.b==='cust'&&x.l==='d'&&x.s>0), q=l.find(x=>x.b==='cust'&&x.l==='c'&&x.s<0), z=d&&q?[{b:'cust',l:'diff',s:1},...l.filter(x=>x!==d&&x!==q)]:l; if(k==='plus') o.plus=z; else o.src={k:'ref',r:z,...(add?{add}:{})}; }
-  boxes.forEach(b=>delete b.first); return {title:title||'كشف حساب العملاء في '+KSD,date,rows,boxes,chk}; }
-async function ksImport(f){ let P; try{ if(!window.DecompressionStream) return toast('حدّث المتصفح لقراءة ملفات Excel'); toast('جارٍ قراءة الملف…'); P=ksParse(await ksBook(f)); }catch(e){ errLog('kashf import',e); return toast('تعذّرت قراءة الملف. احفظه بصيغة xlsx ثم أعد المحاولة'); }
-  if(!P) return toast('لم أجد في الملف جدولاً بأعمدة الدائن والمدين والاسم'); const by=new Map(); for(const [id,a] of accounts) if(!by.has(normName(a.name))) by.set(normName(a.name),id); const used=new Set(), hit=P.rows.map(r=>{ const id=by.get(normName(r.n)); if(!id||used.has(id)) return ''; used.add(id); return id; }), nh=hit.filter(Boolean).length;
-  const box=ksDlg('استيراد الكشف',`<p>في الملف ${P.rows.length} سطر للعملاء و${P.boxes.length} من الصناديق والأقسام.${nh?` وجدتُ ${nh} من الأسماء بين حسابات البرنامج.`:' لم أجد أياً من الأسماء بين حسابات البرنامج.'}</p>${KS?'<p><b>سيحل ما في الملف محل الكشف الحالي وصناديقه.</b> الحسابات والقيود لا تتغيّر.</p>':''}<fieldset class="kk knew"><legend>أرصدة العملاء</legend><label><input type="radio" name="kim" value="file" checked><span><b>كما هي في الملف</b><small>تطابق الملف تماماً، وتعدّلها يدوياً</small></span></label><label><input type="radio" name="kim" value="acc" ${nh?'':'disabled'}><span><b>من حسابات البرنامج</b><small>الأسماء الموجودة تتحدث تلقائياً من القيود، والبقية تبقى بمبالغ الملف</small></span></label></fieldset>`,'<button class="btn primary" id="ks-ok" type="button">استيراد</button>');
-  box.querySelector('#ks-ok').onclick=()=>{ const ac=box.querySelector('[name=kim]:checked').value==='acc', W={v:1,title:P.title,auto:ac,types:['عميل'],hide:[],rows:P.rows.map((r,i)=>ac&&hit[i]?{id:ksId(),acc:hit[i]}:{id:ksId(),n:r.n,v:String(r.v)}),boxes:P.boxes}; if(P.date) ksDate=P.date; ksOld=''; ksOk(W); const C=ksCalc(ksDate), bad=ac?0:P.chk.filter(([b,l,v])=>Math.abs(C.get(b,l).v-v)>0.011).length; toast(ac?'تم الاستيراد. راجع أرصدة العملاء المرتبطة بالحسابات':bad?`تم الاستيراد. اختلف ${bad} مبلغ عن الملف، راجعها`:'تم الاستيراد، وكل المبالغ مطابقة للملف'); }; }
-VIEWS.push('kashf'); TITLES.kashf='كشف العملاء والصناديق'; ROLE_HIDE.entry.push('kashf');
-{ const _sv=showView; showView=function(v){ if(v==='kashf') ksOld=''; _sv(v); if(v==='kashf') renderKS(); else ksFlush(); }; const _ra=renderAll; renderAll=function(){ _ra(); if(!$('#view-kashf').hidden&&!$('#emod')) renderKS(); }; }
-
 try{ applyRole(); }catch(e){ errLog("silent",e); }
 function renderAll(){ if(!$('#view-orders').hidden&&!(document.activeElement&&document.activeElement.classList.contains('om-inv'))) renderOrders(); if(!$('#view-reader').hidden){ renderPrices(); renderPo(); } renderAccOptions(); fillSearchSelects(); renderStatus(); renderDayList(); renderUnknown(); renderLedgerSide(); renderLedger(); renderAccounts(); renderSearch(); renderHome(); }
 
@@ -6836,9 +6498,9 @@ function stReady(){ stSkin(); const w=document.getElementById('stFrame').content
   w.xlTableToSheet=function(...a){ const d=w.document.documentElement, v=d.dataset.bh; delete d.dataset.bh; try{ return x.apply(this,a); } finally{ if(v) d.dataset.bh=v; } }; w.xlTableToSheet.bh=1; }
 const stSource=()=>{ const bin=atob(ST_SRC_B64), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return new TextDecoder('utf-8').decode(u); };
 /* نسخة مؤقتة من برنامج المحطات للوحة البيانات: ممنوعة من الكتابة، وتُغلق بعد القراءة. لا علاقة لها بشاشته ولا بنافذته */
-const stPeek=(q=ST_READ)=>new Promise((res,rej)=>{ const f=document.createElement('iframe'); f.hidden=true; f.setAttribute('aria-hidden','true'); f.tabIndex=-1; f.id='stPeek';
+const stPeek=()=>new Promise((res,rej)=>{ const f=document.createElement('iframe'); f.hidden=true; f.setAttribute('aria-hidden','true'); f.tabIndex=-1; f.id='stPeek';
   const end=(fn,v)=>{ clearTimeout(t); f.remove(); fn(v); }, t=setTimeout(()=>end(rej,new Error('timeout')),15000);
-  f.onload=()=>{ const w=f.contentWindow; Promise.resolve().then(()=>{ w.eval('restoreMe()'); return JSON.parse(w.eval(`JSON.stringify(${q})`)); }).then(v=>end(res,v),e=>end(rej,e)); };
+  f.onload=()=>{ const w=f.contentWindow; Promise.resolve().then(()=>{ w.eval('restoreMe()'); return JSON.parse(w.eval(`JSON.stringify(${ST_READ})`)); }).then(v=>end(res,v),e=>end(rej,e)); };
   f.srcdoc=stSource().replace('<head>','<head><scr'+'ipt>window.__HOSTVAULT=1;parent.BuhairaCloud.hook(window);Storage.prototype.setItem=Storage.prototype.removeItem=Storage.prototype.clear=function(){}</scr'+'ipt>'); document.body.appendChild(f); });
 function stLoad(){ const f=document.getElementById('stFrame'); if(!f||f.dataset.ready) return; f.dataset.ready='1';
   try{ f.srcdoc=stSource().replace('<head>','<head><scr'+'ipt>window.__HOSTVAULT=1;parent.BuhairaCloud.hook(window);document.documentElement.dataset.bh="'+(document.documentElement.dataset.skin==='dark'?'dark':'light')+'"</scr'+'ipt>').replace(/<\/body>(?![\s\S]*<\/body>)/,()=>'<style>'+ST_SKIN+'</style></body>'); f.addEventListener('load',stReady); }catch(e){ f.srcdoc='<p style="font:16px sans-serif;direction:rtl;padding:20px">تعذّر تحميل حسابات المحطات</p>'; console.warn(e); } }
